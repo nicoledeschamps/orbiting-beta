@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <!-- Search engines stay away unless the owner turns them on (public-orbit.js takes this away then). -->
+  <meta name="robots" content="noindex" id="robotsMeta">
+  <title>an orbit · Orbit</title>
+  <meta name="description" content="what orbits them: the images, music and words they keep close, on Orbit.">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Orbit">
+  <meta property="og:title" content="what orbits them · Orbit">
+  <meta property="og:description" content="the images, music and words they keep close, on Orbit.">
+  <meta property="og:image" content="https://whatorbitsyou.com/assets/share/ether-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- The app's own styles for a friend's page, so a guest sees an orbit exactly as people on Orbit do. -->
+  <link rel="stylesheet" href="/css/style.css?v=20261120-orbit-hands">
+  <link rel="stylesheet" href="/css/orbiting-prototype.css?v=20261113-ig-pick">
+  <link rel="stylesheet" href="/css/orbit-plate.css?v=20261124-videos">
+  <link rel="stylesheet" href="/css/photo-crate.css?v=20261128-text-posts">
+  <link rel="stylesheet" href="/css/photo-card.css?v=20261126-guest-bar2">
+  <link rel="stylesheet" href="/css/mood-orbits.css?v=20261120-standout">
+  <link rel="stylesheet" href="/css/friend-back.css?v=20261107-two-menus">
+  <link rel="stylesheet" href="/css/phone-sizing.css?v=20261108-phone-sizing">
+  <link rel="stylesheet" href="/css/public-orbit.css?v=20261201-public">
+  <script src="/js/calm-mode.js?v=20261117-calm"></script>
+</head>
+<!-- Someone's orbit for guests without an account: whatorbitsyou.com/@name (404.html sends that here as ?u=name).
+     No account code is loaded. Only what its owner shares with everyone comes through (supabase/functions/public-orbit).
+     Guests can change the shape for themselves; nothing they do here is saved. -->
+<body class="is-public-orbit">
+  <!-- Only its owner sees this, after "see it as a guest" in settings (?preview=1). -->
+  <aside class="public-preview-strip" id="publicPreviewStrip" hidden>
+    <span>preview · this is what guests see. only you see this strip.</span>
+    <a href="/index.html#public-page">back to settings</a>
+  </aside>
+
+  <header class="guest-top public-top">
+    <a class="guest-top__wordmark" href="/welcome.html">Orbit</a>
+    <nav>
+      <a class="guest-top__quiet" href="/login.html?signin">sign in</a>
+      <a class="guest-top__quiet" href="/welcome.html#invite">make your own orbit</a>
+      <!-- Signed in, Orbit opens on them; otherwise sign in first (public-orbit.js names them here). -->
+      <a class="guest-top__request" id="publicOrbitThem" href="/login.html?signin">orbit them</a>
+    </nav>
+  </header>
+
+  <main id="hero" class="followed-orbit public-orbit" aria-labelledby="followedOrbitTitle">
+    <header class="followed-orbit__head">
+      <p class="followed-orbit__name" id="followedOrbitName" hidden><span></span><span></span></p>
+      <p class="followed-orbit__bio" id="followedOrbitBio" hidden></p>
+      <h1 id="followedOrbitTitle">an orbit</h1>
+      <ul class="public-orbit__links" id="publicLinks" aria-label="Their links" hidden></ul>
+    </header>
+    <div id="followedOrbitPlanet" class="followed-orbit__planet"></div>
+    <div class="friend-key" id="followedOrbitKey" hidden>
+      <button class="orbit-key-trigger" id="followedOrbitKeyTrigger" type="button" aria-expanded="false" aria-controls="followedOrbitKeyChart">what's in my orbit</button>
+      <div class="orbit-key-chart orbit-key-chart--personal" id="followedOrbitKeyChart"></div>
+    </div>
+    <p id="followedOrbitStatus" role="status">opening this orbit…</p>
+    <!-- On phones the top bar only has room for one button. -->
+    <a class="public-orbit__own" href="/welcome.html#invite">make your own orbit</a>
+  </main>
+
+  <!-- main.js builds the owner's own planet into #saturn on the app; here it only lends its drawing (HuesOrbit). -->
+  <div id="saturn" hidden></div>
+  <div id="stars" hidden></div>
+  <div id="sparkles" hidden></div>
+  <div class="star-popover" id="starPopover" aria-hidden="true" hidden>
+    <div id="starPopoverBackdrop"></div>
+    <div id="starPopoverCard"><button id="starPopoverClose" type="button" aria-label="Close">&times;</button><h3 id="starPopoverTitle"></h3><div id="starPopoverBody"></div><div id="starPopoverActions"></div></div>
+  </div>
+
+  <script>
+    // The app's demo orbit never loads here: main.js waits on this for it, forever.
+    window.ArenaLoader = { getAllImages: () => new Promise(() => {}) };
+    window.GALLERY_ART = [];
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+  <script src="/js/song-preview.js?v=20261022-youtube"></script>
+  <script src="/js/image-thumbs.js?v=20261118-ether-gifs"></script>
+  <script src="/js/photo-date.js?v=20261118-photo-dates"></script>
+  <script src="/js/photo-breakdown.js?v=20261123-one-card"></script>
+  <script src="/js/photo-card.js?v=20261126-guest-bar2"></script>
+  <script src="/js/title-tidy.js?v=20261112-filler"></script>
+  <script src="/js/photo-crate.js?v=20261128-text-posts"></script>
+  <script src="/js/main.js?v=20261123-one-card"></script>
+  <script src="/js/image-color.js?v=20261125-color-all"></script>
+  <script src="/js/mood-orbits.js?v=20261125-signals"></script>
+  <script src="/js/night-card.js?v=20261128-text-posts"></script>
+  <script src="/js/portrait-centre.js?v=20261014-specks"></script>
+  <script src="/js/public-orbit.js?v=20261201-public"></script>
+</body>
+</html>
