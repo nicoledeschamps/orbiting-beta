@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="css/wander-dock.css?v=20261117-phone-fit">
   <link rel="stylesheet" href="css/tune-row.css?v=20261022-color">
   <link rel="stylesheet" href="css/depth-line.css?v=20261119-slide">
-  <link rel="stylesheet" href="css/ether.css?v=20261123-one-card">
+  <link rel="stylesheet" href="css/ether.css?v=20261128-doors">
   <link rel="stylesheet" href="css/hand-view.css?v=20261119-orbit">
   <link rel="stylesheet" href="css/photo-crate.css?v=20261128-text-posts">
   <link rel="stylesheet" href="css/photo-card.css?v=20261126-guest-bar2">
@@ -708,11 +708,15 @@
         </div>
         <!-- In the Ether the Filter button becomes Tune: a word, a time, a source or a color refills the whole Ether (ether.js). -->
         <div class="wander-panel wander-filters ether-tune" id="etherTune" role="region" aria-label="Tune the Ether" hidden>
+          <!-- Two doors: drift through things (collections, picks) or through people's orbits (ether.js). -->
+          <div class="tune-doors" id="etherTuneDoors" role="group" aria-label="What to drift through"><button type="button" data-door="things" aria-pressed="true">things</button><span class="tune-doors__slash" aria-hidden="true">/</span><button type="button" data-door="people" aria-pressed="false">people</button></div>
           <form class="ether-tune__form" id="etherTuneForm"><label class="wander-filters__search"><span class="sr-only">Tune the Ether</span><input id="etherTuneSearch" type="search" placeholder="tune the Ether: a word, an artist, a year…" autocomplete="off" spellcheck="false" maxlength="60" enterkeyhint="search"></label></form>
           <!-- A quiet line of words to try, so the search has a direction (ether.js). -->
           <div class="tune-try" id="etherTuneTry" role="group" aria-label="Words to try"><span class="tune-try__label">try</span><button type="button" data-word="fashion">fashion</button><button type="button" data-word="light">light</button><button type="button" data-word="interiors">interiors</button><button type="button" data-word="shrines">shrines</button><button type="button" data-word="flowers">flowers</button><button type="button" data-word="portraits">portraits</button></div>
           <div class="tune-row" id="etherTuneRow" aria-label="Tune options"></div>
           <div class="tune-row__detail" id="etherTuneDetail" hidden></div>
+          <!-- The people door: whose orbits are drifting in; tap one to drift only theirs (ether.js). -->
+          <div class="tune-people" id="etherTunePeople" hidden><div class="tune-people__list" id="etherTunePeopleList" role="group" aria-label="People drifting in"></div><p class="tune-people__note" id="etherTunePeopleNote"></p></div>
         </div>
         <div class="wander-panel wander-controls" id="wanderControls" hidden>
           <!-- The Ether only: drift through its images, walk to a horizon, sink down a well, or gather them into a planet (ether-drift.js). -->
@@ -977,7 +981,7 @@
   <script src="js/brandon-orbit-data.js?v=1"></script>
   <script src="js/image-color.js?v=20261125-color-all"></script>
   <script src="js/mood-orbits.js?v=20261125-signals"></script>
-  <script src="js/tune-row.js?v=20261022-color"></script>
+  <script src="js/tune-row.js?v=20261128-doors"></script>
   <script src="js/explore-planet.js?v=20261128-text-posts"></script>
   <script src="js/night-card.js?v=20261128-text-posts"></script>
   <script src="js/orbiting-account.js?v=20261203-visits"></script>
@@ -1013,8 +1017,8 @@
   <script src="js/chart-consent.js?v=20261125-my-chart"></script>
   <script src="js/agent-settings.js?v=20261112-cultivate"></script>
   <script src="js/public-page-settings.js?v=20261203-visits2"></script>
-  <script src="js/ether-sources.js?v=20261127-link-refresh"></script>
-  <script src="js/ether.js?v=20261125-color-all"></script>
+  <script src="js/ether-sources.js?v=20261128-doors"></script>
+  <script src="js/ether.js?v=20261128-doors"></script>
   <script src="js/ether-drift.js?v=20261128-text-posts"></script>
   <script src="js/beta-testers.js?v=20261108-quick-wins"></script>
   <script src="js/report-block.js?v=20261104-report-block"></script>
