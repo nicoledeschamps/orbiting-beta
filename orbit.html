@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="/css/mood-orbits.css?v=20261120-standout">
   <link rel="stylesheet" href="/css/friend-back.css?v=20261107-two-menus">
   <link rel="stylesheet" href="/css/phone-sizing.css?v=20261108-phone-sizing">
-  <link rel="stylesheet" href="/css/public-orbit.css?v=20261201-public2">
+  <link rel="stylesheet" href="/css/public-orbit.css?v=20261202-notes">
   <script src="/js/calm-mode.js?v=20261117-calm"></script>
 </head>
 <!-- Someone's orbit for guests without an account: whatorbitsyou.com/@name (404.html sends that here as ?u=name).
@@ -58,6 +58,7 @@
       <p class="followed-orbit__bio" id="followedOrbitBio" hidden></p>
       <h1 id="followedOrbitTitle">an orbit</h1>
       <ul class="public-orbit__links" id="publicLinks" aria-label="Their links" hidden></ul>
+      <button class="public-orbit__note-open" id="publicNoteOpen" type="button" aria-haspopup="dialog" hidden>send a note</button>
     </header>
     <div id="followedOrbitPlanet" class="followed-orbit__planet"></div>
     <div class="friend-key" id="followedOrbitKey" hidden>
@@ -68,6 +69,25 @@
     <!-- On phones the top bar only has room for one button. -->
     <a class="public-orbit__own" href="/welcome.html#invite">make your own orbit</a>
   </main>
+
+  <!-- "send a note": Orbit keeps it for them. Their email is never shown here; yours goes to them so they can write back. -->
+  <div class="public-note" id="publicNote" role="dialog" aria-modal="true" aria-labelledby="publicNoteTitle" hidden>
+    <form class="public-note__sheet" id="publicNoteForm" novalidate>
+      <button class="public-note__close" id="publicNoteClose" type="button" aria-label="Close">×</button>
+      <h2 id="publicNoteTitle">send a note</h2>
+      <p class="public-note__about" id="publicNoteAbout">orbit keeps it for them. their email stays hidden; yours goes to them so they can write back.</p>
+      <label for="publicNoteName">your name</label>
+      <input id="publicNoteName" name="name" autocomplete="name" maxlength="60" required>
+      <label for="publicNoteEmail">your email</label>
+      <input id="publicNoteEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <label for="publicNoteBody">your note</label>
+      <textarea id="publicNoteBody" name="body" rows="5" maxlength="1000" required></textarea>
+      <!-- Left empty by people; robots fill it in. -->
+      <input class="public-note__trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="public-note__status" id="publicNoteStatus" role="status" aria-live="polite"></p>
+      <button class="public-note__send" id="publicNoteSend" type="submit">send</button>
+    </form>
+  </div>
 
   <!-- main.js builds the owner's own planet into #saturn on the app; here it only lends its drawing (HuesOrbit). -->
   <div id="saturn" hidden></div>
@@ -96,6 +116,6 @@
   <script src="/js/mood-orbits.js?v=20261125-signals"></script>
   <script src="/js/night-card.js?v=20261128-text-posts"></script>
   <script src="/js/portrait-centre.js?v=20261014-specks"></script>
-  <script src="/js/public-orbit.js?v=20261201-public"></script>
+  <script src="/js/public-orbit.js?v=20261202-notes"></script>
 </body>
 </html>
