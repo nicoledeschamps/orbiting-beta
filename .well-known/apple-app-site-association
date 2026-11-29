@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["C6VRJ92F93.com.whatorbitsyou.orbit"],
+        "components": [
+          { "/": "/privacy*", "exclude": true, "comment": "legal pages stay in the browser" },
+          { "/": "/terms*", "exclude": true },
+          { "/": "/.well-known/*", "exclude": true },
+          { "/": "/*", "comment": "every other orbit link opens in the app when it is installed" }
+        ]
+      }
+    ]
+  }
+}

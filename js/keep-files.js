@@ -1,0 +1,1 @@
+(()=>{if(!("serviceWorker"in navigator)||location.protocol!=="https:"&&!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))return;const e=()=>navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(()=>{});document.readyState==="complete"?e():addEventListener("load",e,{once:!0})})();
