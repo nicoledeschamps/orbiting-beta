@@ -50,7 +50,7 @@
   <link rel="stylesheet" href="css/orbit-comets-inbox.css?v=20261204-signals">
   <link rel="stylesheet" href="css/orbit-signals.css?v=20261204-signals">
   <link rel="stylesheet" href="css/photo-breakdown.css?v=20261123-one-card">
-  <link rel="stylesheet" href="css/beta-testers.css?v=20261029-approve">
+  <link rel="stylesheet" href="css/beta-testers.css?v=20261205-admin-tidy">
   <link rel="stylesheet" href="css/mood-orbits.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/friend-back.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/phone-sizing.css?v=20261128-phone-a">
@@ -335,16 +335,33 @@
         <button class="setup-step admin-fold" id="adminSettingsTab" type="button" aria-controls="adminSettingsPanel" aria-expanded="false" hidden><span></span><small><span class="op-step-edit">admin</span></small><em class="fold-summary">beta testers · only you see this</em></button>
         <section class="setup-panel admin-settings" id="adminSettingsPanel" aria-label="Beta testers" hidden>
           <div class="admin-top"><h2>Beta testers</h2><button class="admin-button admin-button--quiet" id="adminDownload" type="button">download for Excel</button></div>
-          <p class="admin-muted">Only admin accounts can see this. “Last active” counts people who stay signed in.</p>
-          <p class="admin-muted" id="adminViewOnly" hidden>You can look at everything here. Approving people, marking feedback read and notes stay with Nicole.</p>
+          <p class="admin-muted" id="adminViewOnly" hidden>You can look at everything here. Emails, approving people, clearing feedback and notes stay with Nicole.</p>
           <p class="admin-status" id="adminStatus" role="status" aria-live="polite"></p>
-          <div class="admin-counts" id="adminCounts"></div>
-          <p class="admin-nudge" id="adminNudge" hidden></p>
-          <div class="admin-inbox" id="adminInbox" hidden></div>
-          <div class="admin-reports" id="adminReports" hidden></div>
-          <div class="admin-tests" id="adminTests" hidden></div>
-          <div class="admin-filters" id="adminFilters" role="group" aria-label="Show"></div>
-          <ul class="admin-list" id="adminTesterList"></ul>
+          <!-- Three views: people, feedback (with reports and the test walk), and what people use. -->
+          <div class="admin-tabs" id="adminTabs" role="tablist" aria-label="Admin">
+            <button class="admin-tab" id="adminTabPeople" type="button" role="tab" aria-selected="true" aria-controls="adminViewPeople" data-admin-view="people">people</button>
+            <button class="admin-tab" id="adminTabFeedback" type="button" role="tab" aria-selected="false" aria-controls="adminViewFeedback" data-admin-view="feedback">feedback</button>
+            <button class="admin-tab" id="adminTabUsage" type="button" role="tab" aria-selected="false" aria-controls="adminViewUsage" data-admin-view="usage">what’s used</button>
+          </div>
+          <div class="admin-view" id="adminViewPeople" role="tabpanel" aria-labelledby="adminTabPeople">
+            <div class="admin-counts" id="adminCounts"></div>
+            <p class="admin-define" id="adminDefine"></p>
+            <p class="admin-nudge" id="adminNudge" hidden></p>
+            <div class="admin-toolbar">
+              <div class="admin-filters" id="adminFilters" role="group" aria-label="Show"></div>
+              <label class="admin-sort"><span>sort by</span><select id="adminSort"><option value="active">last active</option><option value="newest">newest first</option><option value="name">name</option></select></label>
+            </div>
+            <ul class="admin-list" id="adminTesterList"></ul>
+          </div>
+          <div class="admin-view" id="adminViewFeedback" role="tabpanel" aria-labelledby="adminTabFeedback" hidden>
+            <div class="admin-feedback-top" id="adminFeedbackTop"></div>
+            <div class="admin-inbox" id="adminInbox"></div>
+            <div class="admin-reports" id="adminReports" hidden></div>
+            <div class="admin-tests" id="adminTests" hidden></div>
+          </div>
+          <div class="admin-view" id="adminViewUsage" role="tabpanel" aria-labelledby="adminTabUsage" hidden>
+            <div class="admin-usage" id="adminUsage"></div>
+          </div>
         </section>
 
         <div class="settings-save-actions"><span class="settings-unsaved" id="settingsUnsaved" role="status" aria-live="polite"></span><button class="settings-exit" id="settingsExit" type="button">exit without saving</button><button class="setup-skip" id="setupSkip" type="button" hidden>save changes</button></div>
@@ -987,7 +1004,7 @@
   <script src="js/tune-row.js?v=20261128-lanes2"></script>
   <script src="js/explore-planet.js?v=20261128-text-posts"></script>
   <script src="js/night-card.js?v=20261128-text-posts"></script>
-  <script src="js/orbiting-account.js?v=20261204-signals"></script>
+  <script src="js/orbiting-account.js?v=20261205-admin-tidy"></script>
   <script src="js/friend-search.js?v=20261201-public"></script>
   <script src="js/real-sky.js?v=20261013-real-sky"></script>
   <script src="js/shared-sky.js?v=20261013-real-sky"></script>
@@ -1023,7 +1040,7 @@
   <script src="js/ether-sources.js?v=20261128-lanes2"></script>
   <script src="js/ether.js?v=20261128-lanes2"></script>
   <script src="js/ether-drift.js?v=20261128-slow-spin"></script>
-  <script src="js/beta-testers.js?v=20261108-quick-wins"></script>
+  <script src="js/beta-testers.js?v=20261205-admin-tidy"></script>
   <script src="js/report-block.js?v=20261104-report-block"></script>
   <script src="js/test-walk-admin.js?v=20261118-still"></script>
   <script src="js/voice-intent.js?v=20261125-my-chart"></script>
