@@ -21,6 +21,34 @@
   "points": 16000
  },
  {
+  "key": "lungs",
+  "name": "lungs",
+  "kind": "body",
+  "credit": "Human Reference Atlas, NIH 3D \u00b7 CC BY 4.0",
+  "points": 16000
+ },
+ {
+  "key": "eyes",
+  "name": "eyes",
+  "kind": "body",
+  "credit": "Human Reference Atlas, NIH 3D \u00b7 CC BY 4.0",
+  "points": 16000
+ },
+ {
+  "key": "brain",
+  "name": "brain",
+  "kind": "body",
+  "credit": "Human Reference Atlas, NIH 3D \u00b7 CC BY 4.0",
+  "points": 16000
+ },
+ {
+  "key": "skull",
+  "name": "skull",
+  "kind": "body",
+  "credit": "Blender Studio, Wikimedia Commons \u00b7 CC0",
+  "points": 16000
+ },
+ {
   "key": "moth-orchid",
   "name": "moth orchid",
   "kind": "flowers",
@@ -92,7 +120,7 @@
  },
  {
   "key": "greek-slave",
-  "name": "greek slave",
+  "name": "greek statue",
   "kind": "art & music",
   "credit": "Smithsonian",
   "points": 16000
