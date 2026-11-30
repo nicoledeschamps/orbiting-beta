@@ -1,0 +1,121 @@
+[
+ {
+  "key": "heart",
+  "name": "heart",
+  "kind": "body",
+  "credit": "",
+  "points": 16000
+ },
+ {
+  "key": "real-heart",
+  "name": "real heart",
+  "kind": "body",
+  "credit": "Human Reference Atlas, NIH 3D \u00b7 CC BY 4.0",
+  "points": 16000
+ },
+ {
+  "key": "hand",
+  "name": "hand",
+  "kind": "body",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "moth-orchid",
+  "name": "moth orchid",
+  "kind": "flowers",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "encyclia",
+  "name": "encyclia",
+  "kind": "flowers",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "slipper-orchid",
+  "name": "slipper orchid",
+  "kind": "flowers",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "shell",
+  "name": "shell",
+  "kind": "nature",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "mammoth",
+  "name": "woolly mammoth",
+  "kind": "nature",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "cher-ami",
+  "name": "cher ami",
+  "kind": "nature",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "crab-nebula",
+  "name": "crab nebula",
+  "kind": "space",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "cassiopeia",
+  "name": "cassiopeia a",
+  "kind": "space",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "shuttle",
+  "name": "space shuttle",
+  "kind": "space",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "sax",
+  "name": "charlie parker's sax",
+  "kind": "art & music",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "greek-slave",
+  "name": "greek slave",
+  "kind": "art & music",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "nona-hendryx",
+  "name": "nona hendryx costume",
+  "kind": "fashion",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "dr-j",
+  "name": "dr. j's sneakers",
+  "kind": "fashion",
+  "credit": "Smithsonian",
+  "points": 16000
+ },
+ {
+  "key": "yellow-skirt",
+  "name": "yellow skirt",
+  "kind": "fashion",
+  "credit": "Smithsonian",
+  "points": 16000
+ }
+]
