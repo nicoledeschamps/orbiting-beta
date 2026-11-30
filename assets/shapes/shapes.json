@@ -145,5 +145,89 @@
   "kind": "fashion",
   "credit": "Smithsonian",
   "points": 16000
+ },
+ {
+  "key": "aries",
+  "name": "aries",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "taurus",
+  "name": "taurus",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "gemini",
+  "name": "gemini",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "cancer",
+  "name": "cancer",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "leo",
+  "name": "leo",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "virgo",
+  "name": "virgo",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "libra",
+  "name": "libra",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "scorpio",
+  "name": "scorpio",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "sagittarius",
+  "name": "sagittarius",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "capricorn",
+  "name": "capricorn",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "aquarius",
+  "name": "aquarius",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
+ },
+ {
+  "key": "pisces",
+  "name": "pisces",
+  "kind": "zodiac",
+  "credit": "Urania's Mirror (1824) \u00b7 public domain",
+  "points": 16000
  }
 ]
