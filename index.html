@@ -29,8 +29,8 @@
   <link rel="stylesheet" href="css/orbiting-prototype.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/account-settings.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/password-eye.css?v=20261128-phone-a">
-  <link rel="stylesheet" href="css/orbit-plate.css?v=20261129-fine-tune-row">
-  <link rel="stylesheet" href="css/report-block.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/orbit-plate.css?v=20261210-artists">
+  <link rel="stylesheet" href="css/report-block.css?v=20261210-artists">
   <link rel="stylesheet" href="css/setup-refresh.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/setup-star.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/test-walk.css?v=20261128-phone-a">
@@ -42,7 +42,7 @@
   <link rel="stylesheet" href="css/wander-dock.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/tune-row.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/depth-line.css?v=20261128-phone-a">
-  <link rel="stylesheet" href="css/ether.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/ether.css?v=20261210-artists">
   <link rel="stylesheet" href="css/hand-view.css?v=20261119-orbit">
   <link rel="stylesheet" href="css/photo-crate.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/photo-card.css?v=20261128-phone-a">
@@ -207,6 +207,7 @@
               <h3>caption your photos</h3>
               <p class="source-sharing-note">what it is, who made it, where it came from. friends see the caption when they open the photo. leave one blank to keep its file name. × removes a photo.</p>
               <ol class="photo-captions__list" id="photoCaptions"></ol>
+              <p class="source-sharing-note photo-ether__status" id="photoEtherStatus" aria-live="polite" hidden></p>
             </div>
             <button class="source-list-action" id="clearPhotos" type="button" hidden>remove all photos</button>
           </div>
@@ -737,7 +738,7 @@
         <!-- In the Ether the Filter button becomes Tune: a word, a time, a source or a color refills the whole Ether (ether.js). -->
         <div class="wander-panel wander-filters ether-tune" id="etherTune" role="region" aria-label="Tune the Ether" hidden>
           <!-- Three lanes with pictures: everything, the archives, or people's orbits (ether.js fills people's photos in). -->
-          <div class="tune-lanes" id="etherTuneLanes" role="group" aria-label="What to drift through"><button class="tune-lane" type="button" data-lane="everything" aria-pressed="false"><span class="tune-lane__pics" aria-hidden="true"><img src="assets/welcome/a0.jpg" alt="" loading="lazy"><img src="assets/welcome/a1.jpg" alt="" loading="lazy" data-cover="2"></span><span class="tune-lane__title">everything</span><span class="tune-lane__sub">archives + people, mixed</span></button><button class="tune-lane" type="button" data-lane="archives" aria-pressed="true"><span class="tune-lane__pics" aria-hidden="true"><img src="assets/welcome/a106.jpg" alt="" loading="lazy"><img src="assets/welcome/a108.jpg" alt="" loading="lazy"></span><span class="tune-lane__title">the archives</span><span class="tune-lane__sub">museums, NASA, Are.na</span></button><button class="tune-lane" type="button" data-lane="people" aria-pressed="false"><span class="tune-lane__pics" aria-hidden="true"><img src="assets/welcome/a109.jpg" alt="" loading="lazy" data-cover="0"><img src="assets/welcome/a110.jpg" alt="" loading="lazy" data-cover="1"></span><span class="tune-lane__title">new orbits</span><span class="tune-lane__sub">people you don't orbit yet</span></button></div>
+          <div class="tune-lanes" id="etherTuneLanes" role="group" aria-label="What to drift through"><button class="tune-lane" type="button" data-lane="everything" aria-pressed="false"><span class="tune-lane__pics" aria-hidden="true"><img src="assets/welcome/a0.jpg" alt="" loading="lazy"><img src="assets/welcome/a1.jpg" alt="" loading="lazy" data-cover="2"></span><span class="tune-lane__title">everything</span><span class="tune-lane__sub">archives, people + artists</span></button><button class="tune-lane" type="button" data-lane="archives" aria-pressed="true"><span class="tune-lane__pics" aria-hidden="true"><img src="assets/welcome/a106.jpg" alt="" loading="lazy"><img src="assets/welcome/a108.jpg" alt="" loading="lazy"></span><span class="tune-lane__title">the archives</span><span class="tune-lane__sub">museums, NASA, Are.na</span></button><button class="tune-lane" type="button" data-lane="people" aria-pressed="false"><span class="tune-lane__pics" aria-hidden="true"><img src="assets/welcome/a109.jpg" alt="" loading="lazy" data-cover="0"><img src="assets/welcome/a110.jpg" alt="" loading="lazy" data-cover="1"></span><span class="tune-lane__title">new orbits</span><span class="tune-lane__sub">people you don't orbit yet</span></button></div>
           <form class="ether-tune__form" id="etherTuneForm"><label class="wander-filters__search"><span class="sr-only">Tune the Ether</span><input id="etherTuneSearch" type="search" placeholder="tune the Ether: a word, an artist, a year…" autocomplete="off" spellcheck="false" maxlength="60" enterkeyhint="search"></label></form>
           <!-- A quiet line of words to try, so the search has a direction (ether.js). -->
           <div class="tune-try" id="etherTuneTry" role="group" aria-label="Words to try"><span class="tune-try__label">try</span><button type="button" data-word="fashion">fashion</button><button type="button" data-word="light">light</button><button type="button" data-word="interiors">interiors</button><button type="button" data-word="shrines">shrines</button><button type="button" data-word="flowers">flowers</button><button type="button" data-word="portraits">portraits</button></div>
@@ -1012,9 +1013,9 @@
   <script src="js/orbit-shape.js?v=20261201-zodiac"></script>
   <script src="js/mood-orbits.js?v=20261201-photos"></script>
   <script src="js/tune-row.js?v=20261128-lanes2"></script>
-  <script src="js/explore-planet.js?v=20261205-phone-c"></script>
+  <script src="js/explore-planet.js?v=20261210-artists"></script>
   <script src="js/night-card.js?v=20261128-text-posts"></script>
-  <script src="js/orbiting-account.js?v=20261201-uploads2"></script>
+  <script src="js/orbiting-account.js?v=20261210-artists"></script>
   <script src="js/friend-search.js?v=20261201-public"></script>
   <script src="js/real-sky.js?v=20261013-real-sky"></script>
   <script src="js/shared-sky.js?v=20261013-real-sky"></script>
@@ -1036,7 +1037,7 @@
   <script src="js/page-memory.js?v=20261107-two-menus"></script>
   <script src="js/orbit-fresh.js?v=20261123-one-card"></script>
   <script src="js/orbit-state.js?v=20261113-source-status"></script>
-  <script src="js/orbiting-prototype.js?v=20261201-uploads2"></script>
+  <script src="js/orbiting-prototype.js?v=20261210-artists"></script>
   <script src="js/sky-words.js?v=20261108-night-cards"></script>
   <script src="js/depth-line.js?v=20261119-slide"></script>
   <script src="js/preview-toggle.js?v=20261104-folded"></script>
@@ -1048,11 +1049,11 @@
   <script src="js/chart-consent.js?v=20261128-phone-a"></script>
   <script src="js/agent-settings.js?v=20261112-cultivate"></script>
   <script src="js/public-page-settings.js?v=20261203-visits2"></script>
-  <script src="js/ether-sources.js?v=20261129-cooper"></script>
-  <script src="js/ether.js?v=20261128-lanes2"></script>
-  <script src="js/ether-drift.js?v=20261128-slow-spin"></script>
+  <script src="js/ether-sources.js?v=20261210-artists"></script>
+  <script src="js/ether.js?v=20261210-artists"></script>
+  <script src="js/ether-drift.js?v=20261210-artists"></script>
   <script src="js/beta-testers.js?v=20261205-admin-tidy"></script>
-  <script src="js/report-block.js?v=20261104-report-block"></script>
+  <script src="js/report-block.js?v=20261210-artists"></script>
   <script src="js/test-walk-admin.js?v=20261118-still"></script>
   <script src="js/voice-intent.js?v=20261125-my-chart"></script>
   <script src="js/ether-facets.js?v=20261113-ether-search"></script>
