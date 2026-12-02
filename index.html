@@ -38,7 +38,8 @@
   <link rel="stylesheet" href="css/orbit-guide.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/four-places.css?v=20261201-film">
   <link rel="stylesheet" href="css/orbit-menu.css?v=20261128-phone-a">
-  <link rel="stylesheet" href="css/orbit-feedback.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/orbit-feedback.css?v=20261211-talk">
+  <link rel="stylesheet" href="css/orbit-recorder.css?v=20261211-talk">
   <link rel="stylesheet" href="css/wander-dock.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/tune-row.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/depth-line.css?v=20261128-phone-a">
@@ -365,6 +366,7 @@
           <div class="admin-view" id="adminViewFeedback" role="tabpanel" aria-labelledby="adminTabFeedback" hidden>
             <div class="admin-feedback-top" id="adminFeedbackTop"></div>
             <div class="admin-inbox" id="adminInbox"></div>
+            <div class="admin-recordings" id="adminRecordings" hidden></div>
             <div class="admin-reports" id="adminReports" hidden></div>
             <div class="admin-tests" id="adminTests" hidden></div>
           </div>
@@ -462,10 +464,27 @@
           <li>Some Instagram links won’t load.</li>
         </ul>
       </details>
-      <form id="orbitFeedbackForm">
+      <!-- Two ways in: type a note, or talk orbit through (js/orbit-recorder.js). -->
+      <div class="orbit-feedback__ways" id="orbitFeedbackWays" role="tablist" aria-label="How to send feedback">
+        <button type="button" role="tab" id="orbitFeedbackWayWrite" aria-selected="true" aria-controls="orbitFeedbackForm">write it</button>
+        <button type="button" role="tab" id="orbitFeedbackWayTalk" aria-selected="false" aria-controls="orbitFeedbackTalk" tabindex="-1">talk it through</button>
+      </div>
+      <div class="orbit-feedback__talk" id="orbitFeedbackTalk" role="tabpanel" aria-labelledby="orbitFeedbackWayTalk" hidden>
+        <p class="orbit-feedback__say">want to talk us through it? ✦</p>
+        <p class="orbit-feedback__talk-text" id="orbitTalkText">record your screen and voice while you try orbit. say out loud:</p>
+        <ul class="orbit-feedback__talk-list"><li>what’s confusing</li><li>what feels off</li><li>what you wish was here</li></ul>
+        <small class="orbit-feedback__hint" id="orbitTalkHint">only nicole hears it. your screen glows while it’s recording. stop anytime.</small>
+        <p class="orbit-feedback__status" id="orbitTalkStatus" role="status" aria-live="polite"></p>
+        <div class="orbit-feedback__talk-actions">
+          <label class="orbit-feedback__alt" id="orbitTalkUploadLabel" for="orbitTalkUpload">add a screen recording instead</label>
+          <input class="orbit-feedback__file" id="orbitTalkUpload" type="file" accept="video/mp4,video/quicktime,video/webm">
+          <button class="orbit-feedback__send" id="orbitTalkStart" type="button">start recording</button>
+        </div>
+      </div>
+      <form id="orbitFeedbackForm" role="tabpanel" aria-labelledby="orbitFeedbackWayWrite">
         <label class="orbit-feedback__label" for="orbitFeedbackMessage">your note</label>
         <textarea id="orbitFeedbackMessage" rows="5" maxlength="2000" required placeholder="what happened?"></textarea>
-        <small class="orbit-feedback__hint">Your note includes which part of Orbit you’re on and your screen size, to help find the bug.</small>
+        <small class="orbit-feedback__hint">Your note includes which part of Orbit you’re on and your screen size, to help find the bug. Don’t feel like typing? Tap talk it through.</small>
         <p class="orbit-feedback__status" id="orbitFeedbackStatus" role="status" aria-live="polite"></p>
         <button class="orbit-feedback__send" id="orbitFeedbackSend" type="submit">send</button>
       </form>
@@ -1015,7 +1034,7 @@
   <script src="js/tune-row.js?v=20261128-lanes2"></script>
   <script src="js/explore-planet.js?v=20261210-artists"></script>
   <script src="js/night-card.js?v=20261128-text-posts"></script>
-  <script src="js/orbiting-account.js?v=20261210-artists"></script>
+  <script src="js/orbiting-account.js?v=20261211-talk"></script>
   <script src="js/friend-search.js?v=20261201-public"></script>
   <script src="js/real-sky.js?v=20261013-real-sky"></script>
   <script src="js/shared-sky.js?v=20261013-real-sky"></script>
@@ -1030,7 +1049,8 @@
   <script src="js/loading-lines.js?v=20261005-lines"></script>
   <script src="js/phone-push.js?v=20261127-push"></script>
   <script src="js/orbit-menu.js?v=20261204-signals"></script>
-  <script src="js/orbit-feedback.js?v=20261113-steps"></script>
+  <script src="js/orbit-feedback.js?v=20261211-talk"></script>
+  <script src="js/orbit-recorder.js?v=20261211-talk"></script>
   <script src="js/four-places.js?v=20261201-film"></script>
   <script src="js/orbit-guide.js?v=20261113-descent"></script>
   <!-- Before orbiting-prototype.js, so it hears the orbit open even when the profile loads instantly. -->
@@ -1055,6 +1075,7 @@
   <script src="js/beta-testers.js?v=20261205-admin-tidy"></script>
   <script src="js/report-block.js?v=20261210-artists"></script>
   <script src="js/test-walk-admin.js?v=20261118-still"></script>
+  <script src="js/recordings-admin.js?v=20261211-talk"></script>
   <script src="js/voice-intent.js?v=20261125-my-chart"></script>
   <script src="js/ether-facets.js?v=20261113-ether-search"></script>
   <script src="js/ether-search.js?v=20261120-peoples-orbits"></script>
