@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>orbit studio</title>
+<!-- Calm mode first, so the studio reads orbit's calm answer too (js/calm-mode.js). -->
+<script src="js/calm-mode.js?v=20261117-calm"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Inter:wght@400;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/studio.css?v=20261217-studio">
+<!-- orbit studio: your orbit as a shape that moves to music, your hands and the mouse; record it in a format.
+     Opened over orbit (js/orbit-studio-door.js) for people the studio is switched on for in Admin.
+     No flashing anywhere: every sound reaction is a slow swell (Nicole is epileptic); calm is softer still. -->
+</head>
+<body><div class="gate" id="gate" hidden><div><p class="say" id="gateSay">the studio isn’t open for you yet</p><p id="gateText">nicole switches it on for people one at a time.</p><button class="pill solid" id="gateBack">back to orbit</button></div></div>
+
+<header class="top">
+  <span class="word">ORBIT</span>
+  <span class="hint">studio</span>
+  <span style="flex:1"></span>
+  <button class="ico" id="howBtn" title="every button, gesture and key, explained">help &amp; keys</button>
+  <button class="ico closeStudio" id="closeStudio" title="back to your orbit · the music stops">back to orbit  ✕</button>
+</header>
+
+<section id="v-studio" class="view on" aria-label="studio">
+  <div class="studio" id="studio">
+    <div class="stagewrap">
+      <div class="stage" id="stage">
+        <div class="loading" id="loading">opening the studio…</div>
+        <span class="chip-label" id="label">studio</span>
+        <span class="frameTag" id="frameTag"></span>
+        <div class="count" id="count" aria-live="polite"></div>
+        <div class="partyBar" id="partyBar"><span class="hint" style="color:var(--quiet)">full screen · esc to leave · ← → change the shape</span>
+          <select id="partyEvery" aria-label="change shape"><option value="0">keep this shape</option><option value="60">new shape every minute</option><option value="180" selected>new shape every 3 min</option><option value="600">new shape every 10 min</option></select>
+          <button class="pill" id="partyMenu" title="opens the menu over the full screen so you can change the shape, photos, music or mood without leaving (H)">☰  menu</button>
+          <button class="pill" id="partyLeave" title="leaves full screen (esc)">leave full screen</button></div>
+        <div class="stage-btns">
+          <button class="ico" id="menuBtn" title="opens the menu again: shapes, photos, music, mood (H)">☰  menu</button>
+          <button class="ico" id="cleanBtn" title="hides every button but stays in this window, not full screen · for recording the window with OBS or MadMapper · press K to bring the buttons back">hide buttons</button>
+          <button class="ico" id="fsBtn" title="fills the whole screen with only the shape · for a party, a TV or a room: it moves to the music and changes shape every few minutes · esc to leave (F)">⛶  full screen</button>
+        </div>
+        <div class="meters" title="bass · middle · high"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <div class="camBox" id="camBox"><video id="cam" playsinline muted></video><canvas id="camLines" width="400" height="300"></canvas></div>
+      </div>
+      <div class="bar">
+        <button class="pill solid" id="playBtn" style="min-width:132px">▶  play music</button>
+        <span class="grow"></span>
+        <select id="fmt" class="pill" aria-label="format" title="the shape of your video · vertical for reels and tiktok, square for posts, wide for youtube or a screen · the outline on the stage shows it"><option value="vertical">vertical 9:16</option><option value="square">square 1:1</option><option value="wide">wide 16:9</option></select>
+        <select id="len" class="pill" aria-label="length" title="how long your recording is"><option value="8">8 s loop</option><option value="15" selected>15 s</option><option value="30">30 s</option><option value="60">60 s</option></select>
+        <button class="pill solid rec" id="recBtn" title="counts 3, 2, 1, then records what’s inside the outline, with the music · or hold both palms up to the camera"><span class="dot"></span><span id="recLabel">record a piece</span></button>
+      </div>
+      <p class="hint" id="status" role="status" style="margin:8px 2px 0;min-height:20px"></p>
+    </div>
+
+    <aside class="panel" id="panel" aria-label="make a piece">
+      <div class="panelHead"><span>menu</span><button class="ico" id="panelBtn" title="closes this menu so the shape gets the whole width · ☰ menu on the stage brings it back (H)">close menu  ✕</button></div>
+      <details class="sec" open id="secShape"><summary><b>shape</b>what it is</summary><div class="in">
+        <div class="kindtabs" id="kinds" role="group" aria-label="kind of shape"></div>
+        <div class="shapeTiles" id="shapes"></div>
+        <div class="chips"><button class="chip" id="makeBtn" title="a photo, a video, or a 3D scan (.glb .ply .obj .splat) becomes a shape, made on this computer">+ make your own shape</button></div>
+        <input type="file" id="makeFile" hidden accept="image/*,video/*,.glb,.gltf,.ply,.obj,.splat">
+        <p class="note" id="shapeNote"></p>
+        <div class="line"><span class="lab" style="margin:0;min-width:44px" title="how big the shape is · scroll on the stage does the same">zoom</span><input type="range" id="zoom" min="15" max="250" value="100" aria-label="zoom"><span class="v" id="zoomVal">100%</span></div>
+      </div></details>
+
+      <details class="sec" open id="secFill"><summary><b>fill it with</b>what it’s made of</summary><div class="in">
+        <div class="seg" id="lookSeg" role="group" aria-label="look"></div>
+        <div id="photoBits" class="in" style="padding:0">
+          <div><p class="lab">photos from</p><div class="chips" id="sources"></div>
+            <input type="file" id="albumFile" multiple accept="image/*" hidden></div>
+          <div><p class="lab">lean toward a color</p><div class="chips" id="colors" aria-label="color"></div></div>
+          <div class="chips"><button class="chip" id="freshBtn" title="a fresh set you haven't seen yet">new photos</button><button class="chip" id="replayBtn" title="dots come out of the dark, then turn into photos (R)">replay reveal</button></div>
+        </div>
+      </div></details>
+
+      <details class="sec" open id="secMove"><summary><b>move it</b>with your hands or the mouse</summary><div class="in">
+        <div><p class="lab">with your camera</p>
+          <button class="camCard" id="camBtn" aria-pressed="false" title="lets your hands and body move the shape · the video never leaves this computer">
+            <span class="camThumb"><video id="camThumb" playsinline muted></video><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/></svg></span>
+            <span class="camText"><b id="camTitle">start camera</b><small id="camNote">your hands move the shape · nothing leaves this computer</small></span>
+            <span class="camState" id="camState">off</span>
+          </button>
+          <select id="camera" aria-label="camera" title="which camera to use" hidden></select>
+          <div class="gtiles" id="camToggles" role="group" aria-label="what the camera does"></div></div>
+        <div><p class="lab">with the mouse</p><div class="gtiles three" id="mouseSeg" role="group" aria-label="dragging with the mouse"></div>
+          <div class="chips" style="margin-top:9px"><button class="chip small" id="holdZoom" title="hold to zoom in, like an L frame with your hands · let go and it eases back">hold to zoom</button><button class="chip small" id="levelBtn" title="puts the tilt back to level">straighten it</button></div></div>
+      </div></details>
+
+      <details class="sec" open id="secSound"><summary><b>music</b>what it moves to</summary><div class="in">
+        <div class="cards" id="soundCards" role="group" aria-label="music"></div>
+        <div class="line" id="micLine"><span class="lab" style="margin:0;min-width:80px" title="a microphone, or BlackHole to hear Spotify (anything playing on this Mac) directly">sound from</span><select id="micSel" aria-label="sound from" title="a microphone, or BlackHole to hear Spotify (anything playing on this Mac) directly"><option value="">microphone</option></select></div>
+      </div></details>
+
+      <details class="sec" open id="secMood"><summary><b>mood</b>how it answers the music</summary><div class="in">
+        <div><div class="gtiles five" id="moods" role="group" aria-label="mood"></div><p class="moodNote" id="moodNote"></p></div>
+        <button class="switchRow" id="calmBtn" role="switch" aria-checked="false" title="on by itself if your computer asks for less motion (C)"><span class="swText"><b>calm</b><small>less motion: softer bursts, slower settling</small></span><span class="toggle" aria-hidden="true"></span></button>
+        <div id="mainSliders"></div>
+        <details class="fine"><summary>more controls<small>swell, sparkle, settle, toward you</small></summary><div id="fine"></div></details>
+      </div></details>
+    </aside>
+  </div>
+</section>
+
+
+
+<div class="sheet" id="sheet" role="dialog" aria-label="your piece is ready">
+  <div class="card">
+    <video id="outVideo" controls loop playsinline></video>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <p class="say">your piece is ready</p>
+      <p class="hint" id="outInfo"></p>
+      <p class="note">save it, then post it anywhere · pinning pieces to your page comes next</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="pill" id="saveFile">save to my computer</button>
+        <button class="pill solid" id="doneBtn">done</button>
+        <button class="pill" id="againBtn">record again</button>
+      </div>
+      <p class="status" id="saveStatus" role="status"></p>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="howSheet" role="dialog" aria-label="how to move it">
+  <div class="card one how">
+    <p class="say">how to move it</p>
+    <dl>
+      <dt>your hand</dt><dd>sweep through it to part the photos · a quick swipe sideways spins it, up or down tips it</dd>
+      <dt>L frame</dt><dd>make an L with each hand (first finger up, thumb out) and frame the shape: it zooms in, closer the smaller your frame · hold it and it keeps going (up to 6×) · drop your hands and it eases back · no camera: hold “hold to zoom”</dd>
+      <dt>pinch</dt><dd>with pinch to turn on, thumb to first finger grabs it: move your hand to turn and tilt it, open to let go</dd>
+      <dt>full screen</dt><dd>full screen with only the shape, for a party or a room: it listens to the room if nothing’s playing, keeps the screen awake, and moves to a new shape every few minutes · move the mouse for the bar · esc to leave · hide buttons is the same without full screen, for recording the window with OBS or MadMapper</dd>
+      <dt>palms up</dt><dd>hold both open hands up for a second and it counts 3, 2, 1 and records, so you can start without touching anything</dd>
+      <dt>body</dt><dd>with body on, walk, lean or reach through it (stand back so the camera sees head to hips)</dd>
+      <dt>you in it</dt><dd>show me in it puts you softly behind the shape, and in your recording</dd>
+      <dt>mouse</dt><dd>push it: drag pushes like a hand · tilt it: drag up or down tips it, sideways turns it, and it stays where you leave it (straighten it puts it back) · scroll to zoom</dd>
+      <dt>sound</dt><dd>the built-in beat, your own song (or drop one anywhere), or listen to the room · for Spotify, install BlackHole (free), send the Mac’s sound to it and pick it in sound from</dd>
+      <dt>mood</dt><dd>drift (soft) · pulse (keeps its shape) · burst (breaks into particles, photos fly at you) · wild (big, lingering) · original (follows the loudness) · fine-tune has each control</dd>
+      <dt>your shape</dt><dd>a photo or video’s nearest object, or a 3D scan · drop it anywhere · tap the photo to pick a different object</dd>
+      <dt>keys</dt><dd><kbd>space</kbd> play · <kbd>← →</kbd> shapes · <kbd>R</kbd> replay reveal · <kbd>− =</kbd> zoom · <kbd>C</kbd> calm · <kbd>H</kbd> open or close the menu · <kbd>K</kbd> hide buttons · <kbd>F</kbd> full screen · <kbd>Z</kbd> L frame · <kbd>P</kbd> pinch · <kbd>B</kbd> body · <kbd>T</kbd> tilt · <kbd>M</kbd> push</dd>
+    </dl>
+    <div><button class="pill solid" id="howClose">got it</button></div>
+  </div>
+</div>
+
+<input type="file" id="songFile" accept="audio/*" hidden>
+<audio id="song"></audio>
+<script src="js/shape-maker.js?v=20261201-choose"></script>
+<script type="module" src="js/studio.js?v=20261217-studio-d"></script>
+</body>
+</html>
