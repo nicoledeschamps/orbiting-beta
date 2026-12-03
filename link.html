@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <style data-first-paint>html { background: #000; }</style>
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>Orbit · your link</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Archivo:wdth,wght@125,900&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/welcome.css?v=20261128-phone-a">
+</head>
+<body class="account-access">
+  <!-- Every orbit email lands here: one tap spends the link's one-time code, then the person goes where the email meant. -->
+  <header class="top">
+    <a class="wordmark" href="welcome.html" aria-label="Orbit">Orbit</a>
+  </header>
+
+  <div class="sheet is-page" role="main">
+    <section class="sheet-inner" aria-labelledby="linkTitle">
+      <p class="eyebrow" id="linkEyebrow">from your email</p>
+      <h1 class="heading" id="linkTitle">step inside.</h1>
+      <p class="body" id="linkStatus" role="status" aria-live="polite">tap below to continue.</p>
+      <div class="row">
+        <button class="cta" id="linkGo" type="button">continue</button>
+      </div>
+      <a class="quiet" href="login.html?signin">back to sign in</a>
+    </section>
+  </div>
+
+  <script src="js/orbiting-account.js?v=20261214-emails"></script>
+  <script src="js/email-link.js?v=20261212-emails"></script>
+  <script src="js/keep-files.js?v=20261205-phone-c" defer></script>
+</body>
+</html>
