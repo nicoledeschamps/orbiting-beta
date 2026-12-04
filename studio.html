@@ -9,7 +9,7 @@
 <script src="js/calm-mode.js?v=20261117-calm"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Inter:wght@400;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/studio.css?v=20261204-extras">
+<link rel="stylesheet" href="css/studio.css?v=20261223-orbit-songs">
 <!-- orbit studio: your orbit as a shape that moves to music, your hands and the mouse; record it in a format.
      Opened over orbit (js/orbit-studio-door.js) for people the studio is switched on for in Admin.
      No flashing anywhere: every sound reaction is a slow swell (Nicole is epileptic); calm is softer still. -->
@@ -144,6 +144,13 @@
     <ul class="pieceList" id="pieceList"></ul>
   </div>
 </div>
+<div class="sheet" id="songsSheet" role="dialog" aria-label="a song from my orbit">
+  <div class="card piecesCard">
+    <div class="piecesHead"><p class="say">a song from my orbit</p><button class="ico" id="songsClose" type="button">close ✕</button></div>
+    <p class="note" id="songsNote">30-second previews from spotify and apple music · on your page the song plays from there, beside your piece</p>
+    <ul class="songList" id="songList"></ul>
+  </div>
+</div>
 <div class="sheet" id="howSheet" role="dialog" aria-label="how to move it">
   <div class="card one how">
     <p class="say">how to move it</p>
@@ -171,7 +178,8 @@
 
 <input type="file" id="songFile" accept="audio/*" hidden>
 <audio id="song"></audio>
+<audio id="orbitSong" crossorigin="anonymous" loop preload="none"></audio>
 <script src="js/shape-maker.js?v=20261201-choose"></script>
-<script type="module" src="js/studio.js?v=20261205-loop-audio"></script>
+<script type="module" src="js/studio.js?v=20261223-orbit-songs"></script>
 </body>
 </html>
