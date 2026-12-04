@@ -52,7 +52,7 @@
   <link rel="stylesheet" href="css/orbit-comets-inbox.css?v=20261218-signal-photo">
   <link rel="stylesheet" href="css/orbit-signals.css?v=20261217-ignore">
   <link rel="stylesheet" href="css/photo-breakdown.css?v=20261123-one-card">
-  <link rel="stylesheet" href="css/beta-testers.css?v=20261217-studio">
+  <link rel="stylesheet" href="css/beta-testers.css?v=20261219-readings">
   <link rel="stylesheet" href="css/mood-orbits.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/orbit-shape.css?v=20261217-glide">
   <link rel="stylesheet" href="css/friend-back.css?v=20261128-phone-a">
@@ -355,6 +355,8 @@
             <button class="admin-tab" id="adminTabPeople" type="button" role="tab" aria-selected="true" aria-controls="adminViewPeople" data-admin-view="people">people</button>
             <button class="admin-tab" id="adminTabFeedback" type="button" role="tab" aria-selected="false" aria-controls="adminViewFeedback" data-admin-view="feedback">feedback</button>
             <button class="admin-tab" id="adminTabUsage" type="button" role="tab" aria-selected="false" aria-controls="adminViewUsage" data-admin-view="usage">what’s used</button>
+            <!-- Nicole only (readings-admin.js shows it); everyone's Reading Your Orbit, answers and how far they got. -->
+            <button class="admin-tab" id="adminTabReadings" type="button" role="tab" aria-selected="false" aria-controls="adminViewReadings" data-admin-view="readings" hidden>readings</button>
           </div>
           <div class="admin-view" id="adminViewPeople" role="tabpanel" aria-labelledby="adminTabPeople">
             <div class="admin-counts" id="adminCounts"></div>
@@ -375,6 +377,9 @@
           </div>
           <div class="admin-view" id="adminViewUsage" role="tabpanel" aria-labelledby="adminTabUsage" hidden>
             <div class="admin-usage" id="adminUsage"></div>
+          </div>
+          <div class="admin-view" id="adminViewReadings" role="tabpanel" aria-labelledby="adminTabReadings" hidden>
+            <div class="admin-readings" id="adminReadings"></div>
           </div>
         </section>
 
@@ -1038,7 +1043,7 @@
   <script src="js/tune-row.js?v=20261128-lanes2"></script>
   <script src="js/explore-planet.js?v=20261219-take-out"></script>
   <script src="js/night-card.js?v=20261128-text-posts"></script>
-  <script src="js/orbiting-account.js?v=20261219-take-out"></script>
+  <script src="js/orbiting-account.js?v=20261219-readings-b"></script>
   <script src="js/friend-search.js?v=20261201-public"></script>
   <script src="js/real-sky.js?v=20261013-real-sky"></script>
   <script src="js/shared-sky.js?v=20261013-real-sky"></script>
@@ -1049,7 +1054,7 @@
   <script src="js/edge-back.js?v=20261205-phone-c3"></script>
   <script src="js/wander-sky.js?v=20261020-dock"></script>
   <script src="js/guest-notes.js?v=20261202-notes"></script>
-  <script src="js/orbit-notifications.js?v=20261218-reading-note"></script>
+  <script src="js/orbit-notifications.js?v=20261219-studio-note"></script>
   <script src="js/loading-lines.js?v=20261005-lines"></script>
   <script src="js/phone-push.js?v=20261127-push"></script>
   <script src="js/orbit-menu.js?v=20261217-studio"></script>
@@ -1081,13 +1086,14 @@
   <script src="js/report-block.js?v=20261210-artists"></script>
   <script src="js/test-walk-admin.js?v=20261118-still"></script>
   <script src="js/recordings-admin.js?v=20261212-delete"></script>
+  <script src="js/readings-admin.js?v=20261219-readings"></script>
   <script src="js/my-recordings.js?v=20261212-delete"></script>
   <script src="js/voice-intent.js?v=20261218-saved-finds"></script>
   <script src="js/ether-facets.js?v=20261113-ether-search"></script>
   <script src="js/ether-search.js?v=20261120-peoples-orbits"></script>
   <script src="js/orbit-voice.js?v=20261129-cooper"></script>
-  <script src="js/orbit-reading.js?v=20261216-reading"></script>
-  <script src="js/orbit-reading-entry.js?v=20261216-reading"></script>
+  <script src="js/orbit-reading.js?v=20261219-answers"></script>
+  <script src="js/orbit-reading-entry.js?v=20261219-answers"></script>
   <script src="js/settings-groups.js?v=20261216-reading"></script>
   <script src="js/keep-files.js?v=20261205-phone-c" defer></script>
   <section class="sr-only" aria-label="about orbit">
