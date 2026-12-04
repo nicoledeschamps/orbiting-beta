@@ -9,7 +9,7 @@
 <script src="js/calm-mode.js?v=20261117-calm"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Inter:wght@400;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/studio.css?v=20261204-phone-d">
+<link rel="stylesheet" href="css/studio.css?v=20261204-extras">
 <!-- orbit studio: your orbit as a shape that moves to music, your hands and the mouse; record it in a format.
      Opened over orbit (js/orbit-studio-door.js) for people the studio is switched on for in Admin.
      No flashing anywhere: every sound reaction is a slow swell (Nicole is epileptic); calm is softer still. -->
@@ -49,14 +49,19 @@
         <button class="pill solid" id="playBtn" style="min-width:132px">▶  play music</button>
         <span class="grow"></span>
         <select id="fmt" class="pill" aria-label="format" title="the shape of your video · vertical for reels and tiktok, square for posts, wide for youtube or a screen · the outline on the stage shows it"><option value="vertical">vertical 9:16</option><option value="square">square 1:1</option><option value="wide">wide 16:9</option></select>
-        <select id="len" class="pill" aria-label="length" title="how long your recording is"><option value="8">8 s loop</option><option value="15" selected>15 s</option><option value="30">30 s</option><option value="60">60 s</option></select>
+        <select id="len" class="pill" aria-label="length" title="how long your recording is"><option value="8">8 s seamless loop</option><option value="15" selected>15 s</option><option value="30">30 s</option><option value="60">60 s</option></select>
         <button class="pill solid rec" id="recBtn" title="counts 3, 2, 1, then records what’s inside the outline, with the music · or hold both palms up to the camera"><span class="dot"></span><span id="recLabel">record a piece</span></button>
       </div>
       <p class="hint" id="status" role="status" style="margin:8px 2px 0;min-height:20px"></p>
     </div>
 
     <aside class="panel" id="panel" aria-label="make a piece">
-      <div class="panelHead"><span>menu</span><button class="ico" id="panelBtn" title="closes this menu so the shape gets the whole width · ☰ menu on the stage brings it back (H)">close menu  ✕</button></div>
+      <div class="panelHead"><button class="chip small quickBtn" id="quickBtn" type="button" title="one tap: a shape, a mood and the beat that go well together · change anything from there">✦ quick start</button><button class="ico" id="panelBtn" title="closes this menu so the shape gets the whole width · ☰ menu on the stage brings it back (H)">close menu  ✕</button></div>
+      <details class="sec" open id="secLooks"><summary><b>my looks</b>save one, come back to it</summary><div class="in">
+        <div class="looks" id="looks"></div>
+        <div class="chips"><button class="chip" id="saveLookBtn" type="button" title="keeps this shape, mood, photos and color on this device, so you can come back to it">+ save this look</button></div>
+      </div></details>
+
       <details class="sec" open id="secShape"><summary><b>shape</b>what it is</summary><div class="in">
         <div class="kindtabs" id="kinds" role="group" aria-label="kind of shape"></div>
         <div class="shapeTiles" id="shapes"></div>
@@ -155,6 +160,9 @@
       <dt>mood</dt><dd>drift (soft) · pulse (keeps its shape) · burst (breaks into particles, photos fly at you) · wild (big, lingering) · original (follows the loudness) · fine-tune has each control</dd>
       <dt>your shape</dt><dd>a photo or video’s nearest object, or a 3D scan · drop it anywhere · tap the photo to pick a different object</dd>
       <dt>on a phone</dt><dd>tap and hold any button to see what it does · ☰ menu opens the menu from the bottom, tap the shape to close it · hold the phone out with the front camera and your hands move it · save to photos opens sharing: choose save video</dd>
+      <dt>quick start</dt><dd>one tap at the top of the menu gives you a shape, a mood and the beat that go well together · change anything from there</dd>
+      <dt>my looks</dt><dd>save this look keeps the shape, mood, photos and color on this device · tap a saved look to come back to it, × to forget it</dd>
+      <dt>8 s loop</dt><dd>the end flows into the start, so it plays forever without a jump · with the built-in beat it plays two bars first, then records four, and the music loops too · keep your hands still while it records</dd>
       <dt>keys</dt><dd><kbd>space</kbd> play · <kbd>← →</kbd> shapes · <kbd>R</kbd> replay reveal · <kbd>− =</kbd> zoom · <kbd>C</kbd> calm · <kbd>H</kbd> open or close the menu · <kbd>K</kbd> hide buttons · <kbd>F</kbd> full screen · <kbd>Z</kbd> L frame · <kbd>P</kbd> pinch · <kbd>B</kbd> body · <kbd>T</kbd> tilt · <kbd>M</kbd> push</dd>
     </dl>
     <div><button class="pill solid" id="howClose">got it</button></div>
@@ -164,6 +172,6 @@
 <input type="file" id="songFile" accept="audio/*" hidden>
 <audio id="song"></audio>
 <script src="js/shape-maker.js?v=20261201-choose"></script>
-<script type="module" src="js/studio.js?v=20261204-phone-c"></script>
+<script type="module" src="js/studio.js?v=20261204-extras-d"></script>
 </body>
 </html>
