@@ -9,7 +9,7 @@
 <script src="js/calm-mode.js?v=20261117-calm"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Inter:wght@400;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/studio.css?v=20261217-studio">
+<link rel="stylesheet" href="css/studio.css?v=20261219-pieces">
 <!-- orbit studio: your orbit as a shape that moves to music, your hands and the mouse; record it in a format.
      Opened over orbit (js/orbit-studio-door.js) for people the studio is switched on for in Admin.
      No flashing anywhere: every sound reaction is a slow swell (Nicole is epileptic); calm is softer still. -->
@@ -20,6 +20,7 @@
   <span class="word">ORBIT</span>
   <span class="hint">studio</span>
   <span style="flex:1"></span>
+  <button class="ico" id="piecesBtn" title="the pieces pinned to your page · change who sees them, or delete them" hidden>my pieces</button>
   <button class="ico" id="howBtn" title="every button, gesture and key, explained">help &amp; keys</button>
   <button class="ico closeStudio" id="closeStudio" title="back to your orbit · the music stops">back to orbit  ✕</button>
 </header>
@@ -111,10 +112,19 @@
     <div style="display:flex;flex-direction:column;gap:14px">
       <p class="say">your piece is ready</p>
       <p class="hint" id="outInfo"></p>
-      <p class="note">save it, then post it anywhere · pinning pieces to your page comes next</p>
+      <div class="pinBox" id="pinBox">
+        <p class="pinHead">pin to my page</p>
+        <div class="chips" role="group" aria-label="who sees it" id="pinWho">
+          <button class="chip" type="button" data-who="everyone" aria-pressed="false" title="anyone who opens your page">everyone</button>
+          <button class="chip" type="button" data-who="friends" aria-pressed="true" title="people you orbit who orbit you back">friends</button>
+          <button class="chip" type="button" data-who="me" aria-pressed="false" title="only you, on your own orbit">only me</button>
+        </div>
+        <button class="pill solid" id="pinBtn" type="button">pin it</button>
+        <p class="note" id="pinNote">starts muted on your page · tap for sound</p>
+      </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="pill" id="saveFile">save to my computer</button>
-        <button class="pill solid" id="doneBtn">done</button>
+        <button class="pill" id="doneBtn">done</button>
         <button class="pill" id="againBtn">record again</button>
       </div>
       <p class="status" id="saveStatus" role="status"></p>
@@ -122,6 +132,13 @@
   </div>
 </div>
 
+<div class="sheet" id="piecesSheet" role="dialog" aria-label="my pieces">
+  <div class="card piecesCard">
+    <div class="piecesHead"><p class="say">my pieces</p><button class="ico" id="piecesClose" type="button">close ✕</button></div>
+    <p class="note" id="piecesNote">pinned to your page · 12 at most</p>
+    <ul class="pieceList" id="pieceList"></ul>
+  </div>
+</div>
 <div class="sheet" id="howSheet" role="dialog" aria-label="how to move it">
   <div class="card one how">
     <p class="say">how to move it</p>
@@ -146,6 +163,6 @@
 <input type="file" id="songFile" accept="audio/*" hidden>
 <audio id="song"></audio>
 <script src="js/shape-maker.js?v=20261201-choose"></script>
-<script type="module" src="js/studio.js?v=20261217-studio-d"></script>
+<script type="module" src="js/studio.js?v=20261219-pieces-b"></script>
 </body>
 </html>
