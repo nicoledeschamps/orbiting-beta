@@ -30,7 +30,7 @@
         <p class="op-eyebrow">Privacy</p>
         <h1 class="op-title">Your orbit, your data.</h1>
         <p class="legal-updated">Last updated 4 December 2026</p>
-        <p class="legal-lede">Orbit is a private beta made by Nicole Deschamps. This page explains what Orbit keeps about you, who can see it, and how to have it removed.</p>
+        <p class="legal-lede">Orbit is an open beta made by Nicole Deschamps. Anyone 16 or over can make an account. This page explains what Orbit keeps about you, who can see it, and how to have it removed.</p>
       </div>
 
       <section class="legal-summary" aria-labelledby="summaryTitle">
@@ -39,6 +39,7 @@
           <li>We keep only what Orbit needs to show your orbit and your friends' orbits.</li>
           <li>We never sell your data or use it for advertising.</li>
           <li>Your birth details and "only me" rings stay private to you.</li>
+          <li>Messages, comets and signals are only between you and that friend.</li>
           <li>Hand-tracking camera video never leaves your device.</li>
           <li>You can ask us to delete everything at any time.</li>
         </ul>
@@ -58,7 +59,11 @@
               <tr><td>Links to your boards</td><td>The Pinterest, Are.na, Cosmos, Behance, Spotify, Apple Music, YouTube, Shopify or Instagram pages you add, plus ring names and settings.</td></tr>
               <tr><td>What you do in Orbit</td><td>Which images you open in the Ether and for how long, and what you add, star, analyze, or remove. Used only to shape your own Ether. We never sell it, never show it to anyone else, and the team only sees totals across everyone. Deleting your account deletes it.</td></tr>
               <tr><td>Friends and activity</td><td>Who you follow, who follows you, what you save, your notifications, and when you last opened Orbit.</td></tr>
-              <tr><td>Feedback and invite requests</td><td>Anything you send us, including your name and note when you ask for an invite.</td></tr>
+              <tr><td>Messages, comets and signals</td><td>What you and a friend write to each other, the pictures and songs you send, and whether they were kept. Kept as your shared history until you delete a message or your account.</td></tr>
+              <tr><td>Stars, tags and visits</td><td>The photos you star (only you see your stars), the friends you tag in your photos, and a trace for a week when you open a friend's orbit, unless you hide it.</td></tr>
+              <tr><td>Work you send into the Ether</td><td>If you switch on “send into the ether” for one of your photos, a copy of it (without camera or location details) plus the words, medium and tags you give it.</td></tr>
+              <tr><td>Phone notifications</td><td>If you allow notifications in the iPhone app, a code for your phone so Orbit can send them. Signing out or turning them off removes it.</td></tr>
+              <tr><td>Feedback</td><td>Anything you send us, including screenshots you attach. Invite requests from before sign-up opened (name, email and note) are kept as a record. Ask and we will delete yours.</td></tr>
               <tr><td>Talk it through recordings</td><td>Only if you choose to record one from feedback: on a computer, the orbit tab you share and your voice; on a phone, your voice or a screen recording you add. We also note which pages of orbit you were on. Your browser or phone asks before anything records, and only Nicole and Tati, who help run the beta, can watch or hear them. Delete any of them yourself in Settings › your recordings; deleting your account removes them all.</td></tr>
               <tr><td>Reports and blocks</td><td>Who you report, why, and your note, so we can look into it. Only Orbit admins see reports; the person you report is never told it was you. Who you block, so you stay out of each other’s orbit.</td></tr>
               <tr><td>Instagram connection</td><td>If you connect Instagram, a locked access key so Orbit can read your posts. Ask us and we will remove it.</td></tr>
@@ -91,8 +96,9 @@
         </ul>
         <h3>People in the Ether and search</h3>
         <ul>
-          <li>Your username can be found in search, and images from the boards you share with everyone can drift into the Ether. Both are on by default, and you can turn each off in Settings.</li>
-          <li>Your uploaded photos, private rings and birth details never appear in the Ether.</li>
+          <li>Anyone with an Orbit account can find you in search by your username or name.</li>
+          <li>Images from the boards you share with everyone can drift into the Ether. To keep a board out, set its ring to friends or only me.</li>
+          <li>Your uploaded photos, private rings and birth details never appear in the Ether, unless you send one of your photos into the Ether yourself.</li>
         </ul>
         <h3>Anyone with your public page link</h3>
         <ul>
@@ -100,15 +106,22 @@
           <li>Visitors are counted without cookies. Orbit keeps only a daily count, the photos people opened and the shapes they chose, never who they are, for up to 400 days.</li>
           <li>If a visitor sends you a note, Orbit keeps their name, email and note for you until you clear it. Your email is never shown to them.</li>
         </ul>
-        <h3>The person running Orbit</h3>
+        <h3>Anyone at all</h3>
         <ul>
-          <li>Nicole can see account details, including saved orbit settings, to run the beta, fix problems and answer feedback. She does not share them with anyone else.</li>
+          <li>A photo you send into the Ether, with your name and the words you gave it, can be seen by anyone, including people without an account and search engines. Turning it off, removing the photo or deleting your account takes it down. Search engines may take a little longer to forget it.</li>
+        </ul>
+        <h3>The people running Orbit</h3>
+        <ul>
+          <li>Nicole can see account details, including your email and saved orbit settings, to run the beta, fix problems and answer feedback.</li>
+          <li>A small team helps her look after Orbit. They can see usernames, what each account has set up (as counts and yes or no, never your photos or birth details), feedback and reports. They never see your email. Tati, who helps run the beta, can also watch talk it through recordings you choose to make.</li>
+          <li>Orbit gives no one a way to read your messages, comets or signals. Nicole can reach the database to keep Orbit running, but does not read them unless you ask her to look into a problem or report someone.</li>
+          <li>Nobody outside these people is shown your data.</li>
         </ul>
       </section>
 
       <section class="legal-section" aria-labelledby="whereTitle">
         <h2 id="whereTitle">Where your data is kept</h2>
-        <p>Accounts, orbits and uploaded photos are stored with <a href="https://supabase.com/privacy" rel="noopener">Supabase</a> on servers in the eastern United States. Photos sit in a private store: each person has their own folder, and no photo has a public web address. Rules inside the database make sure each person can only read their own data and what others have chosen to share with them.</p>
+        <p>Accounts, orbits and uploaded photos are stored with <a href="https://supabase.com/privacy" rel="noopener">Supabase</a> on servers in the eastern United States. Photos sit in a private store: each person has their own folder, and no photo has a public web address, except a photo you send into the Ether yourself. Rules inside the database make sure each person can only read their own data and what others have chosen to share with them.</p>
         <p>The app itself is served by GitHub Pages.</p>
       </section>
 
@@ -118,11 +131,14 @@
         <ul>
           <li><strong>The platforms you add</strong>, such as Pinterest, Are.na, Cosmos and Behance, when your rings load their images.</li>
           <li><strong>Spotify and Apple</strong>, when you play a song preview.</li>
+          <li><strong>Apple</strong>, which delivers notifications to the iPhone app if you allow them. Orbit's server sends Apple the short notification text and your phone's code, nothing else.</li>
           <li><strong>Open-Meteo</strong>, when you look up your birth place. Only the place name you type is sent.</li>
           <li><strong><a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic</a></strong>, when you tap "analyze" on a photo. Orbit's server sends Anthropic's Claude a link to that photo, nothing else about you, and saves the reading so anyone who opens that photo later sees the same one.</li>
           <li><strong><a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic</a></strong>, when you ask orbit something in your own words that it can't read by itself. Orbit's server sends Claude only those words, to turn them into an action like "go to wander". Orbit keeps a daily count of these, not the words.</li>
           <li><strong><a href="https://deepgram.com/privacy" rel="noopener">Deepgram</a></strong>, when you tap "speak" in the ask bar. Your browser asks before the microphone turns on, and it records at most 15 seconds. Orbit's server sends that recording to Deepgram to turn it into words, then sends the words back to you to check. Orbit doesn't save the recording, and asks Deepgram not to keep it or use it to train its models. What Deepgram does with it is covered by Deepgram's own privacy policy.</li>
           <li><strong>Museum and library collections</strong> (The Met, Cleveland Museum of Art, the V&amp;A, NASA, the Library of Congress and others) when the Ether shows their images.</li>
+          <li><strong><a href="https://policies.google.com/privacy" rel="noopener">Google Workspace</a></strong>, which sends Orbit's emails (confirming your email, resetting your password) from support@whatorbitsyou.com. It sees your email address and the email Orbit sends you.</li>
+          <li><strong><a href="https://www.cloudflare.com/turnstile-privacy-policy/" rel="noopener">Cloudflare Turnstile</a></strong>, a bot check when you make an account, sign in or reset your password. It looks at your browser and connection to tell people from bots, usually without asking you anything. It doesn't see your password or your orbit.</li>
           <li><strong>Google and jsDelivr</strong>, which provide the fonts, 3D tools and on-device image tools Orbit downloads.</li>
         </ul>
       </section>
@@ -138,9 +154,15 @@
         </ul>
       </section>
 
+      <section class="legal-section" aria-labelledby="rightsTitle">
+        <h2 id="rightsTitle">Your rights</h2>
+        <p>Wherever you live, you can ask to see, copy, correct or delete what Orbit keeps about you, and to stop Orbit using it. Email <a href="mailto:support@whatorbitsyou.com">support@whatorbitsyou.com</a> and we will answer within 30 days.</p>
+        <p>Orbit uses your data only to run the service you signed up for. It never sells or shares your data for advertising. If you live in the EU, the UK or a US state with its own privacy law, such as California, you also have the right to complain to your local data protection authority.</p>
+      </section>
+
       <section class="legal-section" aria-labelledby="ageTitle">
         <h2 id="ageTitle">Age</h2>
-        <p>Orbit is for people aged 16 and over. If you believe someone younger has an account, tell us and we will remove it.</p>
+        <p>Orbit is for people aged 16 and over. When you make an account you confirm you are 16 or over. If you believe someone younger has an account, tell us and we will remove it.</p>
       </section>
 
       <section class="legal-section" aria-labelledby="changesTitle">
@@ -150,7 +172,7 @@
     </main>
 
     <footer class="legal-footer">
-      <span>Orbit · a private beta by Nicole Deschamps</span>
+      <span>Orbit · an open beta by Nicole Deschamps</span>
       <a href="terms.html">Terms</a>
       <a href="./">Back to Orbit</a>
     </footer>

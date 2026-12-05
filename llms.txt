@@ -2,11 +2,11 @@
 
 > orbit is a world that orbits you. each person sits at the centre of their own sky, and the things they love circle them in rings: images and posts pulled from pinterest, are.na, cosmos, behance, substack, youtube, spotify and their own uploads. every orbit is one person's taste, kept by them.
 
-orbit is invite-only for now. people request an invite on the welcome page. anyone can visit the ether without an account.
+orbit is in an open beta: anyone can make their own orbit at https://whatorbitsyou.com/?view=setup. anyone can visit the ether without an account.
 
 ## what an agent can do here
 
-- explain what orbit is and send people to request an invite: https://whatorbitsyou.com/welcome.html
+- explain what orbit is and send people to make their own orbit: https://whatorbitsyou.com/welcome.html
 - point people to the ether, a slow drift of art, space and images from are.na boards, NASA, SMK (national gallery of denmark), the V&A and other open collections: https://whatorbitsyou.com/ether.html
 - read the ether yourself, no sign in: https://whatorbitsyou.com/ether.md lists orbit's picked are.na channels with sample images, links and every block as json.
 - people's orbits need a sign-in. do not try to read them by scraping the app; it shows nothing useful without one. a connected agent can look at public orbits (below).
@@ -36,7 +36,7 @@ how a person connects: in their agent's connector settings (in claude: customize
 ## main pages
 
 - [orbit](https://whatorbitsyou.com/): the app (sign in needed)
-- [welcome](https://whatorbitsyou.com/welcome.html): what orbit is, and where to request an invite
+- [welcome](https://whatorbitsyou.com/welcome.html): what orbit is, and where to make your own orbit
 - [the ether](https://whatorbitsyou.com/ether.html): open to everyone, no sign in
 - [privacy](https://whatorbitsyou.com/privacy.html): what orbit keeps and who sees it
 - [terms](https://whatorbitsyou.com/terms.html)

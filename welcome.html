@@ -9,79 +9,240 @@
   <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <title>Orbit · what orbits you?</title>
-  <meta name="description" content="get lost in orbit. orbit is invite-only for now: request an invite.">
+  <meta name="description" content="orbit is a living portrait of your taste: the pictures, music and video you save, orbiting you. find people with your eye, share your orbit as a portfolio and drift through the ether. make your own orbit.">
   <link rel="alternate" type="text/plain" title="orbit for ai readers" href="/llms.txt">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Orbit">
   <meta property="og:url" content="https://whatorbitsyou.com/welcome.html">
   <meta property="og:title" content="Orbit · what orbits you?">
-  <meta property="og:description" content="get lost in orbit. invite-only for now: request an invite.">
+  <meta property="og:description" content="a living portrait of your taste: the things you save, orbiting you. make your own orbit.">
   <meta property="og:image" content="https://whatorbitsyou.com/assets/share/orbit-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="a ball of art, space and fashion pictures floating in the dark, over the words what orbits you?">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Orbit · what orbits you?">
-  <meta name="twitter:description" content="get lost in orbit. invite-only for now: request an invite.">
+  <meta name="twitter:description" content="a living portrait of your taste: the things you save, orbiting you. make your own orbit.">
   <meta name="twitter:image" content="https://whatorbitsyou.com/assets/share/orbit-card.jpg">
   <meta name="twitter:image:alt" content="a ball of art, space and fashion pictures floating in the dark, over the words what orbits you?">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Archivo:wdth,wght@125,900&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/welcome.css?v=20261128-phone-a">
+  <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Archivo:wdth,wght@125,900&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/welcome-story.css?v=20261205-story">
+  <link rel="stylesheet" href="css/welcome-sheet.css?v=20261225-open">
   <link rel="stylesheet" href="css/password-eye.css?v=20261128-phone-a">
-  <link rel="stylesheet" href="css/four-places.css?v=20261201-film">
   <!-- Calm mode first, so every part of the page reads the calm answer (js/calm-mode.js). -->
   <script src="js/calm-mode.js?v=20261117-calm"></script>
 </head>
 <body>
-  <!-- The film: your orbit, Wander, the Ether, back to you. Decoration only. -->
-  <div class="stage" id="stage" aria-hidden="true"></div>
-  <div class="vignette" aria-hidden="true"></div>
+<nav class="chapters" aria-label="chapters">
+<a href="#top" data-for="top">film</a>
+<a href="#a-shapes" data-for="a-shapes">shapes</a>
+<a href="#analyze" data-for="analyze">analyze</a>
+<a href="#friends" data-for="friends">community</a>
+<a href="#portfolio" data-for="portfolio">portfolio</a>
+<a href="#studio" data-for="studio">studio</a>
+<a href="#agents" data-for="agents">agents</a>
+<a href="#ether" data-for="ether">the ether</a>
+</nav>
 
-  <header class="top">
-    <span class="wordmark">Orbit</span>
-    <nav>
-      <a class="quiet how-link" href="#how">how it works</a>
-      <a class="quiet signin-top" href="login.html?signin" data-signin>sign in</a>
-      <a class="ether-link" href="ether.html"><span><span class="ether-long">drift into </span>the ether</span><span class="arrow" aria-hidden="true">→</span></a>
-    </nav>
-  </header>
+<section class="chapter" id="top" style="height:700vh">
+<div class="sticky">
+<div class="stage" id="heroStage" aria-hidden="true"></div>
+<canvas id="shapeCanvas" style="opacity:0" aria-label="your photos taking the shape of a heart, a shell, a space shuttle, an orchid and a brain"></canvas>
+<p class="shapename" id="shapeName" style="opacity:0"><b>heart</b></p>
+<header><span class="big" style="font-size:15px">Orbit</span><nav><a href="#a-shapes">how it works</a><a class="signin" href="login.html?signin" data-signin>sign in</a><a class="keep" href="ether.html" style="border:1px solid #3a3f46;padding:9px 14px;color:var(--ink)">the ether →</a></nav></header>
+<div class="words" id="heroWords">
+<h1 class="big" style="font-size:clamp(30px,5vw,68px)">What orbits you?</h1>
+<p>a living portrait of your taste: the things you save, orbiting you.</p>
+<a class="cta" href="./?view=setup">make your own orbit</a>
+</div>
+<p class="hint" id="hint">scroll ↓</p>
+<div class="say" id="filmSay" style="opacity:0">
+<div class="fl"><h2 class="big">pull in what you already save.</h2><p>pinterest, are.na, cosmos, behance, spotify, apple music, youtube, instagram, substack and your own photos, all in one orbit.</p></div>
+<div class="fl"><h2 class="big">turn your orbit into anything.</h2><p>33 shapes and counting, from a heart to a space shuttle. or make your own.</p></div>
+</div>
+</div>
+<span class="anchor" id="a-shapes" style="top:190vh"></span>
+</section>
 
-  <main class="subs">
-    <h1 class="visually-hidden">Orbit</h1>
-    <div class="tune is-out" id="tune">
-      <div class="search" aria-live="polite"><b>tune the ether</b><span id="query"></span></div>
-      <div class="chips" id="chips" role="group" aria-label="Words to tune the drift">
-        <span>try</span>
-        <button type="button" data-tag="fashion" aria-pressed="false">fashion</button>
-        <button type="button" data-tag="light" aria-pressed="false">light</button>
-        <button type="button" data-tag="interiors" aria-pressed="false">interiors</button>
-        <button type="button" data-tag="shrines" aria-pressed="false">shrines</button>
-        <button type="button" data-tag="flowers" aria-pressed="false">flowers</button>
-        <button type="button" data-tag="portraits" aria-pressed="false">portraits</button>
-      </div>
-      <!-- The quiet row under the real Tune search: shown as it looks in the app, not clickable here. -->
-      <p class="tune-row" aria-hidden="true">any time ▾ <i>·</i> everywhere ▾ <i>·</i> <span class="tune-color" id="tuneColor"><b></b><span class="color-word">color</span><span class="red-word">red</span> ▾</span></p>
-      <!-- The spectrum the app's color option opens (tune-row.js), shown as it looks there, not clickable here. -->
-      <div class="spectrum" id="spectrum" aria-hidden="true"><i data-color="red" id="pickedHue" style="background:hsl(356, 68%, 48%)"></i><i data-color="vermilion" style="background:hsl(10, 78%, 52%)"></i><i data-color="orange" style="background:hsl(27, 85%, 55%)"></i><i data-color="amber" style="background:hsl(40, 88%, 52%)"></i><i data-color="yellow" style="background:hsl(52, 90%, 56%)"></i><i data-color="olive" style="background:hsl(60, 40%, 36%)"></i><i data-color="green" style="background:hsl(125, 45%, 40%)"></i><i data-color="mint" style="background:hsl(150, 45%, 62%)"></i><i data-color="teal" style="background:hsl(178, 60%, 36%)"></i><i data-color="aqua" style="background:hsl(188, 65%, 55%)"></i><i data-color="sky" style="background:hsl(205, 70%, 65%)"></i><i data-color="blue" style="background:hsl(218, 70%, 48%)"></i><i data-color="navy" style="background:hsl(225, 60%, 24%)"></i><i data-color="indigo" style="background:hsl(245, 50%, 45%)"></i><i data-color="violet" style="background:hsl(268, 52%, 56%)"></i><i data-color="plum" style="background:hsl(295, 35%, 35%)"></i><i data-color="magenta" style="background:hsl(318, 65%, 50%)"></i><i data-color="pink" style="background:hsl(335, 70%, 72%)"></i><i data-color="brown" style="background:hsl(24, 45%, 30%)"></i><i data-color="black" style="background:hsl(0, 0%, 8%)"></i><i data-color="grey" style="background:hsl(0, 0%, 52%)"></i><i data-color="white" style="background:hsl(40, 25%, 93%)"></i></div>
-    </div>
-    <p class="line is-out" id="line" aria-live="polite"></p>
-    <p class="what">a living portrait of your taste: the things you save, orbiting you.</p>
-    <button class="cta" type="button" data-request>request an invite</button>
-  </main>
 
-  <footer class="bottom">
-    <button class="quiet small calm-toggle" type="button" data-calm-switch aria-pressed="false">calm mode</button>
-    <p class="credit">drifting in from the ether · are.na boards, NASA and SMK, National Gallery of Denmark</p>
-    <a class="quiet signin-bottom" href="login.html?signin" data-signin>sign in</a>
-  </footer>
-  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+<section class="chapter" id="analyze" style="height:190vh">
+<div class="sticky">
+<div class="an">
+<div class="art"><img src="assets/welcome-story/analyze-art.jpg" alt="a pen and ink sketch of gods and angels on swirling clouds, from SMK Copenhagen"><i class="scan" id="scan"></i></div>
+<div class="read" id="read">
+<div class="sw rv"><i style="background:#efe6d3">cream</i><i style="background:#c8bda8">wash</i><i style="background:#8e8273">grey</i><i style="background:#4a3f36;color:#ffffff88">ink</i></div>
+<div class="row rv"><b>LIGHT</b><span>a pale burst at the centre, where the clouds open up.</span></div>
+<div class="row rv"><b>COLOUR</b><span>aged cream paper, warm grey wash, brown ink.</span></div>
+<div class="row rv"><b>ARTWORK</b><span>a quick pen and ink sketch with grey wash, over pencil.</span></div>
+<div class="row rv"><b>PULLS FROM</b><span>baroque ceilings: an angel, a trident, gods on clouds.</span></div>
+<div class="row rv"><b>MOOD</b><span>busy and lifting. everything spirals up.</span></div>
+</div>
+</div>
+<div class="say"><h2 class="big">break any picture down.</h2><p>its light, its colours, what it pulls from, its mood. one tap.</p></div>
+</div>
+</section>
 
-  <!-- How it works, under the film: the four places, the same piece the app's guide uses. -->
-  <section class="how" id="how" aria-label="how orbit works"><div data-four-places></div></section>
+<section class="chapter" id="friends" style="height:820vh">
+<div class="sticky">
 
-  <!-- Sign in: the same sheet as the invite, signing in as the sign-in page does. -->
+<div class="panel" data-from="0" data-to=".24" id="pPeople">
+<div class="sky" id="sky"><svg id="skyLines" aria-hidden="true"></svg></div>
+<div class="say"><h2 class="big">find your people.</h2><p>orbit reads your taste and shows you people who keep the same things: strangers with your eye, close, near or far. never a score.</p></div>
+</div>
+
+<div class="panel" data-from=".24" data-to=".42" id="pMatch">
+<div class="match">
+<div class="ring" id="ringYou"><span class="who">you</span></div>
+<div class="pairs">
+<p class="kicker rv">you both like</p>
+<div class="pair rv"><img src="assets/welcome/a0.jpg" alt=""><img src="assets/welcome/f14.jpg" alt=""><span>white lace, worn like a ghost</span></div>
+<div class="pair rv"><img src="assets/welcome/f3.jpg" alt=""><img src="assets/welcome/f4.jpg" alt=""><span>clothes built like sculpture</span></div>
+<div class="pair rv"><img src="assets/welcome/n206.jpg" alt=""><img src="assets/welcome/n210.jpg" alt=""><span>nebulas that look like eyes</span></div>
+<p class="near rv"><b>close orbit</b> · <span class="ghost small">orbit closer</span></p>
+</div>
+<div class="ring" id="ringThem"><span class="who">@lyra</span></div>
+</div>
+<div class="say"><h2 class="big">see what you share.</h2><p>open anyone near you and see exactly what you both like. then orbit closer, and their saves join your sky.</p></div>
+</div>
+
+<div class="panel" data-from=".42" data-to=".62" id="pStar">
+<div class="cardwrap">
+<figure class="pcard"><img src="assets/welcome/f74.jpg" alt="a white dress gathered into soft folds"><figcaption><button type="button" class="act" id="starBtn">✦ star</button><button type="button" class="act">☄ comet</button><button type="button" class="act">➤ send</button><button type="button" class="act">◐ analyze</button></figcaption></figure>
+<div class="constellation"><p>your constellation</p><div class="cgrid"><img src="assets/welcome/f11.jpg" alt=""><img src="assets/welcome/f4.jpg" alt=""><img src="assets/welcome/f5.jpg" alt=""><img src="assets/welcome/f3.jpg" alt=""><img src="assets/welcome/f6.jpg" alt=""><img src="assets/welcome/f74.jpg" alt="" class="rv" id="newStar"></div></div>
+</div>
+<div class="say"><h2 class="big">star what you love.</h2><p>likes, without the count. nobody sees a number, and your stars gather into your constellation.</p></div>
+</div>
+
+<div class="panel" data-from=".62" data-to=".8" id="pComet">
+<div class="cardwrap">
+<figure class="pcard"><img src="assets/welcome/f5.jpg" alt="a long white dress against an old stone wall"><figcaption><button type="button" class="act">✦ star</button><button type="button" class="act on">☄ comet</button><button type="button" class="act">➤ send</button><button type="button" class="act">◐ analyze</button></figcaption>
+<p class="comet rv">☄ <b>@lyra</b> this is so you</p></figure>
+<p class="signal rv">➤ <b>@lyra</b> sent you a signal<br><span>“the ether is all lace tonight, come look”</span></p>
+</div>
+<div class="say"><h2 class="big">leave a comet. send a signal.</h2><p>a note left on a picture, or a message between two orbits.</p></div>
+</div>
+
+<div class="panel" data-from=".8" data-to="1.01" id="pHub">
+<div class="hub">
+<p class="hubhead">your orbit · today</p>
+<div class="hrow rv"><img src="assets/welcome/a0.jpg" alt=""><p><b>@lyra</b> starred a picture in your orbit</p></div>
+<div class="hrow rv"><img src="assets/welcome/f5.jpg" alt=""><p><b>@vega</b> left a comet: “where is this?”</p></div>
+<div class="hrow rv"><img src="assets/welcome/n210.jpg" alt=""><p><b>an orbit near you:</b> you both like nebulas that look like eyes</p></div>
+<div class="hrow rv"><img src="assets/welcome/f3.jpg" alt=""><p><b>@lyra</b> sent you a signal</p></div>
+<div class="hrow rv"><img src="assets/welcome/f6.jpg" alt=""><p><b>@altair</b> came by your orbit</p></div>
+</div>
+<div class="say"><h2 class="big">a community, in one hub.</h2><p>people near you, who starred, who came by, comets and signals. all in one place, and no feed to scroll.</p></div>
+</div>
+
+</div>
+</section>
+
+<section class="chapter" id="portfolio" style="height:380vh">
+<div class="sticky">
+<div class="browser">
+<div class="bbar"><i></i><i></i><i></i><span class="url">whatorbitsyou.com/@huesofsaturn</span></div>
+<video id="pfVideo" muted loop playsinline preload="metadata" poster="assets/welcome-story/pub-lap-poster.jpg" aria-label="the public orbit page of hues of saturn: her portrait in the centre, her saved pictures orbiting it, with her name, bio, instagram link and a send a note button"></video>
+</div>
+<div class="share rv" id="pfShare"><b class="copied">✓ link copied</b><span>whatorbitsyou.com/@huesofsaturn</span><span>save a picture · save a moving picture</span></div>
+<div class="result rv" id="pfResult"><p class="q">hues of saturn orbit</p><p class="u">whatorbitsyou.com › @huesofsaturn</p><h4>Hues of Saturn (@huesofsaturn) · Orbit</h4><p>Artist. Creative technologist. the images, music and words she keeps close. open it, no account needed.</p></div>
+<div class="say"><h2 class="big">your orbit is your portfolio.</h2><p id="pfSub">a public page at whatorbitsyou.com/@you, like this one. put it in your bio, send it to a client, let people find you online. anyone can open it and send you a note, no account needed.</p></div>
+</div>
+</section>
+
+<section class="chapter" id="studio" style="height:560vh">
+<div class="sticky">
+<div class="studio" aria-hidden="true">
+<div class="stg">
+<canvas id="stCv"></canvas>
+<i class="guide" id="g1"></i><i class="guide" id="g2"></i>
+<span class="tag tl">vertical 9:16 · what you'll record</span>
+<span class="recdot" id="stRec">● 0:00 / 0:15</span>
+<span class="tag bl" id="stInfo">heart · burst · 512 photos</span>
+<div class="stbar"><span class="pl wine" id="stPlay">▶ play music</span><span class="grow"></span><span class="pl hide-ph">vertical 9:16</span><span class="pl hide-ph">15 s</span><span class="pl wine" id="stRecBtn">● record a piece</span></div>
+</div>
+<div class="menu">
+<div class="sec" id="sec0"><h4><i>shape</i>what it is</h4><div class="cards" id="stCards"></div><div class="chips"><span class="chip">+ make your own shape</span></div></div>
+<div class="sec" id="sec1"><h4><i>fill it with</i>what it's made of</h4><div class="chips"><span class="chip on" id="cPhotos">photos</span><span class="chip" id="cDots">glowing dots</span></div><p class="lab">photos from</p><div class="chips"><span class="chip on">my orbit</span><span class="chip on">the ether</span><span class="chip">+ upload an album</span></div><p class="lab">lean toward a color</p><div class="swatch" id="stSw"><i class="on" style="background:conic-gradient(red,orange,yellow,green,blue,violet,red)"></i><i style="background:#b3263c"></i><i style="background:#e08a2c"></i><i style="background:#3f8f5a"></i><i style="background:#3a64b8"></i><i style="background:#ebe5da"></i></div></div>
+<div class="sec" id="sec2"><h4><i>music</i>what it moves to</h4><div class="chips"><span class="chip" id="cSong">♪ a song from my orbit</span><span class="chip">microphone</span></div><p class="lab">mood · how it answers the music</p><div class="chips"><span class="chip" id="cBurst">burst</span><span class="chip">calm</span></div></div>
+</div>
+</div>
+<div class="ready" id="stReady"><h5>your piece is ready</h5><small>pin to my page</small><div class="row2"><span class="chip">everyone</span><span class="chip on">friends</span><span class="chip">only me</span></div><div class="row2"><span class="pl wine">pin it</span><span class="pl">save to my computer</span></div><small>starts muted on your page · tap for sound</small></div>
+<div class="say">
+<div class="sl"><h2 class="big">pick a shape.</h2><p>a heart, a brain, a space shuttle, your zodiac sign. or turn a photo, a video or a 3d scan into a shape of your own.</p></div>
+<div class="sl"><h2 class="big">fill it with your world.</h2><p>photos from your orbit and the ether, glowing dots, or a lean toward one colour.</p></div>
+<div class="sl"><h2 class="big">make it move to music.</h2><p>a song from your orbit sets the beat. full screen turns it into a light show for a party or a room.</p></div>
+<div class="sl"><h2 class="big">record a piece. pin it to your page.</h2><p>vertical, square or wide, 8 seconds to a minute. choose who sees it, or save it and post it anywhere.</p></div>
+</div>
+</div>
+</section>
+
+<section class="chapter" id="agents" style="height:300vh">
+<div class="sticky">
+<div class="chat" id="chat">
+<div class="chathead"><span>claude · with your orbit connected</span><span>example</span></div>
+<div class="me rv">what keeps showing up in my orbit?</div>
+<div class="tool rv">orbit · about_my_orbit</div>
+<div class="tool rv">orbit · list_my_images</div>
+<div class="ai rv">a lot of deep red and cream, soft studio light on fashion, and old drawings next to space photographs. you save the same three things over and over: faces, folds of fabric, and the sky.<div class="thumbs"><img src="assets/welcome/f11.jpg" alt=""><img src="assets/welcome/f2.jpg" alt=""><img src="assets/welcome/f4.jpg" alt=""><img src="assets/welcome/f54.jpg" alt=""></div></div>
+</div>
+<div class="say"><h2 class="big">let your agent in.</h2><p>claude or chatgpt can read your orbit, only if you say yes.</p></div>
+</div>
+</section>
+
+
+
+<section class="chapter" id="ether" style="height:320vh">
+<div class="sticky">
+<div class="stage" id="etherStage" aria-hidden="true"></div>
+<div class="say"><h2 class="big">then drift into the ether.</h2><p>museums, archives, nasa and are.na, endlessly. search it by a word, a colour or a year, and pull what you love into your orbit.</p><p><a class="ghost" href="ether.html">try the ether, no sign-in →</a></p></div>
+</div>
+</section>
+
+<section class="forwho" id="for">
+<p class="when">who it’s for</p>
+<h2 class="big">for the curious.</h2>
+<a class="fw" href="#ether"><span class="fw-ims"><img src="assets/welcome/f21.jpg" alt="" loading="lazy"><img src="assets/welcome/f58.jpg" alt="" loading="lazy"><img src="assets/welcome/f75.jpg" alt="" loading="lazy"></span><span class="fw-t">for <em>explorers</em></span><span class="fw-d">drift through museums, archives and other people’s taste, and keep what pulls at you.</span><span class="fw-go">→</span></a>
+<a class="fw" href="#friends"><span class="fw-ims"><img src="assets/welcome/a0.jpg" alt="" loading="lazy"><img src="assets/welcome/f4.jpg" alt="" loading="lazy"><img src="assets/welcome/n210.jpg" alt="" loading="lazy"></span><span class="fw-t">for finding <em>your people</em></span><span class="fw-d">strangers with your eye, close, near or far. no follower counts.</span><span class="fw-go">→</span></a>
+<a class="fw" href="#friends"><span class="fw-ims"><img src="assets/welcome/f5.jpg" alt="" loading="lazy"><img src="assets/welcome/f14.jpg" alt="" loading="lazy"><img src="assets/welcome/f3.jpg" alt="" loading="lazy"></span><span class="fw-t">for <em>connecting</em>, not performing</span><span class="fw-d">stars without counts, comets on pictures, signals between orbits.</span><span class="fw-go">→</span></a>
+<a class="fw" href="#top"><span class="fw-ims"><img src="assets/welcome/f11.jpg" alt="" loading="lazy"><img src="assets/welcome/f65.jpg" alt="" loading="lazy"><img src="assets/welcome/n206.jpg" alt="" loading="lazy"></span><span class="fw-t">for anyone who saves <em>everything</em></span><span class="fw-d">pull it all into one orbit, from wherever you already keep it.</span><span class="fw-go">→</span></a>
+</section>
+
+<section class="words2" id="about">
+<h2 class="big">orbit, in words</h2>
+<p>orbit is a living portrait of your taste. it pulls in what you already save, from pinterest, are.na, cosmos, behance, spotify, apple music, youtube, instagram, substack and your own photos, and sets it orbiting you.</p>
+<p>it reads what you keep and connects you with people who keep the same things, in one hub: stars without counts, comets on pictures, signals between orbits. your public page at whatorbitsyou.com/@yourname works as a portfolio anyone can open.</p>
+<p>your sky is yours too: the real night sky from the moment you were born, with words that mean something to you hidden in it as stars, waiting to be found. you can even tune your ether to your natal chart.</p>
+<p>break any picture down, shape your orbit into a heart or a space shuttle, make pieces in the studio, drift through museum archives in the ether, or let claude or chatgpt read your orbit when you say yes.</p>
+</section>
+
+<section class="story2" id="story">
+<div class="st2-stick">
+<div class="st2-tiles" id="st2Tiles" aria-hidden="true"></div>
+<div class="st2-copy">
+<p class="when">how orbit came to be</p>
+<p class="st2-line" id="st2Line">i used to paint just for me. online, my art became a square in a grid, and so did i. but people aren't squares. we're everything that orbits us. so i built a place where you're <em>more than a grid.</em></p>
+<p class="sign" id="st2Sign">— <b>nicole</b>, @huesofsaturn</p>
+</div>
+</div>
+</section>
+
+<section class="end" id="end">
+<div>
+<h2 class="big" style="font-size:clamp(34px,6vw,88px)">What orbits you?</h2>
+<p>bring in what you save and see what orbits you.</p>
+<a class="cta" href="./?view=setup">make your own orbit</a>
+</div>
+</section>
+
+<footer class="foot">
+<button class="calm-toggle" type="button" data-calm-switch aria-pressed="false">calm mode</button>
+<a href="privacy.html">privacy</a><a href="terms.html">terms</a><a href="https://whatorbitsyou.com/llms.txt">for ai readers</a><a href="login.html?signin" data-signin>sign in</a>
+<p class="credit">pictures from are.na boards, NASA and SMK, National Gallery of Denmark</p>
+</footer>
+
+  <!-- Sign in, as the sign-in page does. -->
   <div class="sheet" id="signinSheet" role="dialog" aria-modal="true" aria-labelledby="signinHeading" hidden>
     <div class="sheet-inner">
       <p class="eyebrow">welcome back</p>
@@ -99,49 +260,16 @@
           <button class="quiet" type="button" data-close>back to the night sky</button>
         </div>
       </form>
-      <p class="hint">invited to the beta? use your personal setup link to choose a password first.</p>
-      <p class="legal"><button class="link" type="button" data-request>not on orbit yet? request an invite</button></p>
+      <p class="hint">got a setup link from us? use it to choose your password first.</p>
+      <p class="legal"><a class="link" href="./?view=setup">new here? make your own orbit</a></p>
     </div>
   </div>
 
-  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetHeading" hidden>
-    <div class="sheet-inner">
-      <p class="eyebrow">orbit is invite-only for now</p>
-      <h2 class="heading" id="sheetHeading">build your orbit.</h2>
-      <p class="body" id="sheetBody">leave your name and email and we’ll send an invite when there’s a spot in the sky.</p>
-      <form class="form" id="form" novalidate>
-        <div class="names">
-          <label class="field">first name<input class="input" id="first" name="first" type="text" autocomplete="given-name" required maxlength="60"></label>
-          <label class="field">last name<input class="input" id="last" name="last" type="text" autocomplete="family-name" required maxlength="60"></label>
-        </div>
-        <label class="field">email<input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"></label>
-        <label class="field">what would you pull into orbit? <span class="optional">(optional)</span><input class="input" id="note" name="note" type="text" maxlength="280"></label>
-        <p class="status" id="status" role="status" aria-live="polite"></p>
-        <div class="row">
-          <button class="cta" id="send" type="submit">request an invite</button>
-          <button class="quiet" type="button" data-close>back to the night sky</button>
-        </div>
-      </form>
-      <p class="thanks" id="thanks" hidden></p>
-      <button class="quiet" type="button" data-close id="thanksClose" hidden>back to the night sky</button>
-      <p class="legal"><button class="link" type="button" data-signin>already in orbit? sign in</button></p>
-      <p class="legal"><a href="privacy.html">privacy</a> · <a href="terms.html">terms</a></p>
-    </div>
-  </div>
-
-  <script src="js/orbiting-account.js?v=20261224-public-comets"></script>
+  <script src="js/orbiting-account.js?v=20261226-botcheck"></script>
   <script src="js/orbit-preview-scene.js?v=20261027-film-spin"></script>
   <script src="js/password-eye.js?v=20261030-eye"></script>
-  <script src="js/welcome-film.js?v=20261128-phone-a"></script>
-  <script src="js/four-places.js?v=20261201-film"></script>
+  <script src="js/welcome-sheets.js?v=20261225-open"></script>
+  <script src="js/welcome-story.js?v=20261205-story"></script>
   <script src="js/keep-files.js?v=20261205-phone-c" defer></script>
-  <section class="visually-hidden" aria-label="about orbit">
-    <h2>about orbit</h2>
-    <p>orbit (what orbits you) turns your taste into a living portrait of you. it pulls the images, music and video you already save, from pinterest, are.na, cosmos, behance, spotify, apple music, youtube, instagram and your own photos, into rings that orbit a portrait of you.</p>
-    <p>friends orbit you too: wander into their worlds and send each other stars, comets and signals. there are no likes and no follower counts.</p>
-    <p>the ether is an endless drift of public art, space photography and orbit's picks that learns your taste as you go. anyone can try it without an account at <a href="https://whatorbitsyou.com/ether.html">whatorbitsyou.com/ether.html</a>.</p>
-    <p>you can ask orbit to find, open or arrange things, have it analyze why a picture pulls you in, and, with your permission, let an ai assistant like claude read your orbit and help you set it up.</p>
-    <p>orbit is in an invite-only beta. more for ai readers: <a href="https://whatorbitsyou.com/llms.txt">whatorbitsyou.com/llms.txt</a></p>
-  </section>
 </body>
 </html>
