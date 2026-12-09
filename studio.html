@@ -9,7 +9,7 @@
 <script src="js/calm-mode.js?v=20261117-calm"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Inter:wght@400;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/studio.css?v=20261223-orbit-songs">
+<link rel="stylesheet" href="css/studio.css?v=20261209-hod4">
 <!-- orbit studio: your orbit as a shape that moves to music, your hands and the mouse; record it in a format.
      Opened over orbit (js/orbit-studio-door.js) for people the studio is switched on for in Admin.
      No flashing anywhere: every sound reaction is a slow swell (Nicole is epileptic); calm is softer still. -->
@@ -20,6 +20,7 @@
   <span class="word">ORBIT</span>
   <span class="hint">studio</span>
   <span style="flex:1"></span>
+  <button class="ico" id="hodBtn" title="hues of dispositions · effects on your own video that move to its sound · add a piece to your orbit">hues of dispositions</button>
   <button class="ico" id="piecesBtn" title="the pieces pinned to your page · change who sees them, or delete them" hidden>my pieces</button>
   <button class="ico" id="howBtn" title="every button, gesture and key, explained">help &amp; keys</button>
   <button class="ico closeStudio" id="closeStudio" title="back to your orbit · the music stops">back to orbit  ✕</button>
@@ -56,7 +57,7 @@
     </div>
 
     <aside class="panel" id="panel" aria-label="make a piece">
-      <div class="panelHead"><button class="chip small quickBtn" id="quickBtn" type="button" title="one tap: a shape, a mood and the beat that go well together · change anything from there">✦ quick start</button><button class="ico" id="panelBtn" title="closes this menu so the shape gets the whole width · ☰ menu on the stage brings it back (H)">close menu  ✕</button></div>
+      <div class="panelHead"><button class="chip small quickBtn" id="quickBtn" type="button" title="one tap: a shape, a mood and the beat that go well together · change anything from there">✦ quick start</button><button class="chip small hodMenuBtn" id="hodMenuBtn" type="button" title="hues of dispositions · effects on your own video that move to its sound">video</button><button class="ico" id="panelBtn" title="closes this menu so the shape gets the whole width · ☰ menu on the stage brings it back (H)">close menu  ✕</button></div>
       <details class="sec" open id="secLooks"><summary><b>my looks</b>save one, come back to it</summary><div class="in">
         <div class="looks" id="looks"></div>
         <div class="chips"><button class="chip" id="saveLookBtn" type="button" title="keeps this shape, mood, photos and color on this device, so you can come back to it">+ save this look</button></div>
@@ -180,6 +181,6 @@
 <audio id="song"></audio>
 <audio id="orbitSong" crossorigin="anonymous" loop preload="none"></audio>
 <script src="js/shape-maker.js?v=20261204-memory"></script>
-<script type="module" src="js/studio.js?v=20261224-app-save"></script>
+<script type="module" src="js/studio.js?v=20261208-hod2"></script>
 </body>
 </html>
