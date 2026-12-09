@@ -1,0 +1,146 @@
+[
+ {
+  "id": "fashion",
+  "label": "fashion",
+  "pics": [
+   "fashion-1.jpg",
+   "fashion-2.jpg",
+   "fashion-3.jpg",
+   "fashion-4.jpg",
+   "fashion-5.jpg",
+   "fashion-6.jpg"
+  ]
+ },
+ {
+  "id": "rooms",
+  "label": "rooms + interiors",
+  "pics": [
+   "rooms-1.jpg",
+   "rooms-2.jpg",
+   "rooms-3.jpg",
+   "rooms-4.jpg",
+   "rooms-5.jpg",
+   "rooms-6.jpg"
+  ]
+ },
+ {
+  "id": "art",
+  "label": "art",
+  "pics": [
+   "art-1.jpg",
+   "art-2.jpg",
+   "art-3.jpg",
+   "art-4.jpg",
+   "art-5.jpg",
+   "art-6.jpg"
+  ]
+ },
+ {
+  "id": "photo",
+  "label": "photography",
+  "pics": [
+   "photo-1.jpg",
+   "photo-2.jpg",
+   "photo-3.jpg",
+   "photo-4.jpg",
+   "photo-5.jpg",
+   "photo-6.jpg"
+  ]
+ },
+ {
+  "id": "film",
+  "label": "film stills",
+  "pics": [
+   "film-1.jpg",
+   "film-2.jpg",
+   "film-3.jpg",
+   "film-4.jpg",
+   "film-5.jpg",
+   "film-6.jpg"
+  ]
+ },
+ {
+  "id": "nature",
+  "label": "nature",
+  "pics": [
+   "nature-1.jpg",
+   "nature-2.jpg",
+   "nature-3.jpg",
+   "nature-4.jpg",
+   "nature-5.jpg",
+   "nature-6.jpg"
+  ]
+ },
+ {
+  "id": "food",
+  "label": "food",
+  "pics": [
+   "food-1.jpg",
+   "food-2.jpg",
+   "food-3.jpg",
+   "food-4.jpg",
+   "food-5.jpg",
+   "food-6.jpg"
+  ]
+ },
+ {
+  "id": "cities",
+  "label": "cities + buildings",
+  "pics": [
+   "cities-1.jpg",
+   "cities-2.jpg",
+   "cities-3.jpg",
+   "cities-4.jpg",
+   "cities-5.jpg",
+   "cities-6.jpg"
+  ]
+ },
+ {
+  "id": "tech",
+  "label": "technology",
+  "pics": [
+   "tech-1.jpg",
+   "tech-2.jpg",
+   "tech-3.jpg",
+   "tech-4.jpg",
+   "tech-5.jpg",
+   "tech-6.jpg"
+  ]
+ },
+ {
+  "id": "objects",
+  "label": "jewelry + objects",
+  "pics": [
+   "objects-1.jpg",
+   "objects-2.jpg",
+   "objects-3.jpg",
+   "objects-4.jpg",
+   "objects-5.jpg",
+   "objects-6.jpg"
+  ]
+ },
+ {
+  "id": "spirit",
+  "label": "the mystical",
+  "pics": [
+   "spirit-1.jpg",
+   "spirit-2.jpg",
+   "spirit-3.jpg",
+   "spirit-4.jpg",
+   "spirit-5.jpg",
+   "spirit-6.jpg"
+  ]
+ },
+ {
+  "id": "design",
+  "label": "graphic design",
+  "pics": [
+   "design-1.jpg",
+   "design-2.jpg",
+   "design-3.jpg",
+   "design-4.jpg",
+   "design-5.jpg",
+   "design-6.jpg"
+  ]
+ }
+]
