@@ -24,8 +24,10 @@
   main{max-width:880px;margin:0 auto;padding:6vh 24px 48px}
   h1{margin:0 0 6px;font:400 15px/1.4 Inter,sans-serif;color:var(--quiet);letter-spacing:.02em}
   .tools{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-  .tool{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:26px 24px 22px;min-height:220px;
+  .tool{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;padding:0 24px 22px;min-height:220px;overflow:hidden;
         border:1px solid var(--line);border-radius:18px;background:rgba(237,241,244,.035)}
+  /* A still from each tool, edge to edge at the top of its card. */
+  .tool img{display:block;width:calc(100% + 48px);margin:0 -24px 10px;aspect-ratio:2/1;height:auto;object-fit:cover;background:#000;border-bottom:1px solid var(--line)}
   .tool:hover:not(:disabled){border-color:rgba(201,80,106,.7);background:rgba(124,64,80,.16)}
   .tool b{font:400 30px/1.15 'Playfair Display',Georgia,serif}
   .tool span{color:var(--quiet);font-size:14px;max-width:30ch}
@@ -35,7 +37,8 @@
     .top{padding:12px 16px}
     main{padding:3vh 16px 32px}
     .tools{grid-template-columns:1fr}
-    .tool{min-height:0;padding:22px 20px 18px}
+    .tool{min-height:0;padding:0 20px 18px}
+    .tool img{width:calc(100% + 40px);margin:0 -20px 6px}
     .tool b{font-size:26px}
     .tool small{margin-top:6px}
   }
@@ -52,11 +55,13 @@
   <h1>two ways to make something that moves to sound. pick one.</h1>
   <div class="tools">
     <button class="tool" id="beat" type="button">
+      <img src="assets/studio/beat.jpg?v=20261210-cards" width="800" height="400" alt="a heart made of hundreds of small pictures">
       <b>hues of the beat</b>
       <span>the pictures in your orbit, filling shapes that move to music.</span>
       <small>pin what you make to your page</small>
     </button>
     <button class="tool" id="hod" type="button">
+      <img src="assets/studio/dispositions.jpg?v=20261210-cards" width="800" height="400" alt="a walkway under an arched roof, with coloured lines and blocks drawn over the video">
       <b>hues of dispositions</b>
       <span>effects on your own video that move to its sound.</span>
       <small id="hodNote">pin what you make to your page</small>
