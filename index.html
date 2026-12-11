@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="css/email-check.css?v=20261209-review">
   <link rel="stylesheet" href="css/account-settings.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/password-eye.css?v=20261128-phone-a">
-  <link rel="stylesheet" href="css/orbit-plate.css?v=20261209-layers">
+  <link rel="stylesheet" href="css/orbit-plate.css?v=20261211-photo-groups">
   <link rel="stylesheet" href="css/report-block.css?v=20261210-artists">
   <link rel="stylesheet" href="css/orbit-pieces.css?v=20261209-layers">
   <link rel="stylesheet" href="css/setup-refresh.css?v=20261225-open">
@@ -201,7 +201,17 @@
           <div class="source-sharing" id="sourceSharing"></div>
           <div class="source-sharing-card photo-sharing" id="photoSharing" hidden>
             <h2>Add photos + videos</h2>
-            <p class="source-input-hint">Choose photos, videos (up to 500 MB each) or a folder. What you add is saved with your orbit and shared, as this ring, with people who orbit you. Choose again to refresh after adding files to a folder.</p>
+            <p class="source-input-hint">Choose photos, videos (up to 500 MB each) or a folder. What you add is saved with your orbit and shared, as rings, with people who orbit you. Choose again to refresh after adding files to a folder.</p>
+            <div class="photo-groups" id="photoGroupsBox">
+              <p class="source-sharing-note">split them into groups and each group gets its own ring: illustration, animation, design…</p>
+              <div class="photo-groups__chips" id="photoGroupChips" role="group" aria-label="add new photos to"></div>
+              <form class="photo-groups__new" id="photoGroupNew" hidden>
+                <input id="photoGroupName" type="text" maxlength="32" autocomplete="off" placeholder="name the group" aria-label="name the new group">
+                <button class="source-link-approve" type="submit">add group</button>
+                <button class="setup-text-action" id="photoGroupCancel" type="button">cancel</button>
+              </form>
+              <button class="source-list-action" id="photoGroupRemove" type="button" hidden>remove this group</button>
+            </div>
             <div class="photo-sharing-actions">
               <button class="source-link-approve" id="choosePhotoFiles" type="button">choose files</button>
               <button class="source-link-approve source-link-approve--secondary" id="choosePhotoFolder" type="button">choose a folder</button>
@@ -1052,13 +1062,13 @@
   <script src="js/tune-row.js?v=20261128-lanes2"></script>
   <script src="js/explore-planet.js?v=20261211-name-links"></script>
   <script src="js/night-card.js?v=20261128-text-posts"></script>
-  <script src="js/orbiting-account.js?v=20261211-first-read"></script>
+  <script src="js/orbiting-account.js?v=20261211-photo-groups"></script>
   <script src="js/friend-search.js?v=20261208-triggers"></script>
   <script src="js/real-sky.js?v=20261013-real-sky"></script>
   <script src="js/shared-sky.js?v=20261013-real-sky"></script>
   <script src="js/portrait-centre.js?v=20261014-specks"></script>
   <script src="js/friends-motion.js?v=20261113-friends-a11y"></script>
-  <script src="js/following-cosmos.js?v=20261204-back"></script>
+  <script src="js/following-cosmos.js?v=20261211-photo-groups"></script>
   <script src="js/name-link.js?v=20261211-name-links"></script>
   <script src="js/orbit-pieces.js?v=20261223-orbit-songs"></script>
   <script src="js/friend-back.js?v=20261107-menu-heads"></script>
@@ -1078,7 +1088,7 @@
   <script src="js/page-memory.js?v=20261209-star-menu"></script>
   <script src="js/orbit-fresh.js?v=20261123-one-card"></script>
   <script src="js/orbit-state.js?v=20261113-source-status"></script>
-  <script src="js/orbiting-prototype.js?v=20261211-no-sky"></script>
+  <script src="js/orbiting-prototype.js?v=20261211-photo-groups"></script>
   <script src="js/sky-words.js?v=20261108-night-cards"></script>
   <script src="js/depth-line.js?v=20261208-triggers"></script>
   <script src="js/preview-toggle.js?v=20261104-folded"></script>
