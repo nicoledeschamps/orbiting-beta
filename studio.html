@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Inter:wght@400;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/layers.css?v=20261209-layers">
-<link rel="stylesheet" href="css/studio.css?v=20261209-layers">
+<link rel="stylesheet" href="css/studio.css?v=20261213-pulse-burst">
 <!-- orbit studio: your orbit as a shape that moves to music, your hands and the mouse; record it in a format.
      Opened over orbit (js/orbit-studio-door.js) for people the studio is switched on for in Admin.
      No flashing anywhere: every sound reaction is a slow swell (Nicole is epileptic); calm is softer still. -->
@@ -32,7 +32,7 @@
     <div class="stagewrap">
       <div class="stage" id="stage">
         <div class="loading" id="loading">opening the studio…</div>
-        <span class="chip-label" id="label">studio</span>
+        <button type="button" class="chip-label" id="label" aria-controls="panel" aria-expanded="false" title="your shape, mood and photos · tap to change the mood"><span id="labelText">studio</span></button>
         <span class="frameTag" id="frameTag"></span>
         <div class="count" id="count" aria-live="polite"></div>
         <div class="partyBar" id="partyBar"><span class="hint" style="color:var(--quiet)">full screen · esc to leave · ← → change the shape</span>
@@ -49,6 +49,7 @@
       </div>
       <div class="bar">
         <button class="pill solid" id="playBtn" style="min-width:132px">▶  play music</button>
+        <button class="pill holdBurst" id="burstHold" type="button" aria-pressed="false" aria-disabled="true">hold for burst</button>
         <span class="grow"></span>
         <select id="fmt" class="pill" aria-label="format" title="the shape of your video · vertical for reels and tiktok, square for posts, wide for youtube or a screen · the outline on the stage shows it"><option value="vertical">vertical 9:16</option><option value="square">square 1:1</option><option value="wide">wide 16:9</option></select>
         <select id="len" class="pill" aria-label="length" title="how long your recording is"><option value="8">8 s seamless loop</option><option value="15" selected>15 s</option><option value="30">30 s</option><option value="60">60 s</option></select>
@@ -103,7 +104,7 @@
 
       <details class="sec" open id="secMood"><summary><b>mood</b>how it answers the music</summary><div class="in">
         <div><div class="gtiles five" id="moods" role="group" aria-label="mood"></div><p class="moodNote" id="moodNote"></p></div>
-        <button class="switchRow" id="calmBtn" role="switch" aria-checked="false" title="on by itself if your computer asks for less motion (C)"><span class="swText"><b>calm</b><small>less motion: softer bursts, slower settling</small></span><span class="toggle" aria-hidden="true"></span></button>
+        <button class="switchRow" id="rippleBtn" type="button" role="switch" aria-checked="false" aria-disabled="false"><span class="swText"><b>chord ripple</b><small>a slow wave through the whole shape, once every four beats</small></span><span class="toggle" aria-hidden="true"></span></button>
         <div id="mainSliders"></div>
         <details class="fine"><summary>more controls<small>swell, sparkle, settle, toward you</small></summary><div id="fine"></div></details>
       </div></details>
@@ -160,19 +161,22 @@
       <dt>your hand</dt><dd>sweep through it to part the photos · a quick swipe sideways spins it, up or down tips it</dd>
       <dt>L frame</dt><dd>make an L with each hand (first finger up, thumb out) and frame the shape: it zooms in, closer the smaller your frame · hold it and it keeps going (up to 6×) · drop your hands and it eases back · no camera: hold “hold to zoom”</dd>
       <dt>pinch</dt><dd>with pinch to turn on, thumb to first finger grabs it: move your hand to turn and tilt it, open to let go</dd>
-      <dt>full screen</dt><dd>full screen with only the shape, for a party or a room: it listens to the room if nothing’s playing, keeps the screen awake, and moves to a new shape every few minutes · move the mouse for the bar · esc to leave · hide buttons is the same without full screen, for recording the window with OBS or MadMapper</dd>
+      <dt>full screen</dt><dd>full screen with only the shape, for a party or a room: it keeps the screen awake and moves to a new shape every few minutes · to have it listen to the room, pick listen to the room in the menu (it never turns the microphone on by itself, and on a new visit it waits for that tap again) · move the mouse for the bar · esc to leave · hide buttons is the same without full screen, for recording the window with OBS or MadMapper</dd>
       <dt>palms up</dt><dd>hold both open hands up for a second and it counts 3, 2, 1 and records, so you can start without touching anything</dd>
       <dt>body</dt><dd>with body on, walk, lean or reach through it (stand back so the camera sees head to hips)</dd>
       <dt>you in it</dt><dd>show me in it puts you softly behind the shape, and in your recording</dd>
       <dt>mouse</dt><dd>push it: drag pushes like a hand · tilt it: drag up or down tips it, sideways turns it, and it stays where you leave it (straighten it puts it back) · scroll to zoom</dd>
       <dt>sound</dt><dd>the built-in beat, your own song (or drop one anywhere), or listen to the room · for Spotify, install BlackHole (free), send the Mac’s sound to it and pick it in sound from</dd>
-      <dt>mood</dt><dd>drift (soft) · pulse (keeps its shape) · burst (breaks into particles, photos fly at you) · wild (big, lingering) · original (follows the loudness) · fine-tune has each control</dd>
+      <dt>mood</dt><dd>drift (soft) · pulse (keeps its shape) · burst (breaks into particles, photos fly at you) · wild (big, lingering) · original (follows the loudness) · fine-tune has each control · moving a slider makes it your own mix</dd>
+      <dt>hold for burst</dt><dd>while the music plays, hold it down for the full burst, then let go to go back to your own mix · the music keeps its place, and your mix isn’t changed · every hold goes into your recording, the 8 s loop too · on burst itself it says burst is on, since holding would change nothing</dd>
+      <dt>chord ripple</dt><dd>a slow wave through the whole shape, once every four beats of the music that’s playing, stronger when notes ring · with no clear beat it only breathes with the sound · in an 8 s loop it keeps your song’s beat, so the wave can jump where the loop starts again, like the song · off to start</dd>
+      <dt>calm</dt><dd>the studio follows orbit’s calm setting · with calm on, bursts are softer, and hold for burst and the chord ripple rest</dd>
       <dt>your shape</dt><dd>a photo or video’s nearest object, or a 3D scan · drop it anywhere · tap the photo to pick a different object</dd>
-      <dt>on a phone</dt><dd>tap and hold any button to see what it does · ☰ menu opens the menu from the bottom, tap the shape to close it · hold the phone out with the front camera and your hands move it · save to photos opens sharing: choose save video</dd>
+      <dt>on a phone</dt><dd>tap and hold any button to see what it does · tap the mood name on the shape for the moods and the burst slider, tap it again to close · ☰ menu opens the whole menu from the bottom, tap the shape to close it · hold the phone out with the front camera and your hands move it · save to photos opens sharing: choose save video</dd>
       <dt>quick start</dt><dd>one tap at the top of the menu gives you a shape, a mood and the beat that go well together · change anything from there</dd>
       <dt>my looks</dt><dd>save this look keeps the shape, mood, photos and color on this device · tap a saved look to come back to it, × to forget it</dd>
-      <dt>8 s loop</dt><dd>the end flows into the start, so it plays forever without a jump · with the built-in beat it plays two bars first, then records four, and the music loops too · keep your hands still while it records</dd>
-      <dt>keys</dt><dd><kbd>space</kbd> play · <kbd>← →</kbd> shapes · <kbd>R</kbd> replay reveal · <kbd>− =</kbd> zoom · <kbd>C</kbd> calm · <kbd>H</kbd> open or close the menu · <kbd>K</kbd> hide buttons · <kbd>F</kbd> full screen · <kbd>Z</kbd> L frame · <kbd>P</kbd> pinch · <kbd>B</kbd> body · <kbd>T</kbd> tilt · <kbd>M</kbd> push</dd>
+      <dt>8 s loop</dt><dd>the end flows into the start, so it plays forever without a jump · with the built-in beat it plays two bars first, then records four, and the music loops too · keep your hands still for a perfect loop · a hold for burst is kept, and if it lasts to the end the picture jumps once where the loop starts again</dd>
+      <dt>keys</dt><dd><kbd>space</kbd> play · <kbd>← →</kbd> shapes · <kbd>R</kbd> replay reveal · <kbd>− =</kbd> zoom · <kbd>H</kbd> open or close the menu · <kbd>K</kbd> hide buttons · <kbd>F</kbd> full screen · <kbd>Z</kbd> L frame · <kbd>P</kbd> pinch · <kbd>B</kbd> body · <kbd>T</kbd> tilt · <kbd>M</kbd> push</dd>
     </dl>
     <div><button class="pill solid" id="howClose">got it</button></div>
   </div>
@@ -182,6 +186,6 @@
 <audio id="song"></audio>
 <audio id="orbitSong" crossorigin="anonymous" loop preload="none"></audio>
 <script src="js/shape-maker.js?v=20261204-memory"></script>
-<script type="module" src="js/studio.js?v=20261212-depth"></script>
+<script type="module" src="js/studio.js?v=20261213-pulse-burst"></script>
 </body>
 </html>
