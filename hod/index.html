@@ -5192,7 +5192,7 @@
     <link rel="stylesheet" href="hod-studio.css?v=03479c07cf">
     <link rel="stylesheet" href="hod-scenes.css?v=52dc33ec2d">
     <link rel="stylesheet" href="hod-points.css?v=e789fee37d">
-    <link rel="stylesheet" href="hod-workspace.css?v=bcd7dd8f9d">
+    <link rel="stylesheet" href="hod-workspace.css?v=7999bb9a12">
     <!-- Mobile debug console (eruda) — triple-tap Saturn icon to toggle -->
     <script>
     (function(){
@@ -5436,6 +5436,7 @@
                     <select id="tl-effect-add" aria-label="Add an effect at the playhead"><option value="">Choose an effect</option></select>
                 </label>
                 <button id="tl-btn-add-blob" title="Save your tracking settings at the playhead">+ Tracking</button>
+                <label for="videoUpload" id="tl-add-clip" class="tl-add" role="button" tabindex="0" title="Add video clips after the last one">+ Clip</label>
                 <button id="tl-btn-sync" title="Place effects on detected beats" aria-controls="tl-sync-row" aria-expanded="false">Beat sync</button>
                 <div class="tl-spacer"></div>
                 <button id="tl-range" title="Choose a range to record" aria-pressed="false">Range</button>
@@ -6091,7 +6092,7 @@
                                     Upload
                                 </div>
                                 <div id="file-name">mp4 or mov</div>
-                                <input type="file" id="videoUpload" accept="video/*">
+                                <input type="file" id="videoUpload" accept="video/*" multiple>
                             </label>
                             <button id="webcam-btn" title="Use Webcam" aria-label="Toggle webcam">
                                 <svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
@@ -7296,12 +7297,13 @@
 
 <!-- App modules (order matters: core → fx → audio → timeline → mask → tracking) -->
 <script src="hod-flash-safe.js?v=8bf0d742da"></script>
-<script src="hod-core.js?v=ff3961eb3f"></script>
+<script src="hod-core.js?v=0087866f29"></script>
 <script src="hod-fx.js?v=395934e0eb"></script>
 <script src="hod-shader-fx.js?v=06d2adc34b"></script>
 <script src="hod-overlay.js?v=9e9d28e665"></script>
-<script src="hod-audio.js?v=862856a8f6"></script>
-<script src="hod-timeline.js?v=512601615e"></script>
+<script src="hod-audio.js?v=a125b9f0b1"></script>
+<script src="hod-timeline.js?v=dd7ac18988"></script>
+<script src="hod-sequence.js?v=10ec665bed"></script>
 <script src="hod-mask.js?v=1e9f06db48"></script>
 <script src="hod-email-blobs.js?v=f639169e68"></script>
 <script src="delaunator-5.1.0.min.js?v=0a48e82ab1"></script>
@@ -7309,7 +7311,7 @@
 <script src="hod-scene-renderer.js?v=31cc846500"></script>
 <script src="hod-tracking.js?v=c35249620e"></script>
 <script src="hod-hand-worker.js?v=a8d63e76d8"></script>
-<script src="hod-hands.js?v=17a464726b"></script>
+<script src="hod-hands.js?v=68c7945695"></script>
 <script src="hod-region-fx.js?v=d4bff5e63c"></script>
 <link rel="stylesheet" href="hod-patch.css?v=97b53f93ac">
 <script src="hod-person-mask.js?v=1eadd6695b"></script>
@@ -7320,15 +7322,15 @@
 <script src="hod-orbit.js?v=8b0324a72c"></script>
 <script src="hod-flash.js?v=06e27afe58"></script>
 <script src="hod-export.js?v=ced4d941d5"></script>
-<script src="hod-piece.js?v=5445513a1c"></script>
+<script src="hod-piece.js?v=b629b44086"></script>
 <script src="hod-patch-layout.js?v=1d22a07c15"></script>
 <script src="hod-patch-preview.js?v=5e3ee53fa6"></script>
 <script src="hod-point-player.js?v=fd9ffdfcf5"></script>
 <script src="hod-points.js?v=a85afe02d4"></script>
-<script src="hod-scenes.js?v=f874df8c40"></script>
+<script src="hod-scenes.js?v=57a34e6658"></script>
 <script src="hod-looks.js?v=ed0495952a"></script>
 <script src="hod-frame.js?v=86643a304f"></script>
-<script src="hod-strip.js?v=b35512cf28"></script>
+<script src="hod-strip.js?v=4b269ae385"></script>
 <script src="hod-workspace.js?v=e3af73e7cf"></script>
 
 <!-- MediaPipe Interactive Segmenter (AI Magic Mask) -->
