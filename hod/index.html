@@ -5190,7 +5190,7 @@
     </style>
     <link rel="stylesheet" href="hod-menu.css?v=71afc01b9d">
     <link rel="stylesheet" href="hod-studio.css?v=03479c07cf">
-    <link rel="stylesheet" href="hod-scenes.css?v=7d0b56759d">
+    <link rel="stylesheet" href="hod-scenes.css?v=9c69b9b0fe">
     <link rel="stylesheet" href="hod-points.css?v=e789fee37d">
     <link rel="stylesheet" href="hod-workspace.css?v=4d64a53dbe">
     <!-- Mobile debug console (eruda) — triple-tap Saturn icon to toggle -->
@@ -5394,7 +5394,10 @@
             <div class="sc-tools" id="studio-video-source">
                 <label for="videoUpload" tabindex="0" role="button"><svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.4" aria-hidden="true"><path d="M8 2v12M2 8h12"/></svg>Video</label>
                 <button id="scene-camera">Camera</button>
-                <button id="scene-demo" title="Replace the video and use the demo soundtrack">Demo</button>
+                <div class="sc-samples">
+                    <button id="scene-demo" title="Replace the video with a sample" aria-haspopup="menu" aria-expanded="false" aria-controls="scene-samples">Samples</button>
+                    <div id="scene-samples" role="menu" aria-label="Sample videos" hidden></div>
+                </div>
             </div>
             <div class="sc-tools" id="studio-sound-source">
                 <label for="audioUpload" tabindex="0" role="button">Add song</label>
@@ -7326,7 +7329,7 @@
 <script src="hod-patch-model.js?v=40f8367cce"></script>
 <script src="hod-patch-engine.js?v=8e682fd618"></script>
 <script src="hod-patch-ui.js?v=9fc0bfa605"></script>
-<script src="hod-orbit.js?v=8b0324a72c"></script>
+<script src="hod-orbit.js?v=0229bcfe6b"></script>
 <script src="hod-flash.js?v=06e27afe58"></script>
 <script src="hod-export.js?v=ced4d941d5"></script>
 <script src="hod-piece.js?v=ac1adf74f2"></script>
@@ -7334,7 +7337,7 @@
 <script src="hod-patch-preview.js?v=5e3ee53fa6"></script>
 <script src="hod-point-player.js?v=fd9ffdfcf5"></script>
 <script src="hod-points.js?v=a85afe02d4"></script>
-<script src="hod-scenes.js?v=a07d9ac3f8"></script>
+<script src="hod-scenes.js?v=c58ef59751"></script>
 <script src="hod-looks.js?v=ed0495952a"></script>
 <script src="hod-frame.js?v=86643a304f"></script>
 <script src="hod-strip.js?v=c6a9fb7f34"></script>
