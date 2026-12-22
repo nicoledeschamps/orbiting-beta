@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-opening>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#000000">
   <style data-first-paint>html { background: #000; }</style>
+  <!-- No face until Orbit knows whose it is: the picture written into this page is the demo's (orbiting-prototype.js faceKnown). -->
+  <style>html[data-opening] :is(#saturn .saturn-body img, #saturn .saturn-glow, #setupPortraitPreview, #orbitKey) { visibility: hidden; }</style>
   <title>Orbit — pull your world into orbit</title>
   <meta name="description" content="orbit turns your taste into a living portrait of you: the images, music and video you save from pinterest, are.na, spotify, youtube and more, orbiting you.">
   <link rel="alternate" type="text/plain" title="orbit for ai readers" href="/llms.txt">
@@ -29,7 +31,8 @@
   <link rel="stylesheet" href="css/style.css?v=20261211-name-links">
   <link rel="stylesheet" href="css/orbiting-prototype.css?v=20261209-layers">
   <link rel="stylesheet" href="css/onboarding-v2.css?v=20261211-first-read">
-  <link rel="stylesheet" href="css/invite-friend.css?v=20261221-invite">
+  <link rel="stylesheet" href="css/invite-orbit.css?v=20261222-one-at-a-time">
+  <link rel="stylesheet" href="css/invite-friend.css?v=20261222-one-at-a-time">
   <link rel="stylesheet" href="css/email-check.css?v=20261209-review">
   <link rel="stylesheet" href="css/account-settings.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/password-eye.css?v=20261128-phone-a">
@@ -1100,16 +1103,17 @@
   <script src="js/orbit-fresh.js?v=20261222-photo-memory"></script>
   <script src="js/orbit-state.js?v=20261113-source-status"></script>
   <script src="js/split-ring.js?v=20261221-split-ring"></script>
-  <script src="js/orbiting-prototype.js?v=20261221-split-ring"></script>
+  <script src="js/orbiting-prototype.js?v=20261222-no-demo-face"></script>
   <script src="js/sky-words.js?v=20261108-night-cards"></script>
   <script src="js/depth-line.js?v=20261208-triggers"></script>
   <script src="js/preview-toggle.js?v=20261104-folded"></script>
   <script src="js/star-tasks.js?v=20261221-invite"></script>
   <script src="js/setup-star.js?v=20261221-invite"></script>
   <script src="js/friend-invite-draft.js?v=20261222-head"></script>
-  <script src="js/invite-setup.js?v=20261222-head"></script>
+  <script src="js/invite-orbit.js?v=20261222-one-at-a-time"></script>
+  <script src="js/invite-setup.js?v=20261222-one-at-a-time"></script>
   <script src="js/invite-friend.js?v=20261221-invite"></script>
-  <script src="js/onboarding-v2.js?v=20261221-invite"></script>
+  <script src="js/onboarding-v2.js?v=20261222-one-at-a-time"></script>
   <script src="js/email-check.js?v=20261209-review"></script>
   <script src="js/hello-video.js?v=20261209-review"></script>
   <script src="js/test-walk.js?v=20261222-comet-reactions"></script>
@@ -1121,7 +1125,7 @@
   <script src="js/ether-sources.js?v=20261220-museum-set"></script>
   <script src="js/ether-color-quick.js?v=20261227-tuner2"></script>
   <script src="js/ether.js?v=20261227-tuner"></script>
-  <script src="js/ether-drift.js?v=20261222-head"></script>
+  <script src="js/ether-drift.js?v=20261222-glide"></script>
   <script src="js/beta-testers.js?v=20261211-name-links"></script>
   <script src="js/report-block.js?v=20261211-name-links"></script>
   <script src="js/test-walk-admin.js?v=20261211-name-links"></script>
