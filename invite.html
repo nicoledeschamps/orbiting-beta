@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style data-first-paint>html { background: #000; }</style>
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex">
+  <!-- The invite's code is in the address: never pass it on to another site. -->
+  <meta name="referrer" content="same-origin">
+  <title>someone sent you an invite · Orbit</title>
+  <meta name="description" content="they want to know what orbits you.">
+  <!-- What the link shows in a text. This page is the same for everyone, so it can't name who sent it. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orbit">
+  <meta property="og:url" content="https://whatorbitsyou.com/invite">
+  <meta property="og:title" content="someone sent you an invite">
+  <meta property="og:description" content="they want to know what orbits you.">
+  <meta property="og:image" content="https://whatorbitsyou.com/assets/share/invite-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="a dark planet with blurred pictures circling it, under the words someone sent you an invite.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="someone sent you an invite">
+  <meta name="twitter:description" content="they want to know what orbits you.">
+  <meta name="twitter:image" content="https://whatorbitsyou.com/assets/share/invite-card.jpg">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Playfair+Display:ital@1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <!-- The app's own orbit and Ether styles (as ether.html), then this page's last. -->
+  <link rel="stylesheet" href="css/layers.css?v=20261209-layers">
+  <link rel="stylesheet" href="css/orbiting-prototype.css?v=20261209-layers">
+  <link rel="stylesheet" href="css/orbit-plate.css?v=20261216-first-ready">
+  <link rel="stylesheet" href="css/wander-dock.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/ether.css?v=20261227-tuner">
+  <link rel="stylesheet" href="css/friend-invite.css?v=20261221-invite">
+  <script src="js/calm-mode.js?v=20261117-calm"></script>
+</head>
+<body class="is-invite">
+  <main class="invite" id="inviteStage">
+    <canvas class="invite__sky" id="inviteSky" aria-hidden="true"></canvas>
+    <!-- The Ether itself (ether-drift.js), the same one as in the app. A tapped picture is pulled in instead of opening. -->
+    <div class="ether-drift" id="etherDrift" role="region" aria-label="The Ether: images drifting at different depths" hidden>
+      <div class="ether-drift__scenery" id="etherDriftScenery" aria-hidden="true"></div>
+      <div class="ether-drift__items" id="etherDriftItems"></div>
+      <aside id="etherDriftCard" hidden>
+        <img id="etherDriftImage" alt=""><strong id="etherDriftTitle"></strong><span id="etherDriftSource"></span>
+        <button id="etherDriftAdd" type="button"></button><button id="etherDriftOrbit" type="button" hidden></button>
+        <a id="etherDriftLink" href="#" hidden></a><button id="etherDriftClose" type="button">×</button>
+      </aside>
+    </div>
+    <div class="invite__shade" aria-hidden="true"></div>
+    <div class="invite__layer" id="inviteLayer" aria-hidden="true"></div>
+    <div class="invite__words" id="inviteWords"></div>
+    <nav class="wander-dock invite__dock" id="inviteDock" aria-label="Ether tools">
+      <button class="wander-dock__button ether-back" id="etherBack" type="button" aria-label="Drift back to images you passed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6M6 20l6-6 6 6"/></svg><span class="wander-dock__label">back</span></button>
+      <button class="wander-dock__button ether-deeper" id="etherDeeper" type="button" aria-label="Drift deeper into the Ether"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6M6 4l6 6 6-6"/></svg><span class="wander-dock__label">deeper</span></button>
+    </nav>
+    <noscript><p style="position:relative;z-index:3;padding:24px">this invite needs JavaScript. or <a style="color:#edf1f4" href="/start">start your own orbit</a>.</p></noscript>
+  </main>
+  <script src="js/portrait-centre.js?v=20261014-specks"></script>
+  <script src="js/ether-drift.js?v=20261221-invite"></script>
+  <script src="js/friend-invite-draft.js?v=20261221-invite"></script>
+  <script src="js/friend-invite-scene.js?v=20261221-invite"></script>
+  <script src="js/friend-invite.js?v=20261221-invite"></script>
+  <script src="js/keep-files.js?v=20261205-phone-c" defer></script>
+</body>
+</html>

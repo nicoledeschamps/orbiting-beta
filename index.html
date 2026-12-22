@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="css/style.css?v=20261211-name-links">
   <link rel="stylesheet" href="css/orbiting-prototype.css?v=20261209-layers">
   <link rel="stylesheet" href="css/onboarding-v2.css?v=20261211-first-read">
+  <link rel="stylesheet" href="css/invite-friend.css?v=20261221-invite">
   <link rel="stylesheet" href="css/email-check.css?v=20261209-review">
   <link rel="stylesheet" href="css/account-settings.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/password-eye.css?v=20261128-phone-a">
@@ -745,7 +746,8 @@
         <section class="people-search__panel" id="peopleSearchPanel" aria-label="Find people in Orbit" hidden>
           <div class="people-search__top"><strong>Find someone</strong><button id="peopleSearchClose" type="button" aria-label="Close people search">×</button></div>
           <label for="peopleSearchInput">search by name or username</label>
-          <input id="peopleSearchInput" type="search" placeholder="start typing a name" autocomplete="off" spellcheck="false" maxlength="60">
+          <!-- The + invites someone who isn't on Orbit yet (invite-friend.js). -->
+          <div class="people-search__find"><input id="peopleSearchInput" type="search" placeholder="start typing a name" autocomplete="off" spellcheck="false" maxlength="60"><button class="invite-plus" id="peopleSearchInvite" type="button" aria-label="invite someone who isn’t on orbit yet" title="invite someone">+</button></div>
           <div id="peopleSearchResults" class="people-search__results" aria-live="polite"></div>
           <button id="peopleSearchFriends" type="button">view friends in the cosmos</button>
           <p id="peopleSearchStatus" role="status" aria-live="polite"></p>
@@ -1044,7 +1046,7 @@
   <script src="js/photo-shrink.js?v=20261221-photos-save"></script>
   <script src="js/photo-breakdown.js?v=20261128-glance"></script>
   <script src="js/taste-events.js?v=20261125-taste-events"></script>
-  <script src="js/photo-card.js?v=20261211-name-links"></script>
+  <script src="js/photo-card.js?v=20261221-invite"></script>
   <script src="js/native-touch.js?v=20261205-phone-c"></script>
   <script src="js/orbit-stars-map.js?v=20261211-stars-map"></script>
   <script src="js/orbit-stars.js?v=20261211-stars-map"></script>
@@ -1052,11 +1054,11 @@
   <script src="js/orbit-comets-inbox.js?v=20261211-name-links"></script>
   <script src="js/orbit-signals.js?v=20261218-saved-finds"></script>
   <script src="js/orbit-came-by.js?v=20261125-came-by2"></script>
-  <script src="js/orbit-tags.js?v=20261127-reach"></script>
+  <script src="js/orbit-tags.js?v=20261221-invite"></script>
   <script src="js/title-tidy.js?v=20261227-tuner"></script>
   <script src="js/photo-crate.js?v=20261211-name-links"></script>
   <script src="js/main.js?v=20261216-studio-rests"></script>
-  <script src="js/add-to-orbit.js?v=20261219-take-out"></script>
+  <script src="js/add-to-orbit.js?v=20261221-invite"></script>
   <script type="module" src="js/immersive-orbit.js?v=20261119-orbit2"></script>
   <script src="js/brandon-orbit-data.js?v=1"></script>
   <script src="js/image-color.js?v=20261125-color-all"></script>
@@ -1065,7 +1067,7 @@
   <script src="js/tune-row.js?v=20261128-lanes2"></script>
   <script src="js/explore-planet.js?v=20261211-name-links"></script>
   <script src="js/night-card.js?v=20261128-text-posts"></script>
-  <script src="js/orbiting-account.js?v=20261221-photos-save"></script>
+  <script src="js/orbiting-account.js?v=20261221-invite-b"></script>
   <script src="js/friend-search.js?v=20261208-triggers"></script>
   <script src="js/real-sky.js?v=20261013-real-sky"></script>
   <script src="js/shared-sky.js?v=20261013-real-sky"></script>
@@ -1091,16 +1093,19 @@
   <script src="js/page-memory.js?v=20261209-star-menu"></script>
   <script src="js/orbit-fresh.js?v=20261123-one-card"></script>
   <script src="js/orbit-state.js?v=20261113-source-status"></script>
-  <script src="js/orbiting-prototype.js?v=20261221-photos-save"></script>
+  <script src="js/orbiting-prototype.js?v=20261221-invite-b"></script>
   <script src="js/sky-words.js?v=20261108-night-cards"></script>
   <script src="js/depth-line.js?v=20261208-triggers"></script>
   <script src="js/preview-toggle.js?v=20261104-folded"></script>
-  <script src="js/star-tasks.js?v=20261216-first-ready"></script>
-  <script src="js/setup-star.js?v=20261209-mockup2"></script>
-  <script src="js/onboarding-v2.js?v=20261211-voice-tap"></script>
+  <script src="js/star-tasks.js?v=20261221-invite"></script>
+  <script src="js/setup-star.js?v=20261221-invite"></script>
+  <script src="js/friend-invite-draft.js?v=20261221-invite"></script>
+  <script src="js/invite-setup.js?v=20261221-invite"></script>
+  <script src="js/invite-friend.js?v=20261221-invite"></script>
+  <script src="js/onboarding-v2.js?v=20261221-invite"></script>
   <script src="js/email-check.js?v=20261209-review"></script>
   <script src="js/hello-video.js?v=20261209-review"></script>
-  <script src="js/test-walk.js?v=20261216-first-ready"></script>
+  <script src="js/test-walk.js?v=20261221-invite"></script>
   <script src="js/password-eye.js?v=20261210-eye"></script>
   <script src="js/account-settings.js?v=20261105-names"></script>
   <script src="js/chart-consent.js?v=20261210-after-finale"></script>
@@ -1109,7 +1114,7 @@
   <script src="js/ether-sources.js?v=20261220-museum-set"></script>
   <script src="js/ether-color-quick.js?v=20261227-tuner2"></script>
   <script src="js/ether.js?v=20261227-tuner"></script>
-  <script src="js/ether-drift.js?v=20261227-tuner2"></script>
+  <script src="js/ether-drift.js?v=20261221-invite"></script>
   <script src="js/beta-testers.js?v=20261211-name-links"></script>
   <script src="js/report-block.js?v=20261211-name-links"></script>
   <script src="js/test-walk-admin.js?v=20261211-name-links"></script>
