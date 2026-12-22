@@ -514,6 +514,17 @@
             box-shadow: 0 0 0 1px rgba(0, 184, 148, 0.08);
         }
 
+        .fx-type-row { display:flex; gap:4px; margin:6px 0 10px; }
+        .fx-type-btn {
+            flex:1; min-height:28px; padding:5px 8px; border-radius:6px; cursor:pointer;
+            font:inherit; font-size:10px; font-weight:600; color:var(--color-text-muted);
+            background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+        }
+        .fx-type-btn:hover { color:var(--color-text); }
+        .fx-type-btn.active { color:#d9fff6; background:rgba(0,184,148,.14); border-color:rgba(0,184,148,.36); }
+        .fx-type-btn:focus-visible { outline:2px solid var(--color-accent); outline-offset:2px; }
+        .fx-type-btn:disabled { opacity:.4; cursor:default; }
+
         /* ═══ BUTTON SYSTEM ═══ */
 
         /* Disabled state — applies to any button */
@@ -7311,13 +7322,20 @@
 </div>
 
 <!-- App modules (order matters: core → fx → audio → timeline → mask → tracking) -->
+<div id="delay-status" role="status" hidden style="position:fixed;top:54px;left:50%;transform:translateX(-50%);z-index:9999;background:#07080b;color:#edf1f6;padding:8px 12px;pointer-events:none"></div>
 <script src="hod-flash-safe.js?v=1e2276d2cc"></script>
-<script src="hod-core.js?v=7b7fc90842"></script>
-<script src="hod-fx.js?v=395934e0eb"></script>
-<script src="hod-shader-fx.js?v=06d2adc34b"></script>
+<script src="hod-core.js?v=1e6d431b3c"></script>
+<script src="hod-presets.js?v=b16b14e64b"></script>
+<script src="hod-fx.js?v=f15e72f52d"></script>
+<script src="hod-frame-history.js?v=231e7ce0d0"></script>
+<script src="hod-shader-fx.js?v=ce751175c2"></script>
+<script src="hod-motion-fx.js?v=c5475ff4db"></script>
+<script src="hod-body-fx.js?v=7b33e1f968"></script>
+<script src="hod-study-fx.js?v=ff52aee977"></script>
+<script src="hod-families.js?v=9b277b80bf"></script>
 <script src="hod-overlay.js?v=9e9d28e665"></script>
-<script src="hod-audio.js?v=a125b9f0b1"></script>
-<script src="hod-timeline.js?v=dc842ba191"></script>
+<script src="hod-audio.js?v=7d598f1e65"></script>
+<script src="hod-timeline.js?v=721475ccf6"></script>
 <script src="hod-sequence.js?v=71b79a2da8"></script>
 <script src="hod-mask.js?v=1e9f06db48"></script>
 <script src="hod-email-blobs.js?v=f639169e68"></script>
@@ -7326,16 +7344,16 @@
 <script src="hod-scene-renderer.js?v=2171c54a18"></script>
 <script src="hod-tracking.js?v=c6ac10bee0"></script>
 <script src="hod-hand-worker.js?v=a8d63e76d8"></script>
-<script src="hod-hands.js?v=68c7945695"></script>
+<script src="hod-hands.js?v=aa03da9e83"></script>
 <script src="hod-region-fx.js?v=d4bff5e63c"></script>
 <link rel="stylesheet" href="hod-patch.css?v=97b53f93ac">
-<script src="hod-person-mask.js?v=1eadd6695b"></script>
-<script src="hod-particle-sphere.js?v=ec20a1e5c4"></script>
+<script src="hod-person-mask.js?v=e8600466df"></script>
+<script src="hod-particle-sphere.js?v=a209185262"></script>
 <script src="hod-patch-model.js?v=40f8367cce"></script>
-<script src="hod-patch-engine.js?v=8e682fd618"></script>
-<script src="hod-patch-ui.js?v=9fc0bfa605"></script>
+<script src="hod-patch-engine.js?v=859fc40f83"></script>
+<script src="hod-patch-ui.js?v=5392eb3351"></script>
 <script src="hod-orbit.js?v=0229bcfe6b"></script>
-<script src="hod-flash.js?v=06e27afe58"></script>
+<script src="hod-flash.js?v=7e3b459fbb"></script>
 <script src="hod-export.js?v=ced4d941d5"></script>
 <script src="hod-piece.js?v=ac1adf74f2"></script>
 <script src="hod-patch-layout.js?v=1d22a07c15"></script>
@@ -7343,10 +7361,10 @@
 <script src="hod-point-player.js?v=61069beac8"></script>
 <script src="hod-points.js?v=b814e1a9be"></script>
 <script src="hod-scenes.js?v=c58ef59751"></script>
-<script src="hod-looks.js?v=ed0495952a"></script>
+<script src="hod-looks.js?v=8dd7320c5b"></script>
 <script src="hod-frame.js?v=86643a304f"></script>
 <script src="hod-strip.js?v=c6a9fb7f34"></script>
-<script src="hod-workspace.js?v=e3af73e7cf"></script>
+<script src="hod-workspace.js?v=5203970ea0"></script>
 
 <!-- MediaPipe Interactive Segmenter (AI Magic Mask) -->
 <script type="module">
