@@ -66,6 +66,7 @@
   <link rel="stylesheet" href="css/mood-orbits.css?v=20261209-layers">
   <link rel="stylesheet" href="css/orbit-shape.css?v=20261209-layers">
   <link rel="stylesheet" href="css/friend-back.css?v=20261222-message-side">
+  <link rel="stylesheet" href="css/ask-for-more.css?v=20261222-ask-more">
   <link rel="stylesheet" href="css/phone-sizing.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/orbit-voice.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/chart-consent.css?v=20261209-layers">
@@ -928,7 +929,11 @@
       <p class="followed-orbit__bio" id="followedOrbitBio" hidden></p>
       <h2 id="followedOrbitTitle"></h2>
       <!-- Shown only when they can be written to (friend-message.js). -->
-      <button id="followedOrbitMessage" type="button" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.5h10a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H7l-3 2.5V10.5H3a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z"/></svg></button>
+      <div class="followed-orbit__reach">
+        <button id="followedOrbitMessage" type="button" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.5h10a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H7l-3 2.5V10.5H3a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z"/></svg></button>
+        <!-- Only for someone you orbit (ask-for-more.js). -->
+        <button id="followedOrbitAsk" type="button" hidden><span>ask for more</span></button>
+      </div>
     </header>
     <div class="orbiting-shared-sky followed-orbit__sky" id="followedOrbitSky" aria-label="Their zodiac signs" hidden></div>
     <div id="followedOrbitPlanet" class="followed-orbit__planet"></div>
@@ -1103,10 +1108,10 @@
   <script src="js/orbit-guide.js?v=20261210-noauto"></script>
   <!-- Before orbiting-prototype.js, so it hears the orbit open even when the profile loads instantly. -->
   <script src="js/page-memory.js?v=20261209-star-menu"></script>
-  <script src="js/orbit-fresh.js?v=20261222-photo-memory"></script>
+  <script src="js/orbit-fresh.js?v=20261222-ask-more"></script>
   <script src="js/orbit-state.js?v=20261113-source-status"></script>
   <script src="js/split-ring.js?v=20261221-split-ring"></script>
-  <script src="js/orbiting-prototype.js?v=20261222-saved-videos"></script>
+  <script src="js/orbiting-prototype.js?v=20261222-ask-more"></script>
   <script src="js/sky-words.js?v=20261108-night-cards"></script>
   <script src="js/depth-line.js?v=20261208-triggers"></script>
   <script src="js/preview-toggle.js?v=20261104-folded"></script>
@@ -1116,6 +1121,7 @@
   <script src="js/invite-orbit.js?v=20261222-one-at-a-time"></script>
   <script src="js/invite-setup.js?v=20261222-pick-up"></script>
   <script src="js/invite-friend.js?v=20261221-invite"></script>
+  <script src="js/ask-for-more.js?v=20261222-ask-more"></script>
   <script src="js/onboarding-v2.js?v=20261222-pick-up"></script>
   <script src="js/email-check.js?v=20261209-review"></script>
   <script src="js/hello-video.js?v=20261209-review"></script>

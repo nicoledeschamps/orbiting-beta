@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="same-origin">
+  <title>what else orbits you? · Orbit</title>
+  <meta name="description" content="a friend wants to see more of you.">
+  <!-- What the link shows in a text. This page is the same for everyone, so it can't name who asked. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orbit">
+  <meta property="og:url" content="https://whatorbitsyou.com/more">
+  <meta property="og:title" content="what else orbits you?">
+  <meta property="og:description" content="a friend wants to see more of you.">
+  <meta property="og:image" content="https://whatorbitsyou.com/assets/share/invite-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="an eye made of hundreds of small pictures.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="what else orbits you?">
+  <meta name="twitter:description" content="a friend wants to see more of you.">
+  <meta name="twitter:image" content="https://whatorbitsyou.com/assets/share/invite-card.jpg">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <!-- whatorbitsyou.com/more?for=photos&from=name: a friend's "ask for more" (js/ask-for-more.js). The question waits in
+       this browser while their orbit opens, or while they sign in first. -->
+  <script>
+    (() => {
+      const asked = new URLSearchParams(location.search);
+      const kind = ['photos', 'listening', 'boards'].includes(asked.get('for')) ? asked.get('for') : 'photos';
+      const from = (asked.get('from') || '').toLowerCase();
+      let signedIn = true;
+      try {
+        localStorage.setItem('orbit-more-ask', JSON.stringify({ kind, from: /^[a-z0-9_]{3,20}$/.test(from) ? from : '', at: Date.now() }));
+        signedIn = Object.keys(localStorage).some((key) => /^sb-.+-auth-token$/.test(key));
+      } catch (_) { /* Private window: their orbit still opens, without the question. */ }
+      location.replace(signedIn ? './' : 'login.html?signin');
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=./"></noscript>
+  <style>html{background:#08090d}</style>
+</head>
+<body></body>
+</html>
