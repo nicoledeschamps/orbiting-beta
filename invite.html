@@ -8,21 +8,27 @@
   <meta name="robots" content="noindex">
   <!-- The invite's code is in the address: never pass it on to another site. -->
   <meta name="referrer" content="same-origin">
-  <title>someone sent you an invite · Orbit</title>
-  <meta name="description" content="they want to know what orbits you.">
+  <title>i want to know what orbits you · Orbit</title>
+  <meta name="description" content="someone sent you an invite.">
   <!-- What the link shows in a text. This page is the same for everyone, so it can't name who sent it. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Orbit">
   <meta property="og:url" content="https://whatorbitsyou.com/invite">
-  <meta property="og:title" content="someone sent you an invite">
-  <meta property="og:description" content="they want to know what orbits you.">
+  <meta property="og:title" content="i want to know what orbits you">
+  <meta property="og:description" content="someone sent you an invite.">
   <meta property="og:image" content="https://whatorbitsyou.com/assets/share/invite-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="a dark planet with blurred pictures circling it, under the words someone sent you an invite.">
+  <meta property="og:image:alt" content="an eye made of hundreds of small pictures. it looks left and right, opens onto the ether, and the pictures gather round a face.">
+  <!-- Messages plays this by itself. Apple counts the page, picture and video together: 10 MB at most. -->
+  <meta property="og:video" content="https://whatorbitsyou.com/assets/share/invite-card.mp4">
+  <meta property="og:video:secure_url" content="https://whatorbitsyou.com/assets/share/invite-card.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1200">
+  <meta property="og:video:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="someone sent you an invite">
-  <meta name="twitter:description" content="they want to know what orbits you.">
+  <meta name="twitter:title" content="i want to know what orbits you">
+  <meta name="twitter:description" content="someone sent you an invite.">
   <meta name="twitter:image" content="https://whatorbitsyou.com/assets/share/invite-card.jpg">
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -36,7 +42,7 @@
   <link rel="stylesheet" href="css/orbit-plate.css?v=20261216-first-ready">
   <link rel="stylesheet" href="css/wander-dock.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/ether.css?v=20261227-tuner">
-  <link rel="stylesheet" href="css/friend-invite.css?v=20261221-invite">
+  <link rel="stylesheet" href="css/friend-invite.css?v=20261222-head">
   <script src="js/calm-mode.js?v=20261117-calm"></script>
 </head>
 <body class="is-invite">
@@ -62,10 +68,12 @@
     <noscript><p style="position:relative;z-index:3;padding:24px">this invite needs JavaScript. or <a style="color:#edf1f4" href="/start">start your own orbit</a>.</p></noscript>
   </main>
   <script src="js/portrait-centre.js?v=20261014-specks"></script>
-  <script src="js/ether-drift.js?v=20261221-invite"></script>
-  <script src="js/friend-invite-draft.js?v=20261221-invite"></script>
-  <script src="js/friend-invite-scene.js?v=20261221-invite"></script>
-  <script src="js/friend-invite.js?v=20261221-invite"></script>
+  <script src="js/ether-drift.js?v=20261222-head"></script>
+  <script src="js/friend-invite-pictures.js?v=20261222-head"></script>
+  <script src="js/friend-invite-draft.js?v=20261222-head"></script>
+  <script src="js/friend-invite-head.js?v=20261222-head"></script>
+  <script src="js/friend-invite-scene.js?v=20261222-head"></script>
+  <script src="js/friend-invite.js?v=20261222-head"></script>
   <script src="js/keep-files.js?v=20261205-phone-c" defer></script>
 </body>
 </html>
