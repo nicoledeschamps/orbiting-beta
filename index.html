@@ -49,7 +49,7 @@
   <link rel="stylesheet" href="css/orbit-menu.css?v=20261209-star-menu">
   <link rel="stylesheet" href="css/orbit-feedback.css?v=20261209-layers">
   <link rel="stylesheet" href="css/orbit-recorder.css?v=20261209-layers">
-  <link rel="stylesheet" href="css/wander-dock.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/wander-dock.css?v=20261222-wander-love">
   <link rel="stylesheet" href="css/tune-row.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/depth-line.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/ether.css?v=20261227-tuner">
@@ -65,7 +65,7 @@
   <link rel="stylesheet" href="css/beta-testers.css?v=20261211-name-links">
   <link rel="stylesheet" href="css/mood-orbits.css?v=20261209-layers">
   <link rel="stylesheet" href="css/orbit-shape.css?v=20261209-layers">
-  <link rel="stylesheet" href="css/friend-back.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/friend-back.css?v=20261222-message-side">
   <link rel="stylesheet" href="css/phone-sizing.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/orbit-voice.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/chart-consent.css?v=20261209-layers">
@@ -927,6 +927,8 @@
       <p class="followed-orbit__name" id="followedOrbitName" hidden><span></span><span></span></p>
       <p class="followed-orbit__bio" id="followedOrbitBio" hidden></p>
       <h2 id="followedOrbitTitle"></h2>
+      <!-- Shown only when they can be written to (friend-message.js). -->
+      <button id="followedOrbitMessage" type="button" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.5h10a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H7l-3 2.5V10.5H3a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1z"/></svg></button>
     </header>
     <div class="orbiting-shared-sky followed-orbit__sky" id="followedOrbitSky" aria-label="Their zodiac signs" hidden></div>
     <div id="followedOrbitPlanet" class="followed-orbit__planet"></div>
@@ -1060,7 +1062,7 @@
   <script src="js/orbit-reactions.js?v=20261221-message-reactions"></script>
   <script src="js/orbit-photo-reactions.js?v=20261222-photo-reactions"></script>
   <script src="js/orbit-comet-reactions.js?v=20261222-comet-reactions"></script>
-  <script src="js/orbit-comets-inbox.js?v=20261222-comet-reactions"></script>
+  <script src="js/orbit-comets-inbox.js?v=20261222-message-bubble"></script>
   <script src="js/orbit-signals.js?v=20261221-reactions"></script>
   <script src="js/orbit-came-by.js?v=20261125-came-by2"></script>
   <script src="js/orbit-tags.js?v=20261221-invite"></script>
@@ -1074,7 +1076,7 @@
   <script src="js/orbit-shape.js?v=20261212-return"></script>
   <script src="js/mood-orbits.js?v=20261213-colour-names"></script>
   <script src="js/tune-row.js?v=20261128-lanes2"></script>
-  <script src="js/explore-planet.js?v=20261211-name-links"></script>
+  <script src="js/explore-planet.js?v=20261222-wander-love"></script>
   <script src="js/night-card.js?v=20261128-text-posts"></script>
   <script src="js/orbiting-account.js?v=20261222-comet-reactions"></script>
   <script src="js/friend-search.js?v=20261208-triggers"></script>
@@ -1082,10 +1084,11 @@
   <script src="js/shared-sky.js?v=20261013-real-sky"></script>
   <script src="js/portrait-centre.js?v=20261014-specks"></script>
   <script src="js/friends-motion.js?v=20261113-friends-a11y"></script>
-  <script src="js/following-cosmos.js?v=20261211-photo-groups"></script>
+  <script src="js/following-cosmos.js?v=20261222-message-wander"></script>
   <script src="js/name-link.js?v=20261211-name-links"></script>
   <script src="js/orbit-pieces.js?v=20261223-orbit-songs"></script>
   <script src="js/friend-back.js?v=20261107-menu-heads"></script>
+  <script src="js/friend-message.js?v=20261222-message"></script>
   <script src="js/edge-back.js?v=20261205-phone-c3"></script>
   <script src="js/wander-sky.js?v=20261020-dock"></script>
   <script src="js/guest-notes.js?v=20261208-triggers"></script>
@@ -1107,7 +1110,7 @@
   <script src="js/sky-words.js?v=20261108-night-cards"></script>
   <script src="js/depth-line.js?v=20261208-triggers"></script>
   <script src="js/preview-toggle.js?v=20261104-folded"></script>
-  <script src="js/star-tasks.js?v=20261221-invite"></script>
+  <script src="js/star-tasks.js?v=20261222-message"></script>
   <script src="js/setup-star.js?v=20261221-invite"></script>
   <script src="js/friend-invite-draft.js?v=20261222-head"></script>
   <script src="js/invite-orbit.js?v=20261222-one-at-a-time"></script>
@@ -1116,7 +1119,7 @@
   <script src="js/onboarding-v2.js?v=20261222-one-at-a-time"></script>
   <script src="js/email-check.js?v=20261209-review"></script>
   <script src="js/hello-video.js?v=20261209-review"></script>
-  <script src="js/test-walk.js?v=20261222-comet-reactions"></script>
+  <script src="js/test-walk.js?v=20261222-message-bubble"></script>
   <script src="js/password-eye.js?v=20261210-eye"></script>
   <script src="js/account-settings.js?v=20261105-names"></script>
   <script src="js/chart-consent.js?v=20261210-after-finale"></script>
