@@ -54,6 +54,48 @@ body.is-crate .shapes, body.is-crate .name, body.is-crate .peek { visibility: hi
 .crate__close:focus-visible, .crate__step:focus-visible { border-color: #edf1f4; outline: none; }
 @media (max-height: 500px) { .crate__hint { visibility: hidden; } .crate__top { top: 8px; } }
 .crate__remove { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 58px); min-height: 44px; padding: 0 18px; border: 0; background: transparent; color: #a9afb6; font: 400 13px var(--sans); letter-spacing: 0; text-decoration: underline; text-underline-offset: 4px; }
+/* The gift: a wrapped card the first time she opens him, then four small how-to cards at the bottom while she tries it. */
+.gift { position: fixed; inset: 0; z-index: 12; display: grid; place-items: center; padding: 20px; background: var(--night); transition: opacity 0.9s ease; }
+.gift.gone { opacity: 0; pointer-events: none; }
+.gift__box { position: relative; width: min(340px, 100%); padding: 96px 28px 34px; border: 1px solid var(--line); border-radius: 20px; background: #16110d; text-align: center; }
+.gift__box::before, .gift__box::after { content: ""; position: absolute; background: var(--ginger); }
+.gift__box::before { left: 0; right: 0; top: 46px; height: 10px; }
+.gift__box::after { top: 0; left: 50%; width: 10px; height: 74px; margin-left: -5px; }
+.gift__bow { position: absolute; z-index: 1; top: 18px; left: 50%; width: 112px; height: 66px; margin-left: -56px; }
+.gift h2 { margin: 0; font: italic 400 3rem/1.05 var(--serif); }
+.gift p { margin: 14px 0 0; font-size: 1.06rem; line-height: 1.5; color: var(--ink); text-wrap: balance; }
+.gift .gift__from { color: var(--dim); }
+.big-btn { min-height: 50px; padding: 0 26px; border-color: var(--ginger); background: var(--ginger); color: #1a0f06; font-size: 1.02rem; letter-spacing: 0; }
+.gift .big-btn { margin-top: 26px; }
+.guide { position: fixed; z-index: 5; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); width: min(420px, calc(100% - 24px)); padding: 20px 20px 16px;
+  border: 1px solid var(--line); border-radius: 20px; background: rgba(22, 17, 13, 0.96); }
+.guide h2 { margin: 0; font: italic 400 1.8rem/1.1 var(--serif); }
+.guide p { margin: 8px 0 0; font-size: 1.06rem; line-height: 1.5; }
+.guide__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.guide__count { font-size: 0.9rem; color: var(--dim); }
+.guide__skip { min-height: 48px; padding: 0 10px; border: 0; color: var(--dim); font-size: 1rem; letter-spacing: 0; }
+.guide .big-btn { min-width: 112px; }
+body.is-guide .name { opacity: 0; }
+body.is-crate .guide { visibility: hidden; }
+/* a slow, soft ring round the button a card is talking about (one breath every 2.4 seconds) */
+.show-me { border-color: var(--ginger); color: var(--ginger); animation: breathe 2.4s ease-in-out infinite; }
+.show-me span { background: var(--ginger); }
+@keyframes breathe { 0%, 100% { box-shadow: 0 0 0 0 rgba(227, 154, 91, 0.1); } 50% { box-shadow: 0 0 0 9px rgba(227, 154, 91, 0.32); } }
+@media (prefers-reduced-motion: reduce) { .show-me { animation: none; box-shadow: 0 0 0 6px rgba(227, 154, 91, 0.3); } .gift { transition: none; } }
+@media (hover: none) { .only-mouse { display: none !important; } }
+.gift__box, .guide { box-sizing: border-box; }
+.menu.open ~ .guide { visibility: hidden; }
+.menu .note, .menu .status { font-size: 0.9rem; }
+@media (max-height: 500px) { .gift__box { padding: 82px 28px 20px; } .gift p { margin-top: 8px; } .gift .big-btn { margin-top: 14px; }
+  .guide { left: auto; right: max(12px, env(safe-area-inset-right, 0px)); transform: none; width: 270px; bottom: 12px; } }
+.guide__do { min-height: 46px; margin-top: 14px; padding: 0 20px; border-color: var(--ginger); font-size: 1rem; letter-spacing: 0; }
+.name__do { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; opacity: 0; transition: opacity 1.4s ease; }
+.name__do button { min-height: 46px; padding: 0 18px; font-size: 0.95rem; letter-spacing: 0; background: rgba(11, 9, 7, 0.6); border-color: rgba(243, 236, 228, 0.3); }
+.name__do button:first-child { border-color: var(--ginger); }
+.name.ready .name__do { opacity: 1; } .name.ready .name__do button { pointer-events: auto; }
+.name.away, body.is-guide .name { visibility: hidden; }
+#menu .note, #menu .status { font-size: 0.92rem; }
+@media (max-height: 500px) { .name { text-align: left; } .name__do { justify-content: flex-start; margin-top: 10px; } .name .hint { display: none; } .name h1 { font-size: 2.2rem; } .guide__do { margin-top: 8px; } .guide p { font-size: 0.98rem; line-height: 1.4; } .guide__row { margin-top: 8px; } }
 button { font: 500 0.8rem/1 var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 11px 18px; cursor: pointer; letter-spacing: 0.04em; }
 button:hover { border-color: var(--ginger); }
 button:focus-visible { outline: 2px solid var(--ginger); outline-offset: 2px; }
@@ -72,6 +114,7 @@ button:focus-visible { outline: 2px solid var(--ginger); outline-offset: 2px; }
 .menu header h2 { margin: 0; font: italic 400 1.9rem/1 var(--serif); }
 .menu header button { padding: 9px 13px; font-size: 0.75rem; }
 .menu section { padding-block: 18px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.menu .how { min-height: 46px; margin-bottom: 20px; border-color: var(--ginger); font-size: 0.95rem; letter-spacing: 0; }
 .menu h3 { margin: 0 0 2px; font: 500 0.68rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
 .menu .shape-list { display: grid; gap: 2px; }
 .menu .shape-list button { border: 0; border-radius: 8px; text-align: left; padding: 10px 12px; font-size: 0.86rem; letter-spacing: 0.01em; color: var(--dim); display: flex; justify-content: space-between; }
@@ -109,8 +152,9 @@ body.is-crate .menu-btn, body.is-crate .closer { visibility: hidden; }
 <div class="menu-scrim" id="menuScrim" hidden></div>
 <aside class="menu" id="menu" aria-label="Menu" inert>
   <header><h2>Bigelow</h2><button type="button" id="menuClose">close</button></header>
+  <button type="button" id="howTo" class="how">how this works</button>
   <section>
-    <h3>His shape</h3>
+    <h3>His poses</h3>
     <div class="shape-list" id="shapeList">
       <button type="button" data-key="lookup" aria-pressed="true">looking up at you</button>
       <button type="button" data-key="window" aria-pressed="false">by the window</button>
@@ -129,9 +173,9 @@ body.is-crate .menu-btn, body.is-crate .closer { visibility: hidden; }
     <button type="button" id="seeAdded" style="justify-self:start" hidden></button>
   </section>
   <section>
-    <h3>Motion</h3>
-    <label class="switch">mouse moves the dots <input type="checkbox" id="mover"></label>
-    <button type="button" id="replay" style="justify-self:start">replay the reveal</button>
+    <h3>One more thing</h3>
+    <label class="switch only-mouse">mouse moves the dots <input type="checkbox" id="mover"></label>
+    <button type="button" id="replay" style="justify-self:start">watch him appear again</button>
   </section>
 </aside>
 <div class="peek" id="peek" aria-hidden="true"><img alt=""><span class="badge" hidden>&#9654; video</span></div>
@@ -140,8 +184,24 @@ body.is-crate .menu-btn, body.is-crate .closer { visibility: hidden; }
 <div class="name" id="name">
   <h1>Bigelow</h1>
   <p>349 photos &middot; 125 videos</p>
-  <p class="hint">touch any part of him to open that photo</p>
+  <div class="name__do"><button type="button" id="seePhotos">see his photos</button><button type="button" id="seeAgain">watch him appear again</button></div>
 </div>
+
+<div class="gift" id="gift" role="dialog" aria-modal="true" aria-labelledby="giftTo" hidden>
+  <div class="gift__box">
+    <svg class="gift__bow" viewBox="0 0 112 66" aria-hidden="true"><g fill="#e39a5b"><path d="M54 33C40 8 14 2 8 14c-6 12 14 24 46 19Z"/><path d="M58 33C72 8 98 2 104 14c6 12-14 24-46 19Z"/><path d="M53 34 34 64l12-3 5 5 7-31Z"/><path d="m59 34 19 30-12-3-5 5-7-31Z"/></g><g fill="#b8733a"><path d="M50 31C40 18 24 12 20 17c-3 5 10 14 30 14Z"/><path d="M62 31c10-13 26-19 30-14 3 5-10 14-30 14Z"/></g><rect x="47" y="24" width="18" height="18" rx="7" fill="#f0b27c"/></svg>
+    <h2 id="giftTo">for you</h2>
+    <p id="giftLine"></p>
+    <p class="gift__from" id="giftFrom"></p>
+    <button class="big-btn" id="giftOpen" type="button">open your gift</button>
+  </div>
+</div>
+<section class="guide" id="guide" aria-label="How this works" aria-live="polite" hidden>
+  <h2 id="guideTitle"></h2>
+  <p id="guideText"></p>
+  <button class="guide__do" id="guideDo" type="button" hidden></button>
+  <div class="guide__row"><button class="guide__skip" id="guideSkip" type="button">skip</button><span class="guide__count" id="guideCount"></span><button class="big-btn" id="guideNext" type="button">next</button></div>
+</section>
 
 <div class="crate" id="crate" hidden role="dialog" aria-modal="true" aria-label="Photos of Bigelow">
   <div class="crate__top"><p class="crate__where"></p><button class="crate__close" type="button">&times; Close</button></div>
@@ -492,7 +552,13 @@ body.is-crate .menu-btn, body.is-crate .closer { visibility: hidden; }
   document.getElementById('loading').hidden = true;
   const nameEl = document.getElementById('name');
   const TINT = 0.34;
-  let revealDone = calm, t0 = performance.now();
+  let giftWaiting = false, revealDone = calm, t0 = performance.now();   // giftWaiting: he stays in the dark until she opens the card
+  try { giftWaiting = !localStorage.getItem('bigelow-opened') && !new URLSearchParams(location.search).has('at'); } catch (_) {}
+  if (giftWaiting) {
+    const note = await open('note.json').then((b) => JSON.parse(new TextDecoder().decode(b))).catch(() => ({}));
+    document.getElementById('giftTo').textContent = note.to || 'for you'; document.getElementById('giftLine').textContent = note.line || ''; document.getElementById('giftFrom').textContent = note.from || '';
+    document.getElementById('gift').hidden = false;
+  }
   if (calm) nameEl.classList.add('ready');
   const closer = document.getElementById('closer');
   closer.addEventListener('click', () => { const back = (wantZoom || zoom) > 1.8; wantZoom = back ? 1 : Math.min(7, Math.max(1.5, dist * Math.tan(cam.fov * Math.PI / 360) * Math.min(cam.aspect, 0.8) / (headWide * 2.1))); if (!back) { dragYaw = 0; pitch = 0; } idleAt = performance.now() + 6000; });
@@ -502,6 +568,7 @@ body.is-crate .menu-btn, body.is-crate .closer { visibility: hidden; }
   const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * x));
   // 0–1.4s dots come out of the dark · 1.4–2.6s they glitter while the view drifts in · 2.6–7s the wave turns them into photos
   function frame(now) {
+    if (giftWaiting) t0 = now;
     const t = FIXED ?? (now - t0) / 1000, u = mat.uniforms; u.uTime.value = t;
     let intro;
     if (calm) { u.uAppear.value = Math.min(1.06, t / 1.2 * 1.06); u.uReveal.value = 1.08; u.uForming.value = 0; intro = 1; }
@@ -565,7 +632,7 @@ body.is-crate .menu-btn, body.is-crate .closer { visibility: hidden; }
   });
   stage.addEventListener('pointerleave', () => { moverAt.on = false; });
 
-  // ---- the ones Sabrina adds: locked here with the same key, kept in their own box (see cloudflare/), shown after his first 474
+  // ---- the ones she adds: locked here with the same key, kept in their own box (see cloudflare/), shown after his first 474
   const BOX = 'https://bigelow-photos.weigh-in.workers.dev', FIRST_ADDED = meta.count, MAX_FILE = 90 * 1024 * 1024;
   const hexOf = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
   const pass = hexOf(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('bigelow-photos:' + secret)));
@@ -641,6 +708,40 @@ body.is-crate .menu-btn, body.is-crate .closer { visibility: hidden; }
   });
   // the button only shows when the box answers, so his page always opens with or without it
   refreshAdded().then(() => { addSection.hidden = false; }).catch((e) => console.warn('adding is off:', e.message));
+
+  // ---- the gift: wrapped the first time, then four how-to cards. "how this works" in the menu shows the cards again.
+  const gift = document.getElementById('gift'), guide = document.getElementById('guide'), guideNext = document.getElementById('guideNext');
+  const canAdd = () => !document.getElementById('addSection').hidden;
+  const STEPS = [
+    { title: 'Turn him around', text: () => 'Put one finger on him and slide it slowly, left or right.' },
+    { title: 'See that beautiful face', text: () => 'Tap the Biggie-licious, beautiful face at the top right to come close. Tap it again to go back.', at: 'closer' },
+    { title: 'Open his photos', text: () => 'Tap any part of him, or the button here. Swipe to see the next one. If it’s a video, tap it to hear it.', does: ['see his photos', () => seePhotos()] },
+    { title: 'More big, delicious Biggie', text: () => `Tap the three lines at the top left to pick another pose${canAdd() ? ' or add your own photos of him' : ''}. These steps are in there too.`, at: 'menuBtn', does: ['watch him appear again', () => replay()] }
+  ];
+  // two plain buttons under his name, and in the cards that talk about them
+  const seePhotos = () => { closeMenu(); openGallery(391); };
+  document.getElementById('seePhotos').addEventListener('click', seePhotos);
+  document.getElementById('seeAgain').addEventListener('click', () => replay());
+  const guideDo = document.getElementById('guideDo'); guideDo.addEventListener('click', () => STEPS[step]?.does?.[1]());
+  let step = -1;
+  function showStep(n) {
+    step = n < STEPS.length ? n : -1; const s = STEPS[step];
+    guide.hidden = !s; document.body.classList.toggle('is-guide', !!s);
+    for (const id of ['closer', 'menuBtn']) document.getElementById(id).classList.toggle('show-me', s?.at === id);
+    if (!s) return;
+    document.getElementById('guideTitle').textContent = s.title; document.getElementById('guideText').textContent = s.text();
+    guideDo.hidden = !s.does; guideDo.textContent = s.does?.[0] || '';
+    document.getElementById('guideCount').textContent = `${step + 1} of ${STEPS.length}`;
+    guideNext.textContent = step === STEPS.length - 1 ? 'done' : 'next'; document.getElementById('guideSkip').style.visibility = step === STEPS.length - 1 ? 'hidden' : '';
+  }
+  guideNext.addEventListener('click', () => showStep(step + 1));
+  document.getElementById('guideSkip').addEventListener('click', () => showStep(STEPS.length));
+  document.getElementById('howTo').addEventListener('click', () => { closeMenu(); showStep(0); });
+  document.getElementById('giftOpen').addEventListener('click', () => {
+    try { localStorage.setItem('bigelow-opened', '1'); } catch (_) {}
+    t0 = performance.now(); giftWaiting = false; gift.classList.add('gone'); stage.focus?.();
+    setTimeout(() => { gift.hidden = true; }, calm ? 0 : 900); setTimeout(() => { if (step < 0) showStep(0); }, calm ? 600 : 8200);
+  });
 
 })().catch((e) => { document.getElementById('loading').textContent = "bigelow couldn't load · refresh to try again"; console.error(e); });
 </script>
