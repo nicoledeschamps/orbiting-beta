@@ -24,6 +24,8 @@
        hand it to orbit.html at once (it puts /@name back in the address bar). Anything else is a page that isn't here. -->
   <script>
     (function () {
+      // /Bigelow with a capital goes to the real page (the exact address is left alone, so this can never loop)
+      if (/^\/bigelow\/?$/i.test(location.pathname) && !/^\/bigelow/.test(location.pathname)) { location.replace('/bigelow/' + location.hash); return; }
       var match = location.pathname.match(/^\/@([A-Za-z0-9_]{3,20})\/?$/);
       if (match) location.replace('/orbit.html?u=' + encodeURIComponent(match[1].toLowerCase()) + (location.search.indexOf('preview=1') >= 0 ? '&preview=1' : ''));
     })();

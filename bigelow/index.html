@@ -2,6 +2,14 @@
 <html lang="en"><head>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bigelow">
+<meta property="og:url" content="https://whatorbitsyou.com/bigelow/">
+<meta property="og:image" content="https://whatorbitsyou.com/bigelow/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bigelow, an orange and white cat, looking up">
+<meta name="twitter:card" content="summary_large_image">
 <meta charset="utf-8">
 <title>Bigelow</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -96,6 +104,12 @@ body.is-crate .guide { visibility: hidden; }
 .name.away, body.is-guide .name { visibility: hidden; }
 #menu .note, #menu .status { font-size: 0.92rem; }
 @media (max-height: 500px) { .name { text-align: left; } .name__do { justify-content: flex-start; margin-top: 10px; } .name .hint { display: none; } .name h1 { font-size: 2.2rem; } .guide__do { margin-top: 8px; } .guide p { font-size: 0.98rem; line-height: 1.4; } .guide__row { margin-top: 8px; } }
+.gift[hidden] { display: none; }
+.word__box { padding-top: 40px; } .word__box::before, .word__box::after { display: none; }
+.word__in { box-sizing: border-box; width: 100%; min-height: 52px; margin-top: 16px; padding: 0 16px; border: 1px solid rgba(243, 236, 228, 0.4); border-radius: 14px; background: var(--night); color: var(--ink); font: 400 1.15rem var(--sans); text-align: center; }
+.word__in:focus { outline: 2px solid var(--ginger); outline-offset: 2px; }
+.gift .word__say { min-height: 1.5em; margin-top: 10px; font-size: 1rem; }
+.gift .word__box .big-btn { margin-top: 10px; }
 button { font: 500 0.8rem/1 var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 11px 18px; cursor: pointer; letter-spacing: 0.04em; }
 button:hover { border-color: var(--ginger); }
 button:focus-visible { outline: 2px solid var(--ginger); outline-offset: 2px; }
@@ -187,6 +201,15 @@ body.is-crate .menu-btn, body.is-crate .closer { visibility: hidden; }
   <div class="name__do"><button type="button" id="seePhotos">see his photos</button><button type="button" id="seeAgain">watch him appear again</button></div>
 </div>
 
+<div class="gift" id="word" role="dialog" aria-modal="true" aria-labelledby="wordTitle" hidden>
+  <form class="gift__box word__box" id="wordForm">
+    <h2 id="wordTitle">Bigelow</h2>
+    <p><label for="wordInput">What&rsquo;s the secret word?</label></p>
+    <input class="word__in" id="wordInput" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="60">
+    <p class="word__say" id="wordSay" role="status"></p>
+    <button class="big-btn" id="wordGo" type="submit">open</button>
+  </form>
+</div>
 <div class="gift" id="gift" role="dialog" aria-modal="true" aria-labelledby="giftTo" hidden>
   <div class="gift__box">
     <svg class="gift__bow" viewBox="0 0 112 66" aria-hidden="true"><g fill="#e39a5b"><path d="M54 33C40 8 14 2 8 14c-6 12 14 24 46 19Z"/><path d="M58 33C72 8 98 2 104 14c6 12-14 24-46 19Z"/><path d="M53 34 34 64l12-3 5 5 7-31Z"/><path d="m59 34 19 30-12-3-5 5-7-31Z"/></g><g fill="#b8733a"><path d="M50 31C40 18 24 12 20 17c-3 5 10 14 30 14Z"/><path d="M62 31c10-13 26-19 30-14 3 5-10 14-30 14Z"/></g><rect x="47" y="24" width="18" height="18" rx="7" fill="#f0b27c"/></svg>
@@ -222,9 +245,26 @@ body.is-crate .menu-btn, body.is-crate .closer { visibility: hidden; }
   const stage = document.getElementById('stage');
   // His photos and videos are stored locked. The key is the part of the link after the #, which is never sent to any server.
   const FILES = 'https://nicoledeschamps.github.io/bigelow-files/';
-  let secret = location.hash.slice(1); const KEEP = 'bigelow-key';
+  // the short address: no key in the link, so she types the secret word and the photo box hands the key over (see cloudflare/)
+  const askWord = () => new Promise((done) => {
+    const $ = (id) => document.getElementById(id), card = $('word'), input = $('wordInput'), say = $('wordSay'), go = $('wordGo');
+    $('loading').hidden = true; card.hidden = false;
+    $('wordForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (go.disabled) return;
+      if (!input.value.trim()) { input.focus(); return; }
+      go.disabled = true; say.textContent = 'one second…';
+      try {
+        const r = await fetch('https://bigelow-photos.weigh-in.workers.dev/word', { method: 'POST', body: input.value });
+        if (r.ok) { const key = (await r.text()).trim(); if (!/^[\w-]{22}$/.test(key)) throw new Error('bad key'); input.blur(); card.hidden = true; $('loading').hidden = false; done(key); return; }
+        say.textContent = r.status === 401 ? 'That’s not it. Try again.' : r.status === 429 ? 'Too many tries. Wait a minute, then try again.' : 'Something went wrong. Try again in a minute.';
+      } catch (error) { console.error(error); say.textContent = 'Couldn’t connect. Check your internet and try again.'; }
+      go.disabled = false; input.focus();
+    });
+  });
+  let secret = (location.hash.match(/^#([\w-]{22})/) || [])[1] || ''; const KEEP = 'bigelow-key';
   try { if (/^[\w-]{22}$/.test(secret)) localStorage.setItem(KEEP, secret); else secret = localStorage.getItem(KEEP) || ''; } catch (_) {}
-  if (!/^[\w-]{22}$/.test(secret)) { document.getElementById('loading').textContent = 'bigelow opens from his own link'; return; }
+  if (!/^[\w-]{22}$/.test(secret)) { secret = await askWord(); try { localStorage.setItem(KEEP, secret); } catch (_) {} }
   const lockKey = await crypto.subtle.importKey('raw', Uint8Array.from(atob(secret.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)), 'AES-GCM', false, ['encrypt', 'decrypt']);
   const open = async (name) => {
     const r = await fetch(FILES + name + '.bin'); if (!r.ok) throw new Error('missing ' + name);
