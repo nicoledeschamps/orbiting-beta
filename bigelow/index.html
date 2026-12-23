@@ -709,14 +709,16 @@ body.is-crate .menu-btn, body.is-crate .closer { visibility: hidden; }
   // the button only shows when the box answers, so his page always opens with or without it
   refreshAdded().then(() => { addSection.hidden = false; }).catch((e) => console.warn('adding is off:', e.message));
 
-  // ---- the gift: wrapped the first time, then four how-to cards. "how this works" in the menu shows the cards again.
+  // ---- the gift: wrapped the first time, then five how-to cards. "how this works" in the menu shows the cards again.
   const gift = document.getElementById('gift'), guide = document.getElementById('guide'), guideNext = document.getElementById('guideNext');
   const canAdd = () => !document.getElementById('addSection').hidden;
+  const FIRST_VIDEO = 40;   // him winking at the camera
   const STEPS = [
     { title: 'Turn him around', text: () => 'Put one finger on him and slide it slowly, left or right.' },
-    { title: 'See that beautiful face', text: () => 'Tap the Biggie-licious, beautiful face at the top right to come close. Tap it again to go back.', at: 'closer' },
-    { title: 'Open his photos', text: () => 'Tap any part of him, or the button here. Swipe to see the next one. If it’s a video, tap it to hear it.', does: ['see his photos', () => seePhotos()] },
-    { title: 'More big, delicious Biggie', text: () => `Tap the three lines at the top left to pick another pose${canAdd() ? ' or add your own photos of him' : ''}. These steps are in there too.`, at: 'menuBtn', does: ['watch him appear again', () => replay()] }
+    { title: 'See that beautiful, big\u00a0delicious face', text: () => 'Tap his face at the top right to come close. Tap it again to go back.', at: 'closer' },
+    { title: 'Every pixel is him', text: () => 'Every pixel of him is actually a picture of him. Tap any part of him to open one, then swipe to see more.', does: ['see his photos', () => seePhotos()] },
+    { title: 'Watch his videos', text: () => 'Some of them are videos. They play on their own. Tap the video to hear it.', does: ['watch a video', () => { closeMenu(); openGallery(FIRST_VIDEO); }] },
+    { title: 'Add more of him', text: () => `Tap the three lines at the top left to ${canAdd() ? 'add your own photos and videos, or ' : ''}pick another pose. We can make more poses of him later, too.`, at: 'menuBtn', does: ['watch him appear again', () => replay()] }
   ];
   // two plain buttons under his name, and in the cards that talk about them
   const seePhotos = () => { closeMenu(); openGallery(391); };
