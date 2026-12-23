@@ -33,6 +33,7 @@ canvas { display: block; width: 100%; height: 100%; }
 .name p { margin: 10px 0 0; font-size: 0.8rem; color: var(--dim); letter-spacing: 0.04em; }
 .name .hint { margin-top: 14px; font-size: 0.78rem; color: var(--ginger); opacity: 0; transition: opacity 1.4s ease; }
 .name.ready .hint { opacity: 0.9; }
+.name.away { opacity: 0; transition-duration: 0.4s; }
 body.is-crate .shapes, body.is-crate .name, body.is-crate .peek { visibility: hidden; }
 /* The photo crate, copied from Orbit's photo-crate.css (its colors: silver #edf1f4, rose #d39aa8, grays). */
 .crate { position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, .94); color: #edf1f4; font-family: var(--sans); overflow: hidden; touch-action: none; }
@@ -52,6 +53,7 @@ body.is-crate .shapes, body.is-crate .name, body.is-crate .peek { visibility: hi
 @media (hover: hover) { .crate__close:hover, .crate__step:hover { border-color: #edf1f4; } }
 .crate__close:focus-visible, .crate__step:focus-visible { border-color: #edf1f4; outline: none; }
 @media (max-height: 500px) { .crate__hint { visibility: hidden; } .crate__top { top: 8px; } }
+.crate__remove { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); bottom: calc(max(14px, env(safe-area-inset-bottom)) + 58px); min-height: 44px; padding: 0 18px; border: 0; background: transparent; color: #a9afb6; font: 400 13px var(--sans); letter-spacing: 0; text-decoration: underline; text-underline-offset: 4px; }
 button { font: 500 0.8rem/1 var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 11px 18px; cursor: pointer; letter-spacing: 0.04em; }
 button:hover { border-color: var(--ginger); }
 button:focus-visible { outline: 2px solid var(--ginger); outline-offset: 2px; }
@@ -88,7 +90,9 @@ button:focus-visible { outline: 2px solid var(--ginger); outline-offset: 2px; }
 .switch input:checked::after { transform: translateX(18px); }
 .switch input:focus-visible { outline: 2px solid var(--ginger); outline-offset: 2px; }
 .peek .badge { position: absolute; left: 8px; bottom: 8px; font: 500 0.7rem/1 var(--sans); letter-spacing: 0.05em; color: #fff; background: rgba(0, 0, 0, 0.55); padding: 5px 8px; border-radius: 999px; }
-body.is-crate .menu-btn { visibility: hidden; }
+body.is-crate .menu-btn, body.is-crate .closer { visibility: hidden; }
+.closer { position: fixed; z-index: 5; top: calc(env(safe-area-inset-top, 0px) + 14px); right: max(14px, env(safe-area-inset-right, 0px)); width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: rgba(11, 9, 7, 0.55); border-color: rgba(243, 236, 228, 0.22); }
+.closer[aria-pressed="true"] { border-color: var(--ginger); color: var(--ginger); }
 .peek { position: fixed; left: 0; top: 0; width: 200px; height: 200px; z-index: 4; pointer-events: none; border: 2px solid #fff; border-radius: 4px; overflow: hidden;
   background: var(--night); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55); opacity: 0; transform: scale(0.08); transition: opacity 0.18s ease, transform 0.22s ease; }
 .peek.on { opacity: 1; transform: scale(1); }
@@ -101,6 +105,7 @@ body.is-crate .menu-btn { visibility: hidden; }
 
 <div id="stage" aria-label="Bigelow, made of his photos. Drag to turn him, tap to open a photo." role="img"></div>
 <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+<button class="closer" id="closer" type="button" aria-pressed="false" aria-label="Closer to his face"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 11 4.5 4 9 6.6a9 9 0 0 1 6 0L19.500 4 19 11c.6 5-2.700 8.500-7 8.500S4.400 16 5 11Z"/><path d="M9.200 11.800v.6M14.800 11.800v.6M11.200 15h1.600"/></svg></button>
 <div class="menu-scrim" id="menuScrim" hidden></div>
 <aside class="menu" id="menu" aria-label="Menu" inert>
   <header><h2>Bigelow</h2><button type="button" id="menuClose">close</button></header>
@@ -115,6 +120,13 @@ body.is-crate .menu-btn { visibility: hidden; }
       <button type="button" data-key="bed" aria-pressed="false">on the bed</button>
       <button type="button" data-key="loaf" aria-pressed="false">loafing</button>
     </div>
+  </section>
+  <section id="addSection" hidden>
+    <h3>Add to him</h3>
+    <p class="note">Your own photos and videos of him. They're locked before they leave your phone, and only this link opens them.</p>
+    <label class="upload"><input id="add" type="file" accept="image/*,video/*" multiple hidden><span role="button" tabindex="0" class="upload-btn" id="addBtn">add photos or videos</span></label>
+    <p class="status" id="addStatus" aria-live="polite"></p>
+    <button type="button" id="seeAdded" style="justify-self:start" hidden></button>
   </section>
   <section>
     <h3>Motion</h3>
@@ -133,6 +145,7 @@ body.is-crate .menu-btn { visibility: hidden; }
 
 <div class="crate" id="crate" hidden role="dialog" aria-modal="true" aria-label="Photos of Bigelow">
   <div class="crate__top"><p class="crate__where"></p><button class="crate__close" type="button">&times; Close</button></div>
+  <button class="crate__remove" id="removeAdded" type="button" hidden>remove</button>
   <div class="crate__stage"><div class="crate__world"></div></div>
   <div class="crate__nav">
     <button type="button" class="crate__step" data-step="-1" aria-label="Previous">&larr;</button>
@@ -152,7 +165,7 @@ body.is-crate .menu-btn { visibility: hidden; }
   let secret = location.hash.slice(1); const KEEP = 'bigelow-key';
   try { if (/^[\w-]{22}$/.test(secret)) localStorage.setItem(KEEP, secret); else secret = localStorage.getItem(KEEP) || ''; } catch (_) {}
   if (!/^[\w-]{22}$/.test(secret)) { document.getElementById('loading').textContent = 'bigelow opens from his own link'; return; }
-  const lockKey = await crypto.subtle.importKey('raw', Uint8Array.from(atob(secret.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)), 'AES-GCM', false, ['decrypt']);
+  const lockKey = await crypto.subtle.importKey('raw', Uint8Array.from(atob(secret.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)), 'AES-GCM', false, ['encrypt', 'decrypt']);
   const open = async (name) => {
     const r = await fetch(FILES + name + '.bin'); if (!r.ok) throw new Error('missing ' + name);
     const b = await r.arrayBuffer(); return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, lockKey, b.slice(12));
@@ -164,12 +177,13 @@ body.is-crate .menu-btn { visibility: hidden; }
   atlasTex.minFilter = THREE.LinearMipMapLinearFilter; atlasTex.flipY = false;
 
   // ---- each shape: 26,000 points of 16 bytes = x y z (int16), photo (uint16), r g b, size, which way it faces (3 x int8), pad
-  const N = 26000;
+  const N = 46000;
+  const fine = new Float32Array(N), headAt = new THREE.Vector3(); let headWide = 0.2;   // fine = 1 on his face, where the tiles are smallest
   const facing = new Float32Array(N * 3), scale = new Float32Array(N).fill(1);
   const target = new Float32Array(N * 3), start = new Float32Array(N), tile = new Float32Array(N), color = new Float32Array(N * 3), seed = new Float32Array(N);
   const cache = new Map(), FIRST = document.querySelector('#shapeList button').dataset.key;
   async function loadShape(key) {
-    if (!cache.has(key)) cache.set(key, open('shape-' + key + '.txt').then((b) => new TextDecoder().decode(b)).then((t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0)).buffer));
+    if (!cache.has(key)) cache.set(key, open('shape-' + key + '.v2.txt').then((b) => new TextDecoder().decode(b)).then((t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0)).buffer));
     const dv = new DataView(await cache.get(key));
     for (let i = 0; i < N; i++) {
       const o = i * 16;
@@ -178,8 +192,12 @@ body.is-crate .menu-btn { visibility: hidden; }
       for (let k = 0; k < 3; k++) color[i * 3 + k] = dv.getUint8(o + 8 + k) / 255;
       scale[i] = dv.getUint8(o + 11) / 100;
       for (let k = 0; k < 3; k++) facing[i * 3 + k] = dv.getInt8(o + 12 + k) / 127;
-      seed[i] = Math.random();
+      fine[i] = dv.getUint8(o + 15) / 255; seed[i] = Math.random();
     }
+    let hn = 0; headAt.set(0, 0, 0);   // the middle of his face: where the view goes as you come closer
+    for (let i = 0; i < N; i++) if (fine[i] > 0.9 && facing[i * 3 + 2] > 0.2) { headAt.x += target[i * 3]; headAt.y += target[i * 3 + 1]; headAt.z += target[i * 3 + 2]; hn++; }
+    headAt.multiplyScalar(1 / Math.max(1, hn));
+    let wide = 0; for (let i = 0; i < N; i++) if (fine[i] > 0.9) wide += Math.hypot(target[i * 3] - headAt.x, target[i * 3 + 1] - headAt.y) / N; headWide = wide * N / Math.max(1, fine.reduce((a, x) => a + (x > 0.9), 0));
     // Orbit's wave: it starts at his lower-left front and spreads outward (by distance from there, plus a little scatter)
     const W0 = [-1, -0.9, 0.8]; let maxD = 0;
     for (let i = 0; i < N; i++) maxD = Math.max(maxD, Math.hypot(target[i * 3] - W0[0], target[i * 3 + 1] - W0[1], target[i * 3 + 2] - W0[2]));
@@ -195,6 +213,7 @@ body.is-crate .menu-btn { visibility: hidden; }
   geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
   geo.setAttribute('aFace', new THREE.BufferAttribute(facing, 3));
   geo.setAttribute('aScale', new THREE.BufferAttribute(scale, 1));
+  geo.setAttribute('aFine', new THREE.BufferAttribute(fine, 1));
   await loadShape(FIRST);
 
   const mat = new THREE.ShaderMaterial({
@@ -204,9 +223,9 @@ body.is-crate .menu-btn { visibility: hidden; }
     // Orbit's reveal (orbit-shape.js): dots come out of the dark in place, glitter, then a wave turns each into a photo
     // with a bright front; a dot is small and its own color, a photo is a square with a thin dark seam round it.
     vertexShader: `
-      attribute float aDelay; attribute float aTile; attribute vec3 aColor; attribute float aSeed; attribute vec3 aFace; attribute float aScale;
+      attribute float aDelay; attribute float aTile; attribute vec3 aColor; attribute float aSeed; attribute vec3 aFace; attribute float aScale; attribute float aFine;
       uniform float uAppear, uReveal, uForming, uTime, uSize, uPick, uPush, uAspect; uniform vec2 uMouse;
-      varying vec3 vColor; varying float vV, vEdge, vTile, vLift, vAlpha, vTw, vTw2, vLight, vFine;
+      varying vec3 vColor; varying float vV, vEdge, vTile, vLift, vAlpha, vTw, vTw2, vLight, vFine, vHead;
       void main() {
         vTw2 = fract(aSeed * 7.31);
         vV = clamp((uReveal - aDelay) / 0.12, 0.0, 1.0);
@@ -220,11 +239,11 @@ body.is-crate .menu-btn { visibility: hidden; }
         vec3 nv = normalize(normalMatrix * aFace + vec3(0.0, 0.0, 1e-5)); float solid = step(0.5, length(aFace));
         float toYou = dot(nv, normalize(-mv.xyz));
         vLight = mix(1.0, 0.60 + 0.50 * smoothstep(-0.35, 0.9, dot(nv, normalize(vec3(-0.45, 0.65, 0.62)))) + 0.10 * pow(1.0 - clamp(toYou, 0.0, 1.0), 3.0), solid);
-        vFine = clamp((1.0 - aScale) * 1.6, 0.0, 1.0);
-        float s = aScale * mix(0.21, 1.0, vV) * (1.0 + 0.5 * vEdge) * (1.0 + vLift * 1.4);   // Orbit: a dot is 0.012, a photo 0.056
+        vFine = clamp((1.0 - aScale) * 1.6, 0.0, 1.0); vHead = aFine; vLight = mix(vLight, 0.35 + 0.65 * vLight, vHead);
+        float s = aScale * (1.0 + 0.5 * vHead) * mix(mix(0.21, 0.6, vHead), 1.0, vV) * (1.0 + 0.5 * vEdge) * (1.0 + vLift * 1.4);   // Orbit: a dot is 0.012, a photo 0.056
         gl_PointSize = uSize * s / -mv.z;
         gl_Position = projectionMatrix * mv;
-        if (solid > 0.5 && toYou < -0.12) vLight = 0.62;   // the inside of his far side: shadow behind any small gap
+        if (solid > 0.5 && toYou < -0.12) vLight = mix(0.62, 0.8, vHead);   // the inside of his far side: shadow behind any small gap
         // mouse mover: dots near the cursor are pushed out of its way, and drift back as it moves on
         if (uPush > 0.001) {
           vec2 ndc = gl_Position.xy / gl_Position.w, d = ndc - uMouse; d.x *= uAspect;
@@ -235,7 +254,7 @@ body.is-crate .menu-btn { visibility: hidden; }
       }`,
     fragmentShader: `
       uniform sampler2D uAtlas; uniform float uCols, uTint;
-      varying vec3 vColor; varying float vV, vEdge, vTile, vLift, vAlpha, vTw, vTw2, vLight, vFine;
+      varying vec3 vColor; varying float vV, vEdge, vTile, vLift, vAlpha, vTw, vTw2, vLight, vFine, vHead;
       void main() {
         vec2 c = gl_PointCoord - 0.5;
         float box = max(abs(c.x), abs(c.y));
@@ -246,11 +265,11 @@ body.is-crate .menu-btn { visibility: hidden; }
           gl_FragColor = vec4(min(vec3(1.0), vColor * vLight * 1.3 + 0.08), a);
           return;
         }
-        if (box > 0.46) discard;                       // the photo at 92% of its spot: a thin dark seam all round
+        if (box > mix(0.46, 0.5, vHead)) discard;                       // the photo at 92% of its spot: a thin dark seam all round
         vec2 cell = vec2(mod(vTile, uCols), floor(vTile / uCols));
         vec2 uv = 0.04 + gl_PointCoord * 0.92;
         vec3 photo = texture2D(uAtlas, (cell + uv) / uCols).rgb;
-        vec3 col = mix(photo, vColor * 1.08 + 0.02, clamp(uTint * (1.0 + vFine * 1.6), 0.0, 0.85)) * vLight;
+        vec3 col = mix(photo, vColor * mix(1.08, 1.0, vHead) + 0.02 * (1.0 - vHead), max(clamp(uTint * (1.0 + vFine * 1.6), 0.0, 0.85), vHead * 0.9)) * vLight;
         col = mix(col, vec3(1.0, 0.945, 0.925), vEdge * 0.45);   // the bright front of the wave
         col = mix(col, col * 1.15 + 0.06, vLift);
         // fades in as a dissolve (each photo appears whole at its own moment), so a half-faded photo never hides what's behind it
@@ -262,11 +281,11 @@ body.is-crate .menu-btn { visibility: hidden; }
   });
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.setClearColor(0x0b0907, 1);
+  renderer.setPixelRatio(Math.min(2.5, devicePixelRatio)); renderer.setClearColor(0x0b0907, 1);
   stage.appendChild(renderer.domElement);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(34, 1, 0.05, 50);
   const biggie = new THREE.Points(geo, mat); biggie.position.y = 0.32; scene.add(biggie);
-  const SIZE = 0.057; let dist = 4.2, zoom = 1;
+  const SIZE = 0.057; let dist = 4.2, zoom = 1, wantZoom = 0; const look = new THREE.Vector3();
   function fit() {
     const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false);
     cam.aspect = w / h; cam.updateProjectionMatrix();
@@ -282,12 +301,12 @@ body.is-crate .menu-btn { visibility: hidden; }
   const pointers = new Map(); let pinch0 = 0, zoom0 = 1;
   stage.addEventListener('pointerdown', (e) => {
     stage.setPointerCapture(e.pointerId); pointers.set(e.pointerId, e);
-    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch0 = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); zoom0 = zoom; }
+    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch0 = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); zoom0 = zoom; wantZoom = 0; }
     dragging = true; lastX = e.clientX; lastY = e.clientY; moved = 0;
   });
   stage.addEventListener('pointermove', (e) => {
     if (!pointers.has(e.pointerId)) return; pointers.set(e.pointerId, e);
-    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); zoom = Math.min(3, Math.max(0.8, zoom0 * d / pinch0)); moved += 10; return; }
+    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); zoom = Math.min(7, Math.max(0.8, zoom0 * d / pinch0)); moved += 10; return; }
     const dx = e.clientX - lastX, dy = e.clientY - lastY; moved += Math.abs(dx) + Math.abs(dy);
     dragYaw += dx * 0.008; pitch = Math.max(-0.5, Math.min(0.5, pitch + dy * 0.004)); lastX = e.clientX; lastY = e.clientY;
   });
@@ -296,7 +315,7 @@ body.is-crate .menu-btn { visibility: hidden; }
     if (moved < 8 && revealDone) pick(e.clientX, e.clientY);
   };
   stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', (e) => { pointers.delete(e.pointerId); dragging = false; });
-  stage.addEventListener('wheel', (e) => { e.preventDefault(); zoom = Math.min(3, Math.max(0.8, zoom * Math.exp(-e.deltaY * 0.0015))); }, { passive: false });
+  stage.addEventListener('wheel', (e) => { e.preventDefault(); wantZoom = 0; zoom = Math.min(7, Math.max(0.8, zoom * Math.exp(-e.deltaY * 0.0015))); }, { passive: false });
 
   // ---- tap: the nearest piece of him under the finger opens its photo
   const v = new THREE.Vector3();
@@ -347,8 +366,10 @@ body.is-crate .menu-btn { visibility: hidden; }
 
   // ---- photos (and video stills): packed 60 to a file, each file fetched the first time one of its photos is needed
   const urls = new Map(), packs = new Map();
+  let onShow = () => {};
   async function photoURL(k) {
     if (urls.has(k)) return urls.get(k);
+    if (meta.photos[k].id) { const a = await addedURL(meta.photos[k].id, 't'); urls.set(k, a); return a; }
     const u = await openURL('p/' + k, 'image/jpeg');
     urls.set(k, u); return u;
   }
@@ -381,6 +402,8 @@ body.is-crate .menu-btn { visibility: hidden; }
   function show(index) {
     if (index === shownIndex) return; shownIndex = index;
     const k = items[index].k, p = meta.photos[k];
+    onShow(k);
+    if (p.id && !p.v) { const im = cards[index].firstChild; const fk = k + 'f'; (urls.has(fk) ? Promise.resolve(urls.get(fk)) : addedURL(p.id, 'f')).then((u) => { urls.set(fk, u); im.dataset.full = '1'; im.src = u; }).catch(console.error); }
     whereEl.textContent = `Bigelow · ${k + 1} of ${meta.count}`;
     hintEl.textContent = p.v ? 'tap the video for sound · swipe for the next one' : HINT;
     measure();
@@ -388,7 +411,7 @@ body.is-crate .menu-btn { visibility: hidden; }
       const m = card.firstChild; if (m.tagName !== 'VIDEO') return;
       if (i !== index) { m.pause(); m.muted = true; return; }
       if (m.getAttribute('src')) { m.play().catch(() => {}); return; }
-      const k2 = items[i].k; openURL('v/' + k2, 'video/mp4').then((u) => { m.src = u; if (shownIndex === i) m.play().catch(() => {}); }).catch(() => {});
+      const k2 = items[i].k; (meta.photos[k2].id ? addedURL(meta.photos[k2].id, 'f') : openURL('v/' + k2, 'video/mp4')).then((u) => { m.src = u; if (shownIndex === i) m.play().catch(() => {}); }).catch(() => {});
     });
   }
   function go(step) { if (items.length < 2) return; cur = (cur + step + items.length) % items.length; show(cur); }
@@ -411,7 +434,7 @@ body.is-crate .menu-btn { visibility: hidden; }
       if (Math.abs(s) > half + 1) { if (!card.hidden) card.hidden = true; return; }
       if (card.hidden) card.hidden = false;
       const media = card.firstChild, it = items[i];
-      if (media.dataset.want) { delete media.dataset.want; photoURL(it.k).then((u) => { media[media.tagName === 'VIDEO' ? 'poster' : 'src'] = u; }); }
+      if (media.dataset.want) { delete media.dataset.want; photoURL(it.k).then((u) => { if (!media.dataset.full) media[media.tagName === 'VIDEO' ? 'poster' : 'src'] = u; }); }
       const m = smooth(clamp(lift, 0, 1)), ringTheta = s * step + spinDeg;
       const fromFront = (((ringTheta + Y) % 360) + 540) % 360 - 180, theta = fromFront * (1 - m) - Y, radius = R + 90 * m;
       const lean = (68 + it.jl * 9) * (1 - m), y = (it.jy * 18 - 10) * (1 - m) - radius * Math.tan(T * Math.PI / 180) * m, roll = it.jr * 3 * (1 - m);
@@ -471,7 +494,10 @@ body.is-crate .menu-btn { visibility: hidden; }
   const TINT = 0.34;
   let revealDone = calm, t0 = performance.now();
   if (calm) nameEl.classList.add('ready');
+  const closer = document.getElementById('closer');
+  closer.addEventListener('click', () => { const back = (wantZoom || zoom) > 1.8; wantZoom = back ? 1 : Math.min(7, Math.max(1.5, dist * Math.tan(cam.fov * Math.PI / 360) * Math.min(cam.aspect, 0.8) / (headWide * 2.1))); if (!back) { dragYaw = 0; pitch = 0; } idleAt = performance.now() + 6000; });
   const FIXED = new URLSearchParams(location.search).has('at') ? Number(new URLSearchParams(location.search).get('at')) : null;   // (for checks: hold the reveal at one moment)
+  if (new URLSearchParams(location.search).has('zoom')) zoom = Number(new URLSearchParams(location.search).get('zoom'));
   const TURN = new URLSearchParams(location.search).has('turn') ? Number(new URLSearchParams(location.search).get('turn')) : null;
   const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * x));
   // 0–1.4s dots come out of the dark · 1.4–2.6s they glitter while the view drifts in · 2.6–7s the wave turns them into photos
@@ -492,19 +518,23 @@ body.is-crate .menu-btn { visibility: hidden; }
     yaw += ((dragYaw + turnIn + sway) - yaw) * (t < 7.5 ? 1 : 0.06);
     if (TURN !== null) yaw = TURN;
     biggie.rotation.y = yaw; biggie.rotation.x = pitch * 0.6;
-    mat.uniforms.uTint.value = Math.max(0, TINT - (zoom - 1) * 0.22);   // a light touch of his color; up close, plain photos
+    mat.uniforms.uTint.value = Math.max(0.2, TINT - (zoom - 1) * 0.05);   // a light touch of his color; up close, plain photos
     const wantPush = mover.checked && moverAt.on && revealDone && !calm ? 1 : 0, um = mat.uniforms.uMouse.value;
     mat.uniforms.uPush.value += (wantPush - mat.uniforms.uPush.value) * 0.08;
     um.x += (moverAt.x - um.x) * 0.25; um.y += (moverAt.y - um.y) * 0.25;
     mat.uniforms.uAspect.value = cam.aspect;
     const d = dist / (0.62 + 0.38 * intro) / zoom;   // the view drifts in as in Orbit (0.62 → 1)
-    cam.position.set(0, 0, d); cam.lookAt(0, 0.05, 0);
+    if (wantZoom) { zoom += (wantZoom - zoom) * (calm ? 1 : 0.07); if (Math.abs(zoom - wantZoom) < 0.01) { zoom = wantZoom; wantZoom = 0; } }
+    // coming closer goes to his face, wherever he has turned it
+    const near = ease((zoom - 1) / 1.6); biggie.updateMatrixWorld(); look.copy(headAt).applyMatrix4(biggie.matrixWorld);
+    cam.position.set(look.x * near, look.y * near, d + look.z * near); cam.lookAt(look.x * near, 0.05 + (look.y - 0.05) * near, look.z * near);
+    const isClose = (wantZoom || zoom) > 1.8; closer.setAttribute('aria-pressed', String(isClose)); nameEl.classList.toggle('away', isClose);
     renderer.render(scene, cam); requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 
   // ---- his other shapes: each button loads one and plays the reveal again
-  function replay() { dragYaw = 0; yaw = 0; zoom = 1; t0 = performance.now(); revealDone = calm; nameEl.classList.toggle('ready', calm); }
+  function replay() { dragYaw = 0; yaw = 0; zoom = 1; wantZoom = 0; t0 = performance.now(); revealDone = calm; nameEl.classList.toggle('ready', calm); }
   const shapeList = document.getElementById('shapeList');
   const pressShape = (b) => shapeList.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   shapeList.addEventListener('click', async (ev) => {
@@ -534,6 +564,83 @@ body.is-crate .menu-btn { visibility: hidden; }
     moverAt.x = ((e.clientX - r.left) / r.width) * 2 - 1; moverAt.y = 1 - ((e.clientY - r.top) / r.height) * 2; moverAt.on = true;
   });
   stage.addEventListener('pointerleave', () => { moverAt.on = false; });
+
+  // ---- the ones Sabrina adds: locked here with the same key, kept in their own box (see cloudflare/), shown after his first 474
+  const BOX = 'https://bigelow-photos.weigh-in.workers.dev', FIRST_ADDED = meta.count, MAX_FILE = 90 * 1024 * 1024;
+  const hexOf = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+  const pass = hexOf(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('bigelow-photos:' + secret)));
+  const box = async (path, options = {}) => {
+    const r = await fetch(BOX + path, { ...options, headers: { 'x-bigelow': pass } });
+    if (!r.ok) throw Object.assign(new Error('box ' + r.status), { status: r.status });
+    return r;
+  };
+  const lock = async (data) => { const iv = crypto.getRandomValues(new Uint8Array(12)); return new Blob([iv, await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, lockKey, data)]); };
+  async function addedURL(id, part) {
+    const b = await (await box(`/${id}/${part}`)).arrayBuffer();
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, lockKey, b.slice(12));
+    return URL.createObjectURL(new Blob([plain], { type: part === 'f' && id.endsWith('v') ? 'video/mp4' : 'image/jpeg' }));
+  }
+  const addSection = document.getElementById('addSection'), addInput = document.getElementById('add'), addBtn = document.getElementById('addBtn'), addStatus = document.getElementById('addStatus'), seeAdded = document.getElementById('seeAdded');
+  function setAdded(ids) {
+    for (const [k, u] of urls) if (Number.parseInt(k, 10) >= FIRST_ADDED) { URL.revokeObjectURL(u); urls.delete(k); }
+    meta.photos = [...meta.photos.slice(0, FIRST_ADDED), ...ids.map((id) => ({ id, ...(id.endsWith('v') ? { v: 1 } : {}) }))];
+    meta.count = meta.photos.length;
+    const videos = meta.photos.filter((p) => p.v).length;
+    document.querySelector('#name p').textContent = `${meta.count - videos} photos · ${videos} videos`;
+    seeAdded.hidden = !ids.length; seeAdded.textContent = `see what you added (${ids.length})`;
+  }
+  const refreshAdded = async () => setAdded((await (await box('/list')).json()).ids);
+  const toJpeg = (source, w, h, side, quality) => {
+    const s = Math.min(1, side / Math.max(w, h)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * s)); c.height = Math.max(1, Math.round(h * s)); c.getContext('2d').drawImage(source, 0, 0, c.width, c.height);
+    return new Promise((ok, fail) => c.toBlob((b) => (b ? ok(b) : fail(new Error('no picture'))), 'image/jpeg', quality));
+  };
+  const soon = (promise, ms) => Promise.race([promise, new Promise((_, fail) => setTimeout(() => fail(new Error('took too long')), ms))]);
+  async function prepare(file) {
+    const url = URL.createObjectURL(file);
+    try {
+      if (file.type.startsWith('video/')) {
+        if (file.size > MAX_FILE) throw Object.assign(new Error('long'), { say: 'one video was too big (90 MB at most)' });
+        const m = Object.assign(document.createElement('video'), { muted: true, playsInline: true, preload: 'auto' });
+        await soon(new Promise((ok, fail) => { m.onloadeddata = ok; m.onerror = fail; m.src = url; m.load(); }), 15000);
+        await soon(new Promise((ok) => { m.onseeked = ok; m.currentTime = Math.min(0.2, (m.duration || 1) / 2); }), 8000);
+        return { kind: 'v', full: file, small: await toJpeg(m, m.videoWidth, m.videoHeight, 700, 0.8) };
+      }
+      const i = new Image(); await soon(new Promise((ok, fail) => { i.onload = ok; i.onerror = fail; i.src = url; }), 20000);
+      return { kind: 'p', full: await toJpeg(i, i.naturalWidth, i.naturalHeight, 1800, 0.85), small: await toJpeg(i, i.naturalWidth, i.naturalHeight, 700, 0.8) };
+    } finally { URL.revokeObjectURL(url); }
+  }
+  async function addOne(file) {
+    const { kind, full, small } = await prepare(file);
+    const id = `${Date.now().toString(36).padStart(9, '0')}-${hexOf(crypto.getRandomValues(new Uint8Array(6)))}-${kind}`;
+    for (const [part, blob] of [['f', full], ['t', small]]) await box(`/${id}/${part}`, { method: 'PUT', body: await lock(await blob.arrayBuffer()) });
+  }
+  addInput.addEventListener('change', async () => {
+    const files = [...addInput.files]; addInput.value = ''; if (!files.length) return;
+    addInput.disabled = true; let done = 0; const missed = [];
+    for (const [i, file] of files.entries()) {
+      addStatus.textContent = files.length > 1 ? `adding ${i + 1} of ${files.length}… keep this page open` : 'adding… keep this page open';
+      try { await addOne(file); done++; } catch (e) {
+        console.error(e); missed.push(e.say || (e.status === 507 ? 'his box is full' : e.status || e instanceof TypeError && e.message.match(/fetch|load/i) ? "the connection dropped, try again" : "one file couldn't be opened"));
+        if (e.status === 507) break;
+      }
+    }
+    await refreshAdded().catch(console.error); addInput.disabled = false;
+    addStatus.textContent = [done ? `added ${done} ♥` : '', missed.length ? `${missed.length} didn't go through: ${[...new Set(missed)].join(', ')}` : ''].filter(Boolean).join(' · ');
+  });
+  addBtn.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); addInput.click(); } });
+  seeAdded.addEventListener('click', () => { closeMenu(); openGallery(meta.count - 1); });
+  // removing one: only ever something that was added, and it takes two taps
+  const removeBtn = document.getElementById('removeAdded'); let sure = 0;
+  onShow = (k) => { sure = 0; removeBtn.hidden = k < FIRST_ADDED; removeBtn.textContent = 'remove'; };
+  removeBtn.addEventListener('click', async () => {
+    if (!sure) { sure = 1; removeBtn.textContent = 'tap again to remove it for good'; return; }
+    removeBtn.textContent = 'removing…';
+    try { await box('/' + meta.photos[items[cur].k].id, { method: 'DELETE' }); await refreshAdded(); closeGallery(); }
+    catch (e) { console.error(e); sure = 0; removeBtn.textContent = "couldn't remove it, try again"; }
+  });
+  // the button only shows when the box answers, so his page always opens with or without it
+  refreshAdded().then(() => { addSection.hidden = false; }).catch((e) => console.warn('adding is off:', e.message));
 
 })().catch((e) => { document.getElementById('loading').textContent = "bigelow couldn't load · refresh to try again"; console.error(e); });
 </script>
