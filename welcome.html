@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-words>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -35,11 +35,14 @@
   <link rel="preconnect" href="https://pgaqkadenpocpoqoidln.supabase.co" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Archivo:wdth,wght@125,900&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/layers.css?v=20261209-layers">
-  <link rel="stylesheet" href="css/welcome-story.css?v=20261209-layers">
+  <link rel="stylesheet" href="css/welcome-story.css?v=20261223-spanish">
   <link rel="stylesheet" href="css/welcome-sheet.css?v=20261210-newlink">
   <link rel="stylesheet" href="css/password-eye.css?v=20261128-phone-a">
   <!-- Calm mode first, so every part of the page reads the calm answer (js/calm-mode.js). -->
   <script src="js/calm-mode.js?v=20261117-calm"></script>
+  <!-- The page's language, then its Spanish words (js/lang.js). -->
+  <script src="js/lang.js?v=20261223-setup-es"></script>
+  <script src="js/words/welcome-es.js?v=20261223-spanish"></script>
 </head>
 <body>
 <nav class="chapters" aria-label="chapters">
@@ -58,7 +61,7 @@
 <div class="stage" id="heroStage" aria-hidden="true"></div>
 <canvas id="shapeCanvas" style="opacity:0" aria-label="your photos taking the shape of a heart, a shell, a space shuttle, an orchid and a brain"></canvas>
 <p class="shapename" id="shapeName" style="opacity:0"><b>heart</b></p>
-<header><span class="big" style="font-size:15px">Orbit</span><nav><a href="#a-shapes">how it works</a><a class="signin" href="login.html?signin" data-signin>sign in</a><a class="keep" href="ether.html" style="border:1px solid #3a3f46;padding:9px 14px;color:var(--ink)">the ether →</a></nav></header>
+<header><span class="big" style="font-size:15px">Orbit</span><nav><a href="#a-shapes">how it works</a><button class="lang" type="button" data-lang-switch lang="es">español</button><a class="signin" href="login.html?signin" data-signin>sign in</a><a class="keep" href="ether.html" style="border:1px solid #3a3f46;padding:9px 14px;color:var(--ink)">the ether →</a></nav></header>
 <div class="words" id="heroWords">
 <h1 class="big" style="font-size:clamp(30px,5vw,68px)">What orbits you?</h1>
 <p>a living portrait of your taste: the things you save, orbiting you.</p>
@@ -245,6 +248,7 @@
 
 <footer class="foot">
 <button class="calm-toggle" type="button" data-calm-switch aria-pressed="false">calm mode</button>
+<button type="button" data-lang-switch lang="es">español</button>
 <a href="privacy.html">privacy</a><a href="terms.html">terms</a><a href="https://whatorbitsyou.com/llms.txt">for ai readers</a><a href="login.html?signin" data-signin>sign in</a>
 <p class="credit">pictures from are.na boards, NASA and SMK, National Gallery of Denmark</p>
 </footer>
@@ -272,11 +276,12 @@
     </div>
   </div>
 
+  <script>window.OrbitWords?.apply();</script>
   <script src="js/orbiting-account.js?v=20261222-comet-reactions"></script>
   <script src="js/orbit-preview-scene.js?v=20261027-film-spin"></script>
-  <script src="js/password-eye.js?v=20261210-eye"></script>
-  <script src="js/welcome-sheets.js?v=20261210-start"></script>
-  <script src="js/welcome-story.js?v=20261212-depth"></script>
+  <script src="js/password-eye.js?v=20261223-spanish"></script>
+  <script src="js/welcome-sheets.js?v=20261223-spanish"></script>
+  <script src="js/welcome-story.js?v=20261223-spanish"></script>
   <script src="js/keep-files.js?v=20261205-phone-c" defer></script>
 </body>
 </html>

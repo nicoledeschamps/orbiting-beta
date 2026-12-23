@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">
   <title>Orbit · make your own orbit</title>
   <!-- whatorbitsyou.com/start: the short address for making an orbit. The app shows this address while you set up. -->
-  <script>location.replace('/?view=setup' + location.hash);</script>
+  <script>var lang = new URLSearchParams(location.search).get('lang'); location.replace('/?view=setup' + (lang ? '&lang=' + encodeURIComponent(lang) : '') + location.hash);</script>
   <noscript><meta http-equiv="refresh" content="0; url=/?view=setup"></noscript>
   <style>html{background:#08090d}</style>
 </head>
