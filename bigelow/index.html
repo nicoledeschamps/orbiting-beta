@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<title>Bigelow</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap">
+<style>
+/* One night-sky stage: Biggie in the middle, his name low and quiet, his photos open over everything. */
+:root {
+  --night: #0b0907;      /* warm near-black, a hair of his orange in it */
+  --ink: #f3ece4;        /* his white chest */
+  --dim: #a8988a;        /* soft fur grey for small text */
+  --ginger: #e39a5b;     /* his orange */
+  --veil: #0b0907;
+  --line: rgba(243, 236, 228, 0.16);
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--night); color: var(--ink); font-family: var(--sans); overflow: hidden; -webkit-tap-highlight-color: transparent; }
+#stage { position: fixed; inset: 0; touch-action: none; cursor: grab; }
+#stage:active { cursor: grabbing; }
+canvas { display: block; width: 100%; height: 100%; }
+.name { position: fixed; left: 0; right: 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); text-align: center; pointer-events: none;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); transition: opacity 1.2s ease; }
+.name h1 { margin: 0; font: italic 400 clamp(2.6rem, 9vw, 4.2rem)/1 var(--serif); letter-spacing: 0.01em; }
+.name p { margin: 10px 0 0; font-size: 0.8rem; color: var(--dim); letter-spacing: 0.04em; }
+.name .hint { margin-top: 14px; font-size: 0.78rem; color: var(--ginger); opacity: 0; transition: opacity 1.4s ease; }
+.name.ready .hint { opacity: 0.9; }
+body.is-crate .shapes, body.is-crate .name, body.is-crate .peek { visibility: hidden; }
+/* The photo crate, copied from Orbit's photo-crate.css (its colors: silver #edf1f4, rose #d39aa8, grays). */
+.crate { position: fixed; inset: 0; z-index: 10; background: rgba(0, 0, 0, .94); color: #edf1f4; font-family: var(--sans); overflow: hidden; touch-action: none; }
+.crate__top { position: absolute; z-index: 3; top: max(20px, env(safe-area-inset-top)); left: clamp(16px, 3vw, 36px); right: clamp(16px, 3vw, 36px); display: flex; justify-content: space-between; align-items: center; gap: 12px; pointer-events: none; }
+.crate__where { margin: 0; min-width: 0; color: #d39aa8; font: 400 12px/1.4 var(--sans); letter-spacing: .12em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.crate__close { pointer-events: auto; min-height: 44px; padding: 0 16px; border: 1px solid rgba(237, 241, 244, .25); border-radius: 999px; background: transparent; color: #edf1f4; font: 400 13px var(--sans); letter-spacing: 0; cursor: pointer; flex: none; }
+.crate__stage { position: absolute; inset: 0; z-index: 1; cursor: grab; user-select: none; -webkit-user-select: none; }
+.crate__stage:active { cursor: grabbing; }
+.crate__world { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
+.crate__card { position: absolute; left: 0; top: 0; padding: 0; border: 0; border-radius: 3px; background: #111; overflow: hidden; cursor: pointer; box-shadow: 0 0 0 1px rgba(237, 241, 244, .07); -webkit-tap-highlight-color: transparent; will-change: transform; }
+.crate__card > img, .crate__card > video { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.crate__card:focus-visible { outline: 2px solid #d39aa8; outline-offset: 3px; }
+.crate__nav { position: absolute; z-index: 3; left: 14px; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+@media (min-width: 768px) { .crate__nav { left: 50%; right: auto; width: min(460px, 100% - 32px); transform: translateX(-50%); bottom: max(28px, env(safe-area-inset-bottom)); } }
+.crate__step { flex: none; width: 46px; height: 46px; padding: 0; border: 1px solid rgba(237, 241, 244, .25); border-radius: 999px; background: transparent; color: #edf1f4; font-size: 18px; letter-spacing: 0; cursor: pointer; }
+.crate__hint { color: #8d939b; font: 400 12px/1.4 var(--sans); letter-spacing: .04em; text-align: center; }
+@media (hover: hover) { .crate__close:hover, .crate__step:hover { border-color: #edf1f4; } }
+.crate__close:focus-visible, .crate__step:focus-visible { border-color: #edf1f4; outline: none; }
+@media (max-height: 500px) { .crate__hint { visibility: hidden; } .crate__top { top: 8px; } }
+button { font: 500 0.8rem/1 var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 11px 18px; cursor: pointer; letter-spacing: 0.04em; }
+button:hover { border-color: var(--ginger); }
+button:focus-visible { outline: 2px solid var(--ginger); outline-offset: 2px; }
+/* The hidden menu: a small round button top-left; the panel slides in from the left edge. */
+.menu-btn { position: fixed; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 14px); left: max(14px, env(safe-area-inset-left, 0px)); width: 44px; height: 44px; padding: 0;
+  display: grid; place-items: center; background: rgba(11, 9, 7, 0.55); border-color: rgba(243, 236, 228, 0.22); }
+.menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 16px; height: 1.5px; background: var(--ink); border-radius: 1px; position: relative; content: ""; }
+.menu-btn span::before { position: absolute; top: -5px; } .menu-btn span::after { position: absolute; top: 5px; }
+.menu { position: fixed; z-index: 7; top: 0; bottom: 0; left: 0; width: min(320px, 86vw); background: rgba(14, 12, 10, 0.96); border-right: 1px solid var(--line);
+  transform: translateX(-102%); transition: transform 0.32s cubic-bezier(.2,.8,.2,1); overflow-y: auto; overscroll-behavior: contain;
+  padding-block: calc(env(safe-area-inset-top, 0px) + 18px) calc(env(safe-area-inset-bottom, 0px) + 24px); padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: 20px; }
+.menu.open { transform: none; }
+@media (prefers-reduced-motion: reduce) { .menu { transition: none; } }
+.menu-scrim { position: fixed; inset: 0; z-index: 6; background: rgba(0, 0, 0, 0.35); }
+.menu header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.menu header h2 { margin: 0; font: italic 400 1.9rem/1 var(--serif); }
+.menu header button { padding: 9px 13px; font-size: 0.75rem; }
+.menu section { padding-block: 18px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.menu h3 { margin: 0 0 2px; font: 500 0.68rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+.menu .shape-list { display: grid; gap: 2px; }
+.menu .shape-list button { border: 0; border-radius: 8px; text-align: left; padding: 10px 12px; font-size: 0.86rem; letter-spacing: 0.01em; color: var(--dim); display: flex; justify-content: space-between; }
+.menu .shape-list button[aria-pressed="true"] { color: var(--ink); background: rgba(243, 236, 228, 0.07); }
+.menu .shape-list button[aria-pressed="true"]::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ginger); align-self: center; }
+@media (hover: hover) { .menu .shape-list button:hover { color: var(--ink); } }
+.menu .note { margin: 0; font-size: 0.75rem; line-height: 1.5; color: var(--dim); }
+.menu .upload { justify-self: start; }
+.upload-btn { display: inline-block; font: 500 0.8rem/1 var(--sans); letter-spacing: 0.04em; border: 1px solid var(--ginger); color: var(--ink); border-radius: 999px; padding: 11px 18px; cursor: pointer; }
+.upload-btn:focus-visible { outline: 2px solid var(--ginger); outline-offset: 2px; }
+.menu .status { margin: 0; font-size: 0.75rem; line-height: 1.5; color: var(--ginger); min-height: 1.1em; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.86rem; cursor: pointer; }
+.switch input { appearance: none; -webkit-appearance: none; width: 42px; height: 24px; border-radius: 999px; background: rgba(243, 236, 228, 0.16); position: relative; cursor: pointer; transition: background 0.2s; margin: 0; flex: none; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); transition: transform 0.2s; }
+.switch input:checked { background: var(--ginger); }
+.switch input:checked::after { transform: translateX(18px); }
+.switch input:focus-visible { outline: 2px solid var(--ginger); outline-offset: 2px; }
+.peek .badge { position: absolute; left: 8px; bottom: 8px; font: 500 0.7rem/1 var(--sans); letter-spacing: 0.05em; color: #fff; background: rgba(0, 0, 0, 0.55); padding: 5px 8px; border-radius: 999px; }
+body.is-crate .menu-btn { visibility: hidden; }
+.peek { position: fixed; left: 0; top: 0; width: 200px; height: 200px; z-index: 4; pointer-events: none; border: 2px solid #fff; border-radius: 4px; overflow: hidden;
+  background: var(--night); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55); opacity: 0; transform: scale(0.08); transition: opacity 0.18s ease, transform 0.22s ease; }
+.peek.on { opacity: 1; transform: scale(1); }
+.peek img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (prefers-reduced-motion: reduce) { .peek { transition: opacity 0.15s ease; transform: none; } }
+.toast { position: fixed; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; max-width: min(360px, calc(100% - 32px)); padding: 12px 18px;
+  background: rgba(14, 12, 10, 0.88); border: 1px solid var(--line); border-radius: 14px; color: var(--ink); font-size: 0.85rem; line-height: 1.45; text-align: center; pointer-events: none; }
+.loading { position: fixed; inset: 0; display: grid; place-items: center; color: var(--dim); font-size: 0.8rem; letter-spacing: 0.06em; pointer-events: none; transition: opacity 0.8s ease; }
+</style>
+
+<div id="stage" aria-label="Bigelow, made of his photos. Drag to turn him, tap to open a photo." role="img"></div>
+<button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+<div class="menu-scrim" id="menuScrim" hidden></div>
+<aside class="menu" id="menu" aria-label="Menu" inert>
+  <header><h2>Bigelow</h2><button type="button" id="menuClose">close</button></header>
+  <section>
+    <h3>His shape</h3>
+    <div class="shape-list" id="shapeList">
+      <button type="button" data-key="lookup" aria-pressed="true">looking up at you</button>
+      <button type="button" data-key="window" aria-pressed="false">by the window</button>
+      <button type="button" data-key="face" aria-pressed="false">his face</button>
+      <button type="button" data-key="couch" aria-pressed="false">on the couch</button>
+      <button type="button" data-key="tie" aria-pressed="false">in his tie</button>
+      <button type="button" data-key="bed" aria-pressed="false">on the bed</button>
+      <button type="button" data-key="loaf" aria-pressed="false">loafing</button>
+    </div>
+  </section>
+  <section>
+    <h3>Motion</h3>
+    <label class="switch">mouse moves the dots <input type="checkbox" id="mover"></label>
+    <button type="button" id="replay" style="justify-self:start">replay the reveal</button>
+  </section>
+</aside>
+<div class="peek" id="peek" aria-hidden="true"><img alt=""><span class="badge" hidden>&#9654; video</span></div>
+<p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+<div class="loading" id="loading">gathering bigelow&hellip;</div>
+<div class="name" id="name">
+  <h1>Bigelow</h1>
+  <p>349 photos &middot; 125 videos</p>
+  <p class="hint">touch any part of him to open that photo</p>
+</div>
+
+<div class="crate" id="crate" hidden role="dialog" aria-modal="true" aria-label="Photos of Bigelow">
+  <div class="crate__top"><p class="crate__where"></p><button class="crate__close" type="button">&times; Close</button></div>
+  <div class="crate__stage"><div class="crate__world"></div></div>
+  <div class="crate__nav">
+    <button type="button" class="crate__step" data-step="-1" aria-label="Previous">&larr;</button>
+    <span class="crate__hint">drag to turn it &middot; swipe for the next photo</span>
+    <button type="button" class="crate__step" data-step="1" aria-label="Next">&rarr;</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(async function () {
+  'use strict';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage = document.getElementById('stage');
+  // His photos and videos are stored locked. The key is the part of the link after the #, which is never sent to any server.
+  const FILES = 'https://nicoledeschamps.github.io/bigelow-files/';
+  let secret = location.hash.slice(1); const KEEP = 'bigelow-key';
+  try { if (/^[\w-]{22}$/.test(secret)) localStorage.setItem(KEEP, secret); else secret = localStorage.getItem(KEEP) || ''; } catch (_) {}
+  if (!/^[\w-]{22}$/.test(secret)) { document.getElementById('loading').textContent = 'bigelow opens from his own link'; return; }
+  const lockKey = await crypto.subtle.importKey('raw', Uint8Array.from(atob(secret.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)), 'AES-GCM', false, ['decrypt']);
+  const open = async (name) => {
+    const r = await fetch(FILES + name + '.bin'); if (!r.ok) throw new Error('missing ' + name);
+    const b = await r.arrayBuffer(); return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, lockKey, b.slice(12));
+  };
+  const openURL = async (name, type) => URL.createObjectURL(new Blob([await open(name)], { type }));
+  const meta = JSON.parse(new TextDecoder().decode(await open('photos.json')));
+  const atlasURL = await openURL('atlas.jpg', 'image/jpeg');
+  const atlasTex = await new Promise((ok, fail) => new THREE.TextureLoader().load(atlasURL, ok, undefined, fail));
+  atlasTex.minFilter = THREE.LinearMipMapLinearFilter; atlasTex.flipY = false;
+
+  // ---- each shape: 26,000 points of 16 bytes = x y z (int16), photo (uint16), r g b, size, which way it faces (3 x int8), pad
+  const N = 26000;
+  const facing = new Float32Array(N * 3), scale = new Float32Array(N).fill(1);
+  const target = new Float32Array(N * 3), start = new Float32Array(N), tile = new Float32Array(N), color = new Float32Array(N * 3), seed = new Float32Array(N);
+  const cache = new Map(), FIRST = document.querySelector('#shapeList button').dataset.key;
+  async function loadShape(key) {
+    if (!cache.has(key)) cache.set(key, open('shape-' + key + '.txt').then((b) => new TextDecoder().decode(b)).then((t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0)).buffer));
+    const dv = new DataView(await cache.get(key));
+    for (let i = 0; i < N; i++) {
+      const o = i * 16;
+      for (let k = 0; k < 3; k++) target[i * 3 + k] = dv.getInt16(o + k * 2, true) / 32767;
+      tile[i] = dv.getUint16(o + 6, true);
+      for (let k = 0; k < 3; k++) color[i * 3 + k] = dv.getUint8(o + 8 + k) / 255;
+      scale[i] = dv.getUint8(o + 11) / 100;
+      for (let k = 0; k < 3; k++) facing[i * 3 + k] = dv.getInt8(o + 12 + k) / 127;
+      seed[i] = Math.random();
+    }
+    // Orbit's wave: it starts at his lower-left front and spreads outward (by distance from there, plus a little scatter)
+    const W0 = [-1, -0.9, 0.8]; let maxD = 0;
+    for (let i = 0; i < N; i++) maxD = Math.max(maxD, Math.hypot(target[i * 3] - W0[0], target[i * 3 + 1] - W0[1], target[i * 3 + 2] - W0[2]));
+    for (let i = 0; i < N; i++) start[i] = Math.hypot(target[i * 3] - W0[0], target[i * 3 + 1] - W0[1], target[i * 3 + 2] - W0[2]) / maxD * 0.86 + Math.random() * 0.06;
+    for (const a of Object.values(geo.attributes)) a.needsUpdate = true;
+    geo.computeBoundingSphere();
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(target, 3));
+  geo.setAttribute('aDelay', new THREE.BufferAttribute(start, 1));
+  geo.setAttribute('aTile', new THREE.BufferAttribute(tile, 1));
+  geo.setAttribute('aColor', new THREE.BufferAttribute(color, 3));
+  geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 1));
+  geo.setAttribute('aFace', new THREE.BufferAttribute(facing, 3));
+  geo.setAttribute('aScale', new THREE.BufferAttribute(scale, 1));
+  await loadShape(FIRST);
+
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { uAtlas: { value: atlasTex }, uCols: { value: meta.cols }, uAppear: { value: 0 }, uReveal: { value: 0 }, uForming: { value: 1 },
+      uTime: { value: 0 }, uSize: { value: 1 }, uPick: { value: -1 }, uTint: { value: 0.35 },
+      uPush: { value: 0 }, uAspect: { value: 1 }, uMouse: { value: new THREE.Vector2(9, 9) } },
+    // Orbit's reveal (orbit-shape.js): dots come out of the dark in place, glitter, then a wave turns each into a photo
+    // with a bright front; a dot is small and its own color, a photo is a square with a thin dark seam round it.
+    vertexShader: `
+      attribute float aDelay; attribute float aTile; attribute vec3 aColor; attribute float aSeed; attribute vec3 aFace; attribute float aScale;
+      uniform float uAppear, uReveal, uForming, uTime, uSize, uPick, uPush, uAspect; uniform vec2 uMouse;
+      varying vec3 vColor; varying float vV, vEdge, vTile, vLift, vAlpha, vTw, vTw2, vLight, vFine;
+      void main() {
+        vTw2 = fract(aSeed * 7.31);
+        vV = clamp((uReveal - aDelay) / 0.12, 0.0, 1.0);
+        vEdge = uForming * clamp(vV * (1.0 - vV) * 4.0, 0.0, 1.0);
+        vAlpha = clamp((uAppear - aSeed) / 0.06, 0.0, 1.0);
+        vTw = uForming > 0.5 ? 0.7 + 0.3 * sin(uTime * 3.0 + aSeed * 90.0) : 1.0;
+        vLift = (abs(aTile - uPick) < 0.5) ? 1.0 : 0.0;
+        vColor = aColor; vTile = aTile;
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        // soft light from the upper left, so he reads as round; the side facing away from you is in shadow
+        vec3 nv = normalize(normalMatrix * aFace + vec3(0.0, 0.0, 1e-5)); float solid = step(0.5, length(aFace));
+        float toYou = dot(nv, normalize(-mv.xyz));
+        vLight = mix(1.0, 0.60 + 0.50 * smoothstep(-0.35, 0.9, dot(nv, normalize(vec3(-0.45, 0.65, 0.62)))) + 0.10 * pow(1.0 - clamp(toYou, 0.0, 1.0), 3.0), solid);
+        vFine = clamp((1.0 - aScale) * 1.6, 0.0, 1.0);
+        float s = aScale * mix(0.21, 1.0, vV) * (1.0 + 0.5 * vEdge) * (1.0 + vLift * 1.4);   // Orbit: a dot is 0.012, a photo 0.056
+        gl_PointSize = uSize * s / -mv.z;
+        gl_Position = projectionMatrix * mv;
+        if (solid > 0.5 && toYou < -0.12) vLight = 0.62;   // the inside of his far side: shadow behind any small gap
+        // mouse mover: dots near the cursor are pushed out of its way, and drift back as it moves on
+        if (uPush > 0.001) {
+          vec2 ndc = gl_Position.xy / gl_Position.w, d = ndc - uMouse; d.x *= uAspect;
+          float L = length(d), f = uPush * smoothstep(0.32, 0.0, L) * (0.7 + 0.6 * aSeed);
+          if (L > 0.0001) ndc += vec2(d.x / uAspect, d.y) / L * f * 0.16;
+          gl_Position.xy = ndc * gl_Position.w;
+        }
+      }`,
+    fragmentShader: `
+      uniform sampler2D uAtlas; uniform float uCols, uTint;
+      varying vec3 vColor; varying float vV, vEdge, vTile, vLift, vAlpha, vTw, vTw2, vLight, vFine;
+      void main() {
+        vec2 c = gl_PointCoord - 0.5;
+        float box = max(abs(c.x), abs(c.y));
+        if (vV < 0.35) {
+          // a dot of his own color, glittering until the wave reaches it
+          if (box > 0.375) discard;
+          float a = vAlpha * vTw; if (a < 0.03) discard;
+          gl_FragColor = vec4(min(vec3(1.0), vColor * vLight * 1.3 + 0.08), a);
+          return;
+        }
+        if (box > 0.46) discard;                       // the photo at 92% of its spot: a thin dark seam all round
+        vec2 cell = vec2(mod(vTile, uCols), floor(vTile / uCols));
+        vec2 uv = 0.04 + gl_PointCoord * 0.92;
+        vec3 photo = texture2D(uAtlas, (cell + uv) / uCols).rgb;
+        vec3 col = mix(photo, vColor * 1.08 + 0.02, clamp(uTint * (1.0 + vFine * 1.6), 0.0, 0.85)) * vLight;
+        col = mix(col, vec3(1.0, 0.945, 0.925), vEdge * 0.45);   // the bright front of the wave
+        col = mix(col, col * 1.15 + 0.06, vLift);
+        // fades in as a dissolve (each photo appears whole at its own moment), so a half-faded photo never hides what's behind it
+        float a = (vV >= 0.75 ? 1.0 : (vV - 0.35) / 0.4) * vAlpha;
+        if (a < vTw2) discard;
+        gl_FragColor = vec4(col, 1.0);
+      }`,
+    transparent: true, depthWrite: true
+  });
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.setClearColor(0x0b0907, 1);
+  stage.appendChild(renderer.domElement);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(34, 1, 0.05, 50);
+  const biggie = new THREE.Points(geo, mat); biggie.position.y = 0.32; scene.add(biggie);
+  const SIZE = 0.057; let dist = 4.2, zoom = 1;
+  function fit() {
+    const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false);
+    cam.aspect = w / h; cam.updateProjectionMatrix();
+    const fovV = cam.fov * Math.PI / 180, fovH = 2 * Math.atan(Math.tan(fovV / 2) * cam.aspect);
+    dist = Math.max(1.6 / Math.tan(fovV / 2), 1.12 / Math.tan(fovH / 2)) * 1.1;
+    // a tile is a fixed size on his body, so he is equally solid on a phone and a laptop
+    mat.uniforms.uSize.value = SIZE * h * renderer.getPixelRatio() / (2 * Math.tan(fovV / 2));
+  }
+  addEventListener('resize', fit); fit();
+
+  // ---- turning: a slow sway on its own, his to turn with a finger
+  let yaw = 0, pitch = 0, dragYaw = 0, dragging = false, lastX = 0, lastY = 0, moved = 0, idleAt = 0;
+  const pointers = new Map(); let pinch0 = 0, zoom0 = 1;
+  stage.addEventListener('pointerdown', (e) => {
+    stage.setPointerCapture(e.pointerId); pointers.set(e.pointerId, e);
+    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch0 = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); zoom0 = zoom; }
+    dragging = true; lastX = e.clientX; lastY = e.clientY; moved = 0;
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!pointers.has(e.pointerId)) return; pointers.set(e.pointerId, e);
+    if (pointers.size === 2) { const [a, b] = [...pointers.values()]; const d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); zoom = Math.min(3, Math.max(0.8, zoom0 * d / pinch0)); moved += 10; return; }
+    const dx = e.clientX - lastX, dy = e.clientY - lastY; moved += Math.abs(dx) + Math.abs(dy);
+    dragYaw += dx * 0.008; pitch = Math.max(-0.5, Math.min(0.5, pitch + dy * 0.004)); lastX = e.clientX; lastY = e.clientY;
+  });
+  const up = (e) => {
+    pointers.delete(e.pointerId); if (pointers.size) return; dragging = false; idleAt = performance.now();
+    if (moved < 8 && revealDone) pick(e.clientX, e.clientY);
+  };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', (e) => { pointers.delete(e.pointerId); dragging = false; });
+  stage.addEventListener('wheel', (e) => { e.preventDefault(); zoom = Math.min(3, Math.max(0.8, zoom * Math.exp(-e.deltaY * 0.0015))); }, { passive: false });
+
+  // ---- tap: the nearest piece of him under the finger opens its photo
+  const v = new THREE.Vector3();
+  const moverAt = { x: 9, y: 9, on: false };
+  let spotX = 0, spotY = 0;   // where the last found piece sits on screen
+  function pick(x, y) {
+    const best = nearest(x, y);
+    if (best >= 0) { mat.uniforms.uPick.value = tile[best]; setTimeout(() => openGallery(tile[best]), calm ? 0 : 260); }
+  }
+  function nearest(x, y, reach = 26) {
+    const r = stage.getBoundingClientRect(); biggie.updateMatrixWorld(); let best = -1, bd = reach * reach, bz = Infinity;
+    const m4 = biggie.matrixWorld.elements;
+    for (let i = 0, m = Math.min(N, geo.drawRange.count); i < m; i++) {
+      if (facing[i * 3] * m4[2] + facing[i * 3 + 1] * m4[6] + facing[i * 3 + 2] * m4[10] < -0.05) continue;   // on his far side
+      v.set(target[i * 3], target[i * 3 + 1], target[i * 3 + 2]).applyMatrix4(biggie.matrixWorld);
+      const z = v.distanceTo(cam.position); v.project(cam);
+      const sx = (v.x + 1) / 2 * r.width, sy = (1 - v.y) / 2 * r.height, d = (sx - x + r.left) ** 2 + (sy - y + r.top) ** 2;
+      if (d < bd - 40 || (d < bd + 40 && z < bz)) { bd = d; best = i; bz = z; spotX = sx + r.left; spotY = sy + r.top; }
+    }
+    return best;
+  }
+
+  // ---- hover (a mouse): as in Orbit's rings, the photo grows out of its spot into a 200px square with a thin white edge
+  const peek = document.getElementById('peek'), peekImg = peek.querySelector('img');
+  let hoverAt = null, hoverTile = -1;
+  stage.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || e.buttons || !revealDone || !gal.hidden || mover.checked) return;
+    if (!hoverAt) requestAnimationFrame(() => {
+      const { x, y } = hoverAt; hoverAt = null;
+      const i = nearest(x, y, 14);
+      if (i < 0) { hidePeek(); return; }
+      if (tile[i] !== hoverTile) {
+        hoverTile = tile[i]; mat.uniforms.uPick.value = hoverTile;
+        const want = hoverTile; peekImg.removeAttribute('src'); photoURL(want).then((u) => { if (hoverTile === want) peekImg.src = u; });
+        peek.querySelector('.badge').hidden = !meta.photos[hoverTile].v;
+        peek.classList.remove('on'); void peek.offsetWidth;
+      }
+      const s = 200, px = Math.max(10, Math.min(innerWidth - s - 10, spotX - s / 2)), py = Math.max(10, Math.min(innerHeight - s - 10, spotY - s / 2));
+      peek.style.left = px + 'px'; peek.style.top = py + 'px';
+      peek.style.transformOrigin = (spotX - px) + 'px ' + (spotY - py) + 'px';
+      peek.classList.add('on'); stage.style.cursor = 'pointer';
+    });
+    hoverAt = { x: e.clientX, y: e.clientY };
+  });
+  function hidePeek() { peek.classList.remove('on'); hoverTile = -1; if (gal.hidden) mat.uniforms.uPick.value = -1; stage.style.cursor = ''; }
+  stage.addEventListener('pointerleave', hidePeek);
+  stage.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') peek.classList.remove('on'); });
+
+  // ---- photos (and video stills): packed 60 to a file, each file fetched the first time one of its photos is needed
+  const urls = new Map(), packs = new Map();
+  async function photoURL(k) {
+    if (urls.has(k)) return urls.get(k);
+    const u = await openURL('p/' + k, 'image/jpeg');
+    urls.set(k, u); return u;
+  }
+  // ---- the photo crate, as on whatorbitsyou.com (Orbit's photo-crate.js): the photos stand edge-on in a ring like
+  // records in a crate and the ring keeps turning; the one you're on swings out to face you. Drag turns the ring and
+  // steps along, a flick tips it, arrows and keys move one. A video plays while it faces you; tap it for sound.
+  const gal = document.getElementById('crate'), world = gal.querySelector('.crate__world'), cstage = gal.querySelector('.crate__stage');
+  const whereEl = gal.querySelector('.crate__where'), hintEl = gal.querySelector('.crate__hint'), navEl = gal.querySelector('.crate__nav');
+  const HINT = hintEl.textContent, CAP = 400;
+  let items = [], cards = [], anim = [], cur = 0, cframe = 0, spin = 0, ccam = { tilt: 0, yaw: 0 }, cdrag = null, vel = 0, pull = 0, shownIndex = -1, layout = null;
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), smooth = (x) => x * x * (3 - 2 * x);
+  const around = (x) => { const n = items.length; return ((x % n) + n * 1.5) % n - n / 2; };
+  function measure() {
+    const width = gal.clientWidth || innerWidth, height = gal.clientHeight || innerHeight, phone = width < 768;
+    const perspective = phone ? 900 : 1200, radius = phone ? Math.min(240, width * 0.56) : Math.min(430, width * 0.33);
+    const top = height < 500 ? 56 : 76, below = (navEl.offsetHeight || 46) + 40, room = Math.max(64, height - top - below);
+    world.style.left = Math.round(width / 2) + 'px'; world.style.top = Math.round(top + room / 2) + 'px';
+    cstage.style.perspective = perspective + 'px'; cstage.style.perspectiveOrigin = `${Math.round(width / 2)}px ${Math.round(top + room / 2)}px`;
+    layout = { phone, perspective, radius, cardWidth: phone ? 88 : 140, boxWidth: phone ? width * 0.64 : Math.min(460, width * 0.5), boxHeight: room - 16, step: phone ? 30 : 40 };
+  }
+  function makeCard(item, index) {
+    const card = document.createElement('button'); card.type = 'button'; card.className = 'crate__card';
+    card.setAttribute('aria-label', (meta.photos[item.k].v ? 'Video of Bigelow ' : 'Photo of Bigelow ') + (item.k + 1) + ' of ' + meta.count);
+    const media = document.createElement(meta.photos[item.k].v ? 'video' : 'img');
+    if (media.tagName === 'VIDEO') { Object.assign(media, { muted: true, loop: true, playsInline: true, preload: 'none' }); media.setAttribute('playsinline', ''); media.addEventListener('loadedmetadata', () => { item.aspect = media.videoHeight / media.videoWidth || item.aspect; }); }
+    else { media.alt = ''; media.addEventListener('load', () => { item.aspect = media.naturalHeight / media.naturalWidth || item.aspect; }); }
+    media.dataset.want = '1';
+    card.append(media); card.dataset.index = String(index); return card;
+  }
+  function show(index) {
+    if (index === shownIndex) return; shownIndex = index;
+    const k = items[index].k, p = meta.photos[k];
+    whereEl.textContent = `Bigelow · ${k + 1} of ${meta.count}`;
+    hintEl.textContent = p.v ? 'tap the video for sound · swipe for the next one' : HINT;
+    measure();
+    cards.forEach((card, i) => {   // only the video facing you plays
+      const m = card.firstChild; if (m.tagName !== 'VIDEO') return;
+      if (i !== index) { m.pause(); m.muted = true; return; }
+      if (m.getAttribute('src')) { m.play().catch(() => {}); return; }
+      const k2 = items[i].k; openURL('v/' + k2, 'video/mp4').then((u) => { m.src = u; if (shownIndex === i) m.play().catch(() => {}); }).catch(() => {});
+    });
+  }
+  function go(step) { if (items.length < 2) return; cur = (cur + step + items.length) % items.length; show(cur); }
+  function tick(now, last) {
+    const dt = Math.min(0.05, (now - last) / 1000), still = calm;
+    spin += still ? 0 : dt * 0.063; vel *= Math.exp(-dt * 5);
+    const yaw = clamp(pull * 0.09 + vel * 0.5, -38, 38), tilt = clamp(Math.abs(vel) * 0.35 + (cdrag ? 6 : 0), 0, 24), pan = 1 - Math.exp(-dt * 7);
+    ccam.yaw += (yaw - ccam.yaw) * pan; ccam.tilt += (tilt - ccam.tilt) * pan;
+    const slide = still ? 1 : 1 - Math.exp(-dt * 4.5), rise = still ? 1 : 1 - Math.exp(-dt * 5.5);
+    anim.forEach((st, i) => { st.s = around(st.s + around(around(i - cur) - st.s) * slide); st.lift += ((i === cur ? 1 : 0) - st.lift) * rise; });
+    drawCrate(); cframe = requestAnimationFrame((n) => tick(n, now));
+  }
+  function drawCrate() {
+    const { perspective, radius: R, cardWidth: w, boxWidth, boxHeight, phone } = layout;
+    const T = 16 + ccam.tilt, Y = ccam.yaw, half = phone ? 14 : 20, slots = Math.max(half * 2 + 1, phone ? 28 : 40), step = 360 / slots;
+    const spinDeg = items.length <= slots ? spin * 57.2958 : Math.sin(spin * 3) * 14;   // a big crate sways instead of turning
+    world.style.transform = `rotateX(${(-T).toFixed(2)}deg) rotateY(${Y.toFixed(2)}deg)`;
+    cards.forEach((card, i) => {
+      const { s, lift } = anim[i];
+      if (Math.abs(s) > half + 1) { if (!card.hidden) card.hidden = true; return; }
+      if (card.hidden) card.hidden = false;
+      const media = card.firstChild, it = items[i];
+      if (media.dataset.want) { delete media.dataset.want; photoURL(it.k).then((u) => { media[media.tagName === 'VIDEO' ? 'poster' : 'src'] = u; }); }
+      const m = smooth(clamp(lift, 0, 1)), ringTheta = s * step + spinDeg;
+      const fromFront = (((ringTheta + Y) % 360) + 540) % 360 - 180, theta = fromFront * (1 - m) - Y, radius = R + 90 * m;
+      const lean = (68 + it.jl * 9) * (1 - m), y = (it.jy * 18 - 10) * (1 - m) - radius * Math.tan(T * Math.PI / 180) * m, roll = it.jr * 3 * (1 - m);
+      const h = w * clamp(it.aspect || 1.25, 0.56, 1.8);
+      const fit = Math.min(boxWidth / w, boxHeight / h) * (perspective - R - 90) / perspective, scale = 1 + (fit - 1) * m;
+      const bright = (0.45 + 0.4 * (Math.cos(fromFront * Math.PI / 180) + 1) / 2) * (1 - m) + m;
+      card.style.width = w + 'px'; card.style.height = h.toFixed(1) + 'px'; card.style.margin = `${(-h / 2).toFixed(1)}px 0 0 ${-w / 2}px`;
+      card.style.transform = `rotateY(${theta.toFixed(2)}deg) translateZ(${radius.toFixed(1)}px) translateY(${y.toFixed(1)}px) rotateY(${lean.toFixed(2)}deg) rotateZ(${roll.toFixed(1)}deg) rotateX(${(T * m).toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      card.style.filter = `brightness(${bright.toFixed(2)})`; card.style.opacity = clamp(half + 1 - Math.abs(s), 0, 1).toFixed(2);
+      card.tabIndex = i === cur ? 0 : -1;
+    });
+  }
+  function openGallery(k) {
+    const n = meta.count, from = n <= CAP ? 0 : clamp(k - CAP / 2, 0, n - CAP);
+    items = Array.from({ length: Math.min(CAP, n) }, (_, i) => ({ k: from + i, aspect: 1.25, jl: Math.random() - 0.5, jy: Math.random() - 0.5, jr: Math.random() - 0.5 }));
+    cur = k - from; measure();
+    cards = items.map(makeCard); world.replaceChildren(...cards);
+    anim = items.map((_, i) => ({ s: around(i - cur), lift: i === cur ? 1 : 0 }));
+    ccam = { tilt: 0, yaw: 0 }; vel = 0; pull = 0; shownIndex = -1;
+    gal.hidden = false; document.body.classList.add('is-crate'); hidePeek(); show(cur); drawCrate();
+    cancelAnimationFrame(cframe); cframe = requestAnimationFrame((n2) => tick(n2, n2));
+    gal.querySelector('.crate__close').focus({ preventScroll: true });
+  }
+  function closeGallery() {
+    cancelAnimationFrame(cframe); cframe = 0; gal.hidden = true; document.body.classList.remove('is-crate');
+    world.querySelectorAll('video').forEach((v2) => v2.pause()); world.replaceChildren(); cards = []; items = [];
+    mat.uniforms.uPick.value = -1;
+  }
+  addEventListener('keydown', (e) => {
+    if (gal.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeGallery(); } else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  });
+  cstage.addEventListener('pointerdown', (e) => {
+    cdrag = { x: e.clientX, last: e.clientX, start: e.clientX, moved: 0, card: e.target.closest('.crate__card') };
+    cstage.setPointerCapture?.(e.pointerId);
+  });
+  cstage.addEventListener('pointermove', (e) => {
+    if (!cdrag) return;
+    cdrag.moved = Math.max(cdrag.moved, Math.abs(e.clientX - cdrag.start)); pull = e.clientX - cdrag.start;
+    vel = vel * 0.6 + (e.clientX - cdrag.last) * 0.4; cdrag.last = e.clientX;
+    const dx = e.clientX - cdrag.x; if (Math.abs(dx) > layout.step) { go(dx < 0 ? 1 : -1); cdrag.x = e.clientX; }
+  });
+  cstage.addEventListener('pointerup', () => {
+    if (!cdrag) return; const tapped = cdrag.moved < 6, card = cdrag.card; cdrag = null; pull = 0; if (!tapped) return;
+    if (card) { const i = Number(card.dataset.index); if (i !== cur) { cur = i; show(cur); } else if (card.firstChild.tagName === 'VIDEO') { card.firstChild.muted = !card.firstChild.muted; card.firstChild.play().catch(() => {}); } }
+    else closeGallery();
+  });
+  cstage.addEventListener('pointercancel', () => { cdrag = null; pull = 0; });
+  cstage.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 12) return; e.preventDefault(); go(e.deltaX > 0 ? 1 : -1); }, { passive: false });
+  gal.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.step))));
+  gal.querySelector('.crate__close').addEventListener('click', closeGallery);
+  addEventListener('resize', () => { if (!gal.hidden) measure(); });
+
+  // ---- the reveal: lights drift in, gather into him, then a wave turns them into his photos
+  document.getElementById('loading').hidden = true;
+  const nameEl = document.getElementById('name');
+  const TINT = 0.34;
+  let revealDone = calm, t0 = performance.now();
+  if (calm) nameEl.classList.add('ready');
+  const FIXED = new URLSearchParams(location.search).has('at') ? Number(new URLSearchParams(location.search).get('at')) : null;   // (for checks: hold the reveal at one moment)
+  const TURN = new URLSearchParams(location.search).has('turn') ? Number(new URLSearchParams(location.search).get('turn')) : null;
+  const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * x));
+  // 0–1.4s dots come out of the dark · 1.4–2.6s they glitter while the view drifts in · 2.6–7s the wave turns them into photos
+  function frame(now) {
+    const t = FIXED ?? (now - t0) / 1000, u = mat.uniforms; u.uTime.value = t;
+    let intro;
+    if (calm) { u.uAppear.value = Math.min(1.06, t / 1.2 * 1.06); u.uReveal.value = 1.08; u.uForming.value = 0; intro = 1; }
+    else {
+      u.uAppear.value = Math.min(1.06, t / 1.4 * 1.06);
+      u.uReveal.value = ease((t - 2.6) / 4.4) * 1.08;
+      u.uForming.value = t < 7.6 ? 1 : 0;
+      intro = ease(t / 7);
+    }
+    if (!revealDone && (calm || t > 7.2)) { revealDone = true; nameEl.classList.add('ready'); }
+    // he turns from a little to one side to face you as he forms, then sways gently (dragging takes over)
+    const turnIn = calm ? 0 : -0.9 * (1 - ease(t / 7.5));   // as Orbit does
+    const sway = calm || dragging || now - idleAt < 2500 || t < 7.5 ? 0 : Math.sin((t - 7.5) * 0.3) * 0.75;
+    yaw += ((dragYaw + turnIn + sway) - yaw) * (t < 7.5 ? 1 : 0.06);
+    if (TURN !== null) yaw = TURN;
+    biggie.rotation.y = yaw; biggie.rotation.x = pitch * 0.6;
+    mat.uniforms.uTint.value = Math.max(0, TINT - (zoom - 1) * 0.22);   // a light touch of his color; up close, plain photos
+    const wantPush = mover.checked && moverAt.on && revealDone && !calm ? 1 : 0, um = mat.uniforms.uMouse.value;
+    mat.uniforms.uPush.value += (wantPush - mat.uniforms.uPush.value) * 0.08;
+    um.x += (moverAt.x - um.x) * 0.25; um.y += (moverAt.y - um.y) * 0.25;
+    mat.uniforms.uAspect.value = cam.aspect;
+    const d = dist / (0.62 + 0.38 * intro) / zoom;   // the view drifts in as in Orbit (0.62 → 1)
+    cam.position.set(0, 0, d); cam.lookAt(0, 0.05, 0);
+    renderer.render(scene, cam); requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // ---- his other shapes: each button loads one and plays the reveal again
+  function replay() { dragYaw = 0; yaw = 0; zoom = 1; t0 = performance.now(); revealDone = calm; nameEl.classList.toggle('ready', calm); }
+  const shapeList = document.getElementById('shapeList');
+  const pressShape = (b) => shapeList.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  shapeList.addEventListener('click', async (ev) => {
+    const b = ev.target.closest('button[data-key]'); if (!b) return;
+    pressShape(b);
+    await loadShape(b.dataset.key);
+    replay(); closeMenu();
+  });
+  document.getElementById('replay').addEventListener('click', () => { replay(); closeMenu(); });
+
+  // ---- the hidden menu (left edge)
+  const menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn'), scrim = document.getElementById('menuScrim');
+  function openMenu() { menu.inert = false; menu.classList.add('open'); scrim.hidden = false; menuBtn.setAttribute('aria-expanded', 'true'); hidePeek(); document.getElementById('menuClose').focus(); }
+  function closeMenu() { menu.classList.remove('open'); menu.inert = true; scrim.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); }
+  menuBtn.addEventListener('click', openMenu);
+  document.getElementById('menuClose').addEventListener('click', () => { closeMenu(); menuBtn.focus(); });
+  scrim.addEventListener('click', closeMenu);
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu(); });
+
+  // ---- mouse mover: the dots part around the cursor and drift back when it leaves (off unless switched on)
+  const mover = document.getElementById('mover');
+  try { mover.checked = localStorage.getItem('biggie-mover') === '1'; } catch (_) {}
+  mover.addEventListener('change', () => { try { localStorage.setItem('biggie-mover', mover.checked ? '1' : '0'); } catch (_) {} if (mover.checked) hidePeek(); });
+  stage.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const r = stage.getBoundingClientRect();
+    moverAt.x = ((e.clientX - r.left) / r.width) * 2 - 1; moverAt.y = 1 - ((e.clientY - r.top) / r.height) * 2; moverAt.on = true;
+  });
+  stage.addEventListener('pointerleave', () => { moverAt.on = false; });
+
+})().catch((e) => { document.getElementById('loading').textContent = "bigelow couldn't load · refresh to try again"; console.error(e); });
+</script>
+
+</body></html>
