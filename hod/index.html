@@ -1162,51 +1162,6 @@
         .layers-section {
             margin-bottom: 8px;
         }
-        .layers-fx-list {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-            margin-top: 6px;
-        }
-        .layers-fx-item {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            padding: 4px 6px;
-            border-left: 3px solid var(--pp-cat-color, rgba(255,255,255,0.15));
-            border-radius: 4px;
-            background: rgba(124, 64, 80,0.03);
-            transition: background 0.15s;
-        }
-        .layers-fx-item:hover { background: rgba(255,255,255,0.05); }
-        .layers-fx-name {
-            font-size: 10px;
-            font-weight: 600;
-            flex: 1;
-            min-width: 0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .layers-fx-settings,
-        .layers-fx-eye {
-            background: none;
-            border: none;
-            cursor: pointer;
-            color: var(--text-muted);
-            padding: 2px;
-            width: 20px;
-            height: 20px;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: color 0.15s;
-        }
-        .layers-fx-settings:hover,
-        .layers-fx-eye:hover { color: var(--text-main); }
-        .layers-fx-hidden { opacity: 0.35; }
-        .layers-fx-hidden .layers-fx-eye { opacity: 1; }
         .layers-header {
             font-size: 8px;
             font-weight: 700;
@@ -5202,8 +5157,8 @@
     <link rel="stylesheet" href="hod-menu.css?v=71afc01b9d">
     <link rel="stylesheet" href="hod-studio.css?v=03479c07cf">
     <link rel="stylesheet" href="hod-scenes.css?v=9c69b9b0fe">
-    <link rel="stylesheet" href="hod-points.css?v=c0582676a8">
-    <link rel="stylesheet" href="hod-workspace.css?v=1a6e8e5dba">
+    <link rel="stylesheet" href="hod-points.css?v=1b04f50063">
+    <link rel="stylesheet" href="hod-workspace.css?v=a2978aa6c3">
     <!-- Mobile debug console (eruda) — triple-tap Saturn icon to toggle -->
     <script>
     (function(){
@@ -5259,6 +5214,7 @@
         </div>
         <!-- Section Nav -->
         <nav class="tb-section-nav" id="section-nav" role="tablist" aria-label="Workspace sections">
+    <button id="layers-tab" aria-controls="studio-layers" class="section-tab" data-section="layers" data-short="LYR" role="tab" aria-selected="false"><svg class="tab-icon" viewBox="0 0 24 24"><path d="M12 2 1 8l11 6 11-6zM1 14l11 6 11-6-2.5-1.4L12 17l-8.500-4.400z"/></svg><span class="tab-label-full">Layers</span><span class="tab-label-short">Layers</span></button>
     <button id="create-tab" aria-controls="studio-create" class="section-tab active" data-section="create" data-short="FX" role="tab" aria-selected="true"><svg class="tab-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5 11h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg><span class="tab-label-full">Effects</span><span class="tab-label-short">Effects</span></button>
     <button class="section-tab" id="blob-tab" aria-controls="studio-track" data-section="track" data-short="BLB" role="tab" aria-selected="false"><svg class="tab-icon" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg><span class="tab-label-full">Blob Tracking</span><span class="tab-label-short">Blobs</span></button>
     <button id="hands-tab" aria-controls="studio-hands" class="section-tab" data-section="hands" data-short="HND" role="tab" aria-selected="false"><svg class="tab-icon" viewBox="0 0 24 24"><path d="M18 9V7c0-1.1-.9-2-2-2h-2c0-1.1-.9-2-2-2s-2 .9-2 2H8c-1.1 0-2 .9-2 2v2c-1.1 0-2 .9-2 2v7c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-7c0-1.1-.9-2-2-2zm-2-2v2h-2V5h2zm-6 0h2v4h-2V5zM8 7h2v4H8V7zm10 11H6v-7h2v1h2v-1h4v1h2v-1h2v7z"/></svg><span class="tab-label-full">Hand Tracking</span><span class="tab-label-short">Hands</span></button>
@@ -5424,6 +5380,7 @@
                 <span>Or choose a file or camera above.</span>
             </div>
             <div id="scene-callout" role="status" hidden></div>
+            <div id="ly-stage" role="group" aria-label="Boxes on the picture" hidden></div>
         </div>
         <div class="sc-transport">
             <button id="scene-play" aria-label="Pause video" disabled><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path id="scene-play-icon" d="M2 1h4v14H2zm8 0h4v14h-4z"/></svg></button>
@@ -5549,6 +5506,7 @@
         <p id="sc-off" class="pt-note" hidden>Tracking is off. Turn it on or choose a look.</p>
         <div class="bt-original-row"><span id="bt-base">Original</span><button id="pt-reset" type="button" title="Restore the original zoom boxes and detection settings">Reset to original</button></div>
         <div class="pt-looks" role="group" aria-label="Looks">
+                <button data-point="retro"><svg viewBox="0 0 74 38" aria-hidden="true"><path d="M8 5h26v20H8zM8 10h26M29 7.5h2M25 7.5h2M38 14h28v20H38zM38 19h28M61 16.500h2M57 16.500h2"/><path d="M12 14h3v3h-3zM18 17h3v3h-3zM24 14h3v3h-3zM43 23h3v3h-3zM50 26h3v3h-3zM57 23h3v3h-3z" fill="currentColor"/></svg>Retro</button>
                 <button data-point="wire"><svg viewBox="0 0 74 38" aria-hidden="true"><path d="M15 24L43 10 60 28M6 15h18v18H6zM6 15l18 18M6 33l18-18M37 4h12v12H37zM37 4l12 12M37 16L49 4M55 23h10v10H55zM55 23l10 10M55 33l10-10"/></svg>Wire</button>
                 <button data-point="windows"><svg viewBox="0 0 74 38" aria-hidden="true"><path d="M15 12L34 23 57 14M9 6h12v12H9zM25 14h18v18H25zM52 9h10v10H52z"/><path d="M12 12q5-5 6-1v4h-6zM28 24l12-7v6l-12 6zM55 15l4-4v5h-4z" fill="currentColor"/></svg>Windows</button>
                 <button data-point="pieces"><svg viewBox="0 0 74 38" aria-hidden="true"><path fill="currentColor" d="M17 7h14v14H17zM33 4h9v9h-9zM33 23h11v11H33zM46 16h12v10H46zM10 25h4v4h-4zM60 7h4v4h-4z"/></svg>Fragments</button>
@@ -5669,6 +5627,10 @@
                         <option value="0">All five</option><option value="4">Thumb</option><option value="8">Index</option><option value="12">Middle</option><option value="16">Ring</option><option value="20">Pinky</option>
                     </select>
                 </div>
+                <div id="pt-face-row" class="pt-wide" hidden>
+                    <label class="sc-bridge"><input type="checkbox" id="pt-join" data-opt="join">Join the parts of the face with lines</label>
+                    <label class="sc-bridge"><input type="checkbox" id="pt-parts" data-opt="parts">One box for each part of the face</label>
+                </div>
                 <div class="pt-wide" id="bt-helpers">
                 <div id="bg-sub-controls" style="display:none;margin-top:6px">
                     <button class="selector-btn" id="btn-capture-bg" style="width:100%;background:rgba(124, 64, 80,0.2)">CAPTURE BG</button>
@@ -5705,6 +5667,29 @@
                     <option value="main">Main video</option>
                     <option value="second">Second video</option>
                 </select>
+                <label for="pt-boxlook">Look in boxes</label>
+                <select data-opt="boxlook" id="pt-boxlook">
+                    <option value="off">Plain picture</option>
+                    <option value="fx">My effects, only in the boxes</option>
+                    <option value="each">Choose for each box</option>
+                    <optgroup label="Pixel looks">
+                        <option value="mixed">A mix</option><option value="crop">Dithered</option><option value="flip">Negative</option><option value="drawn">Sketch</option><option value="contour">Map lines</option><option value="late">A second late</option><option value="globe">Planet</option><option value="star">Star</option><option value="bars">Sound bars</option>
+                    </optgroup>
+                </select>
+                <div id="pt-each" class="pt-wide" hidden>
+                    <div id="pt-each-list"></div>
+                    <button id="pt-each-reset" type="button" hidden>Use the same colors in every box</button>
+                </div>
+                <label for="pt-whole">Whole picture</label>
+                <select data-opt="whole" id="pt-whole">
+                    <option value="off">As it is</option><option value="crop">Dithered</option><option value="flip">Negative</option><option value="drawn">Sketch</option><option value="contour">Map lines</option><option value="late">A second late</option>
+                </select>
+                <div id="pt-ink-row" class="pt-pair pt-wide" hidden>
+                    <label for="pt-inks">Pixel colors</label>
+                    <div class="pt-inks"><select data-opt="inks" id="pt-inks">
+                        <option value="oxblood">Oxblood</option><option value="cobalt">Cobalt</option><option value="midnight">Midnight</option><option value="garden">Garden</option><option value="ember">Ember</option><option value="silver">Silver</option><option value="own">My color</option>
+                    </select><input type="color" data-opt="own" id="pt-own" aria-label="My pixel color" value="#7c2338" hidden></div>
+                </div>
             </div>
             <div class="pt-inset" id="pt-inset">
                 <div class="pt-asset"><video id="pt-feed" playsinline muted loop preload="auto" aria-label="Second video, muted"></video><div>
@@ -5846,6 +5831,7 @@
                 <button class="selector-btn" data-value="xframe" title="Diagonal cross">X-FRAME</button>
                 <button class="selector-btn" data-value="scope" title="Crosshair reticle">SCOPE</button>
                 <button class="selector-btn" data-value="win2k" title="Windows 2000 frame">WIN2K</button>
+                <button class="selector-btn" data-value="retro" title="Pixel window with a title bar">RETRO</button>
                 <button class="selector-btn" data-value="grid" title="Rule-of-thirds grid">GRID</button>
                 <button class="selector-btn" data-value="glow" title="Soft glow halo">GLOW</button>
                 <button class="selector-btn" data-value="particle" title="Particle emitter">PARTICLE</button>
@@ -6058,6 +6044,40 @@
             <p id="pt-saved" class="pt-note" role="status">Only settings are saved. Both videos stay on this device.</p>
         </div>
     </aside>
+    <aside id="studio-layers" class="sc-rail studio-tool" role="tabpanel" aria-labelledby="layers-tab" hidden>
+        <div class="sc-title"><h2>Layers</h2></div>
+        <div id="ly-body"></div>
+        <p id="ly-note" class="ly-note" role="status"></p>
+        <input id="ly-file" type="file" accept="video/*,image/*" hidden aria-label="Video or photo for this box">
+        <details class="ws-fold" id="ly-more">
+            <summary>Strength, overlay and background</summary>
+            <div id="studio-layer-controls">
+                <div id="fx-layers-panel" class="control-group"></div>
+                <details class="ws-fold" id="studio-overlay">
+                    <summary>Video overlay</summary>
+                    <div id="fx-overlay-panel" class="control-group"></div>
+                </details>
+                <details class="ws-fold" id="studio-composite">
+                    <summary>Background and older effect order</summary>
+                    <div class="control-group" id="group-fxlayer">
+                        <label id="label-fx-layer">FX Layer</label>
+                        <div class="selector-row" id="fx-layer-buttons" aria-labelledby="label-fx-layer">
+                            <button class="selector-btn active" data-value="video">VIDEO</button>
+                            <button class="selector-btn" data-value="all">ALL</button>
+                        </div>
+                        <span class="hint-text">Whether effects sit under or over the tracking. Dragging a layer above sets this for you.</span>
+                    </div>
+                    <div class="control-group" id="group-bgdim">
+                        <label for="slider-bgdim">Background Dim <input type="number" class="value-input" id="val-bgdim" value="0"></label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="slider-bgdim" min="0" max="100" value="0" step="1">
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </details>
+        <button id="ly-back" type="button" hidden>‹ Back to layers</button>
+    </aside>
     <aside id="studio-create" class="sc-rail studio-tool" role="tabpanel" aria-labelledby="create-tab">
         <div class="sc-title">
             <h2>Effects</h2>
@@ -6069,7 +6089,6 @@
                 <button class="fx-view-btn active" data-view="effects" role="tab" aria-selected="true">Library</button>
                 <button class="fx-view-btn" data-view="presets" role="tab" aria-selected="false">Presets</button>
                 <button class="fx-view-btn" data-view="frame" role="tab" aria-selected="false">Frame</button>
-                <button class="fx-view-btn" data-view="layers" role="tab" aria-selected="false">Layers<span id="studio-layer-count"></span></button>
             </div>
             <div id="fx-effects-view">
                 <div class="fx-search-wrap">
@@ -6221,32 +6240,6 @@
                         </div>
                         <span class="hint-text">Picture-in-picture minimap showing full frame</span>
                     </div>
-                </div>
-            </div>
-            <div id="fx-layers-view" style="display:none">
-                <div id="studio-layer-controls">
-                    <div id="fx-layers-panel" class="control-group"></div>
-                    <details class="ws-fold" id="studio-overlay">
-                        <summary>Video overlay</summary>
-                        <div id="fx-overlay-panel" class="control-group"></div>
-                    </details>
-                    <details class="ws-fold" id="studio-composite">
-                        <summary>Effect order &amp; background</summary>
-                        <div class="control-group" id="group-fxlayer">
-                            <label id="label-fx-layer">FX Layer</label>
-                            <div class="selector-row" id="fx-layer-buttons" aria-labelledby="label-fx-layer">
-                                <button class="selector-btn active" data-value="video">VIDEO</button>
-                                <button class="selector-btn" data-value="all">ALL</button>
-                            </div>
-                            <span class="hint-text">VIDEO applies effects before blobs, ALL applies after blobs too</span>
-                        </div>
-                        <div class="control-group" id="group-bgdim">
-                            <label for="slider-bgdim">Background Dim <input type="number" class="value-input" id="val-bgdim" value="0"></label>
-                            <div class="slider-wrapper">
-                                <input type="range" id="slider-bgdim" min="0" max="100" value="0" step="1">
-                            </div>
-                        </div>
-                    </details>
                 </div>
             </div>
             <div id="fx-postprocess" class="fx-postprocess" style="display:none">
@@ -7265,7 +7258,7 @@
                     <div class="help-tip"><strong>Tracking</strong> — Color Detect, Motion/Bright/Dark/Flicker analysis, and Face Track targets for Face, Eyes, and Lips.</div>
                     <div class="help-tip"><strong>Region FX</strong> — Apply GPU effects (blur, thermal, glitch, etc.) directly to tracked blobs.</div>
                     <div class="help-tip"><strong>Overlays</strong> — Drag a video or image onto the canvas. 12 blend modes, opacity control, cover/contain/stretch fit.</div>
-                    <div class="help-tip"><strong>Layers</strong> — Manage active effects with eye toggles, opacity, and blend modes. Scene layer controls video/effects/blobs.</div>
+                    <div class="help-tip"><strong>Layers</strong> — Pick a look, add boxes, and stack tracking and effects on one box or the whole thing. Drag to change the order.</div>
                     <div class="help-tip"><strong>Presets</strong> — Curated effect combos. Save your own custom presets to revisit later.</div>
                     <div class="help-tip"><strong>Timeline</strong> — Sequence tracking modes, effects, and audio sync over time. Drag to add, edges to trim.</div>
                 </div>
@@ -7329,9 +7322,9 @@
 <!-- App modules (order matters: core → fx → audio → timeline → mask → tracking) -->
 <div id="delay-status" role="status" hidden style="position:fixed;top:54px;left:50%;transform:translateX(-50%);z-index:9999;background:#07080b;color:#edf1f6;padding:8px 12px;pointer-events:none"></div>
 <script src="hod-flash-safe.js?v=1e2276d2cc"></script>
-<script src="hod-core.js?v=0f303943d8"></script>
+<script src="hod-core.js?v=2923d41518"></script>
 <script src="hod-presets.js?v=569e80808e"></script>
-<script src="hod-fx.js?v=1ae54174fb"></script>
+<script src="hod-fx.js?v=384de3e9bc"></script>
 <script src="hod-frame-history.js?v=231e7ce0d0"></script>
 <script src="hod-shader-fx.js?v=48bd999ab0"></script>
 <script src="hod-motion-fx.js?v=738b41f620"></script>
@@ -7351,10 +7344,12 @@
 <script src="delaunator-5.1.0.min.js?v=0a48e82ab1"></script>
 <script src="hod-shapes.js?v=677f432e57"></script>
 <script src="hod-scene-renderer.js?v=2171c54a18"></script>
-<script src="hod-tracking.js?v=c6ac10bee0"></script>
+<script src="hod-retro.js?v=bffc1922ab"></script>
+<script src="hod-tracking.js?v=7baabcce2f"></script>
 <script src="hod-hand-worker.js?v=b4b79429ee"></script>
 <script src="hod-hands.js?v=bdf9ca623d"></script>
 <script src="hod-region-fx.js?v=192f4e6ecf"></script>
+<link rel="stylesheet" href="hod-layers.css?v=cdc88449d5">
 <link rel="stylesheet" href="hod-patch.css?v=97b53f93ac">
 <script src="hod-person-mask.js?v=e8600466df"></script>
 <script src="hod-particle-sphere.js?v=a209185262"></script>
@@ -7368,12 +7363,17 @@
 <script src="hod-patch-layout.js?v=1d22a07c15"></script>
 <script src="hod-patch-preview.js?v=5e3ee53fa6"></script>
 <script src="hod-point-player.js?v=61069beac8"></script>
-<script src="hod-points.js?v=b814e1a9be"></script>
+<script src="hod-points.js?v=c4a4be583e"></script>
 <script src="hod-scenes.js?v=c58ef59751"></script>
-<script src="hod-looks.js?v=69870f917c"></script>
+<script src="hod-looks.js?v=c289ab4ec5"></script>
 <script src="hod-frame.js?v=2ddf6aa94b"></script>
 <script src="hod-strip.js?v=c6a9fb7f34"></script>
-<script src="hod-workspace.js?v=5203970ea0"></script>
+<script src="hod-find.js?v=74fddb7b97"></script>
+<script src="hod-layers-model.js?v=3bb83ed8f9"></script>
+<script src="hod-scene.js?v=0fb7861ce5"></script>
+<script src="hod-layers.js?v=96a9f087c2"></script>
+<script src="hod-layers-ui.js?v=c8c224eda6"></script>
+<script src="hod-workspace.js?v=d665e3b707"></script>
 
 <!-- MediaPipe Interactive Segmenter (AI Magic Mask) -->
 <script type="module">
