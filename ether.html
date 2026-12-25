@@ -35,11 +35,14 @@
   <link rel="stylesheet" href="css/orbit-plate.css?v=20261224-head-to-chest">
   <link rel="stylesheet" href="css/wander-dock.css?v=20261222-wander-love">
   <link rel="stylesheet" href="css/tune-row.css?v=20261128-phone-a">
-  <link rel="stylesheet" href="css/ether.css?v=20261227-tuner">
+  <link rel="stylesheet" href="css/ether.css?v=20261224-rest-es">
   <link rel="stylesheet" href="css/photo-card.css?v=20261224-listen-button">
-  <link rel="stylesheet" href="css/guest-ether.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="css/guest-ether.css?v=20261224-rest-es">
   <!-- Calm mode first, so every part of the page reads the calm answer (js/calm-mode.js). -->
   <script src="js/calm-mode.js?v=20261117-calm"></script>
+  <!-- The page's language, and where its Spanish words go (js/lang.js, js/orbit-words.js). -->
+  <script src="js/lang.js?v=20261224-rest-es"></script>
+  <script src="js/orbit-words.js?v=20261224-rest-es" data-guests></script>
 </head>
 <!-- The Ether for visitors without an account: open collections and Orbiting's picks only. No account code is loaded,
      so other people's orbits can't reach this page. "pull into my orbit" leads to the welcome page's invite sheet, which says invites let you keep it.
@@ -49,6 +52,7 @@
     <a class="guest-top__wordmark" href="welcome.html">Orbit</a>
     <nav>
       <button class="guest-top__quiet guest-top__calm" type="button" data-calm-switch aria-pressed="false">calm mode</button>
+      <button class="guest-top__quiet guest-top__lang" type="button" data-lang-switch lang="es">español</button>
       <a class="guest-top__quiet" href="login.html?signin">sign in</a>
       <a class="guest-top__request" href="/start">make your own orbit</a>
     </nav>
@@ -133,11 +137,11 @@
   <script src="js/tune-row.js?v=20261128-lanes2"></script>
   <script src="js/photo-card.js?v=20261224-listen-button"></script>
   <script src="js/native-touch.js?v=20261205-phone-c"></script>
-  <script src="js/explore-planet.js?v=20261224-listen-button"></script>
-  <script src="js/ether-sources.js?v=20261220-museum-set"></script>
+  <script src="js/explore-planet.js?v=20261224-rest-es"></script>
+  <script src="js/ether-sources.js?v=20261224-rest-es"></script>
   <script src="js/ether-drift.js?v=20261222-glide"></script>
   <script src="js/ether-color-quick.js?v=20261227-tuner2"></script>
-  <script src="js/guest-ether.js?v=20261227-tuner"></script>
+  <script src="js/guest-ether.js?v=20261224-rest-es"></script>
   <script src="js/keep-files.js?v=20261205-phone-c" defer></script>
 </body>
 </html>

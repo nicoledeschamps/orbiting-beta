@@ -40,9 +40,12 @@
   <link rel="stylesheet" href="/css/orbit-shape.css?v=20261209-layers">
   <link rel="stylesheet" href="/css/friend-back.css?v=20261222-message-side">
   <link rel="stylesheet" href="/css/phone-sizing.css?v=20261128-phone-a">
-  <link rel="stylesheet" href="/css/public-orbit.css?v=20261128-phone-a">
+  <link rel="stylesheet" href="/css/public-orbit.css?v=20261224-rest-es">
   <link rel="stylesheet" href="/css/orbit-pieces.css?v=20261209-layers">
   <script src="/js/calm-mode.js?v=20261117-calm"></script>
+  <!-- The page's language, and where its Spanish words go (js/lang.js, js/orbit-words.js). -->
+  <script src="/js/lang.js?v=20261224-rest-es"></script>
+  <script src="/js/orbit-words.js?v=20261224-rest-es" data-guests></script>
 </head>
 <!-- Someone's orbit for guests without an account: whatorbitsyou.com/@name (404.html sends that here as ?u=name).
      No account code is loaded. Only what its owner shares with everyone comes through (supabase/functions/public-orbit).
@@ -59,6 +62,7 @@
   <header class="guest-top public-top">
     <a class="guest-top__wordmark" href="/welcome.html">Orbit</a>
     <nav>
+      <button class="guest-top__quiet guest-top__lang" type="button" data-lang-switch lang="es">español</button>
       <a class="guest-top__quiet" href="/login.html?signin">sign in</a>
       <a class="guest-top__quiet" href="/start">make your own orbit</a>
       <!-- Signed in, Orbit opens on them; otherwise sign in first (public-orbit.js names them here). -->
@@ -129,7 +133,7 @@
   <script src="/js/main.js?v=20261216-studio-rests"></script>
   <script src="/js/image-color.js?v=20261125-color-all"></script>
   <script src="/js/orbit-shape.js?v=20261212-return"></script>
-  <script src="/js/mood-orbits.js?v=20261224-orbit-es"></script>
+  <script src="/js/mood-orbits.js?v=20261224-rest-es"></script>
   <script src="/js/night-card.js?v=20261128-text-posts"></script>
   <script src="/js/portrait-centre.js?v=20261224-head-to-chest"></script>
   <script src="/js/orbit-pieces.js?v=20261223-orbit-songs"></script>

@@ -30,8 +30,11 @@
       if (match) location.replace('/orbit.html?u=' + encodeURIComponent(match[1].toLowerCase()) + (location.search.indexOf('preview=1') >= 0 ? '&preview=1' : ''));
     })();
   </script>
+  <script src="/js/lang.js?v=20261224-rest-es"></script>
+  <script>OrbitWords.page({ lists: ['pages'] });</script>
   <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
   <style>
+    .lang-waiting body { visibility: hidden; }
     body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #08090d; color: #edf1f4; font: 400 15px/1.5 Inter, system-ui, sans-serif; text-align: center; }
     a { color: #edf1f4; }
     p { margin: .4rem 1rem; color: #b7bcc3; }
