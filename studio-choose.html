@@ -32,6 +32,10 @@
   .tool b{font:400 30px/1.15 'Playfair Display',Georgia,serif}
   .tool span{color:var(--quiet);font-size:14px;max-width:30ch}
   .tool small{margin-top:auto;color:var(--dim);font-size:12px;letter-spacing:.04em}
+  #installation{margin-top:16px;padding:18px 22px;background:#15141c;border:1px solid var(--line);border-radius:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  #installation p{margin:0;flex:1 1 230px;color:var(--quiet);font-size:13px}
+  #installation b{display:block;font:400 24px 'Playfair Display',Georgia,serif;color:var(--ink);margin-bottom:4px}
+  #launch{background:#eadbf9;color:#201728;font-weight:500;min-height:44px;border:0;padding:10px 20px;border-radius:24px}
   .tool:disabled{cursor:default;opacity:.55}
   @media (max-width:640px){
     .top{padding:12px 16px}
@@ -67,6 +71,11 @@
       <small id="hodNote">pin what you make to your page</small>
     </button>
   </div>
+  <section id="installation" hidden>
+    <p><b>Installation</b>Mix Beat and Dispositions with your iPhone and projector on this Mac.</p>
+    <button type="button" id="launch">Open on Mac ↗</button>
+    <small id="launchNote" role="status" hidden>Choose Open in the browser prompt. If it doesn’t appear, open Orbit Studio Installation on your Mac.</small>
+  </section>
 </main>
 <script>
 (function () {
@@ -80,6 +89,28 @@
   if (touchOnly) { hod.disabled = true; document.getElementById('hodNote').textContent = 'open orbit on a computer for this one'; }
   document.getElementById('beat').addEventListener('click', function () { location.href = BEAT; });
   hod.addEventListener('click', function () { if (!hod.disabled) location.href = HOD; });
+  // The signed-in chooser offers the Mac launcher. No credentials or camera data enter the link.
+  var section = document.getElementById('installation');
+  async function owner() {
+    try {
+      if (touchOnly || window.parent === window) return false;
+      var api = window.parent.OrbitingAccount;
+      if (!api || !(await api.canChangeOrbitAdmin())) return false;
+      var account = await api.getAccountSettings();
+      return account.username === 'huesofsaturn' && (await api.canIUseStudio()) === true;
+    } catch (_) { return false; }
+  }
+  async function refresh() { section.hidden = !(await owner()); }
+  refresh();
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) section.hidden = true;
+    else refresh();
+  });
+  document.getElementById('launch').onclick = async function () {
+    if (!(await owner())) { section.hidden = true; return; }
+    document.getElementById('launchNote').hidden = false;
+    location.href = 'orbitinstallation://open';
+  };
   function back() { try { window.parent.postMessage({ orbitStudio: 'close' }, location.origin); } catch (_) {} }
   document.getElementById('back').addEventListener('click', back);
   document.addEventListener('keydown', function (event) { if (event.key === 'Escape') back(); });
