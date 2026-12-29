@@ -35,6 +35,9 @@
   #installation{margin-top:16px;padding:18px 22px;background:#15141c;border:1px solid var(--line);border-radius:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   #installation p{margin:0;flex:1 1 230px;color:var(--quiet);font-size:13px}
   #installation b{display:block;font:400 24px 'Playfair Display',Georgia,serif;color:var(--ink);margin-bottom:4px}
+  #downloadPhotos{background:transparent;color:var(--ink);min-height:44px;padding:8px 14px;border:1px solid var(--dim);border-radius:24px}
+  #downloadPhotos:disabled{color:var(--quiet);cursor:wait}
+  #albumNote{flex-basis:100%;color:var(--quiet)}
   #launch{background:#eadbf9;color:#201728;font-weight:500;min-height:44px;border:0;padding:10px 20px;border-radius:24px}
   .tool:disabled{cursor:default;opacity:.55}
   @media (max-width:640px){
@@ -73,7 +76,9 @@
   </div>
   <section id="installation" hidden>
     <p><b>Installation</b>Mix Beat and Dispositions with your iPhone and projector on this Mac.</p>
+    <button type="button" id="downloadPhotos">Download Beat photos</button>
     <button type="button" id="launch">Open on Mac ↗</button>
+    <small id="albumNote" role="status">Save up to 300 small photos from your rings on this Mac. In Mix, choose My Orbit and select the ZIP.</small>
     <small id="launchNote" role="status" hidden>Choose Open in the browser prompt. If it doesn’t appear, open Orbit Studio Installation on your Mac.</small>
   </section>
 </main>
@@ -110,6 +115,43 @@
     if (!(await owner())) { section.hidden = true; return; }
     document.getElementById('launchNote').hidden = false;
     location.href = 'orbitinstallation://open';
+  };
+  const download=document.getElementById('downloadPhotos');
+  const note=document.getElementById('albumNote');
+  const spanish=document.documentElement.lang==='es' || (document.referrer.startsWith(location.origin+'/') && window.parent.document.documentElement.lang==='es');
+  if (spanish) {
+    download.textContent='Descargar fotos de Beat';
+    note.textContent='Guarda hasta 300 fotos pequeñas de tus anillos. En Mix, elige My Orbit y abre el ZIP.';
+  }
+  download.onclick=async()=>{
+    if (download.disabled) return;
+    download.disabled=true;
+    try {
+      if (!await owner()) { section.hidden=true; return; }
+      note.textContent=spanish?'Preparando tus fotos…':'Gathering photos from your rings…';
+      const rings=window.parent.OrbitMoods?.studioPhotos?.() || [];
+      if (!window.BeatPhotos) await new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.onload=resolve;
+        script.onerror=reject;
+        script.src='js/beat-photos.js?v=20261229-beat-album';
+        document.head.append(script);
+      });
+      const photos=await BeatPhotos.collect(rings,window.parent.OrbitingAccount);
+      if (!await owner()) { section.hidden=true; return; }
+      if (!photos.length) {
+        note.textContent=spanish?'No se cargaron fotos. Abre tus anillos e inténtalo de nuevo.':'No photos loaded. Open your rings and try again.';
+        return;
+      }
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(BeatPhotos.album(photos));
+      link.download='Orbit Beat photos.zip';
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+      note.textContent=spanish?photos.length+' fotos · En Mix, elige My Orbit y abre el ZIP.':photos.length+' photos · In Mix, choose My Orbit and open the ZIP.';
+    } catch {
+      note.textContent=spanish?'No se pudo descargar. Inténtalo de nuevo.':'Couldn’t download your photos. Please try again.';
+    } finally { download.disabled=false; }
   };
   function back() { try { window.parent.postMessage({ orbitStudio: 'close' }, location.origin); } catch (_) {} }
   document.getElementById('back').addEventListener('click', back);
