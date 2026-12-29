@@ -35,13 +35,15 @@
   <link rel="preconnect" href="https://pgaqkadenpocpoqoidln.supabase.co" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Archivo:wdth,wght@125,900&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/layers.css?v=20261209-layers">
-  <link rel="stylesheet" href="css/welcome-story.css?v=20261227-nine">
+  <link rel="stylesheet" href="css/welcome-story.css?v=20261228-phone-landing">
+  <!-- Phones get a shorter story with two buttons that stay in reach. -->
+  <link rel="stylesheet" href="css/welcome-phone.css?v=20261228-phone-landing" media="(max-width:700px)">
   <link rel="stylesheet" href="css/welcome-sheet.css?v=20261210-newlink">
   <link rel="stylesheet" href="css/password-eye.css?v=20261128-phone-a">
   <!-- Calm mode first, so every part of the page reads the calm answer (js/calm-mode.js). -->
   <script src="js/calm-mode.js?v=20261117-calm"></script>
   <!-- The page's language, then its words in it (js/lang.js). -->
-  <script src="js/lang.js?v=20261227-nine"></script>
+  <script src="js/lang.js?v=20261228-phone-landing"></script>
   <script>OrbitWords.now('welcome');</script>
 </head>
 <body>
@@ -56,7 +58,7 @@
 <a href="#ether" data-for="ether">the ether</a>
 </nav>
 
-<section class="chapter" id="top" style="height:700vh">
+<section class="chapter" id="top">
 <div class="sticky">
 <div class="stage" id="heroStage" aria-hidden="true"></div>
 <canvas id="shapeCanvas" style="opacity:0" aria-label="your photos taking the shape of a heart, a shell, a space shuttle, an orchid and a brain"></canvas>
@@ -66,6 +68,7 @@
 <h1 class="big" style="font-size:clamp(30px,5vw,68px)">What orbits you?</h1>
 <p>a living portrait of your taste: the things you save, orbiting you.</p>
 <a class="cta" href="/start">make your own orbit</a>
+<a class="look for-phone" href="ether.html">or try the ether, no sign-in →</a>
 <div class="scrollcue" id="hint" aria-hidden="true"><span class="cue"><i></i></span><small>scroll</small></div>
 </div>
 <div class="say" id="filmSay" style="opacity:0">
@@ -73,11 +76,11 @@
 <div class="fl"><h2 class="big">turn your orbit into anything.</h2><p>33 shapes and counting, from a heart to a space shuttle. or make your own.</p></div>
 </div>
 </div>
-<span class="anchor" id="a-shapes" style="top:190vh"></span>
+<span class="anchor" id="a-shapes"></span>
 </section>
 
 
-<section class="chapter" id="analyze" style="height:280vh">
+<section class="chapter" id="analyze">
 <div class="sticky">
 <div class="an">
 <div class="art"><img src="assets/welcome-story/light-rim.jpg" alt="a woman with slicked-back hair, head bowed, lit from behind so a bright edge outlines her hair, ears and shoulders while her face stays in shadow"><i class="scan" id="scan"></i></div>
@@ -94,12 +97,12 @@
 </div>
 </section>
 
-<section class="chapter" id="friends" style="height:820vh">
+<section class="chapter" id="friends">
 <div class="sticky">
 
 <div class="panel" data-from="0" data-to=".24" id="pPeople">
 <div class="sky" id="sky"><svg id="skyLines" aria-hidden="true"></svg></div>
-<div class="say"><h2 class="big">find your people.</h2><p>orbit reads your taste and shows you people who keep the same things: strangers with your eye, close, near or far. never a score.</p></div>
+<div class="say"><h2 class="big">find your people.</h2><p class="not-phone">orbit reads your taste and shows you people who keep the same things: strangers with your eye, close, near or far. never a score.</p><p class="for-phone">strangers with your eye, close, near or far. never a score.</p></div>
 </div>
 
 <div class="panel" data-from=".24" data-to=".42" id="pMatch">
@@ -149,7 +152,7 @@
 </div>
 </section>
 
-<section class="chapter" id="portfolio" style="height:380vh">
+<section class="chapter" id="portfolio">
 <div class="sticky">
 <div class="browser">
 <div class="bbar"><i></i><i></i><i></i><span class="url">whatorbitsyou.com/@huesofsaturn</span></div>
@@ -157,11 +160,11 @@
 </div>
 <div class="share rv" id="pfShare"><b class="copied">✓ link copied</b><span>whatorbitsyou.com/@huesofsaturn</span><span>save a picture · save a moving picture</span></div>
 <div class="result rv" id="pfResult"><p class="q">hues of saturn orbit</p><p class="u">whatorbitsyou.com › @huesofsaturn</p><h4>Hues of Saturn (@huesofsaturn) · Orbit</h4><p>Artist. Creative technologist. the images, music and words she keeps close. open it, no account needed.</p></div>
-<div class="say"><h2 class="big">your orbit is your portfolio.</h2><p id="pfSub">a public page at whatorbitsyou.com/@you, like this one. put it in your bio, send it to a client, let people find you online. anyone can open it and send you a note, no account needed.</p></div>
+<div class="say"><h2 class="big">your orbit is your portfolio.</h2><p class="not-phone">a public page at whatorbitsyou.com/@you, like this one. put it in your bio, send it to a client, let people find you online. anyone can open it and send you a note, no account needed.</p><p class="for-phone">a public page anyone can open. put it in your bio, send it to a client, let people find you.</p></div>
 </div>
 </section>
 
-<section class="chapter" id="studio" style="height:560vh">
+<section class="chapter" id="studio">
 <div class="sticky">
 <div class="studio" aria-hidden="true">
 <div class="stg">
@@ -188,7 +191,7 @@
 </div>
 </section>
 
-<section class="chapter" id="agents" style="height:300vh">
+<section class="chapter" id="agents">
 <div class="sticky">
 <div class="chat" id="chat">
 <div class="chathead"><span>claude · with your orbit connected</span><span>example</span></div>
@@ -203,10 +206,10 @@
 
 
 
-<section class="chapter" id="ether" style="height:320vh">
+<section class="chapter" id="ether">
 <div class="sticky">
 <div class="stage" id="etherStage" aria-hidden="true"></div>
-<div class="say"><h2 class="big">then drift into the ether.</h2><p>museums, archives, nasa and are.na, endlessly. search it by a word, a colour or a year, and pull what you love into your orbit.</p><p><a class="ghost" href="ether.html">try the ether, no sign-in →</a></p></div>
+<div class="say"><h2 class="big">then drift into the ether.</h2><p class="not-phone">museums, archives, nasa and are.na, endlessly. search it by a word, a colour or a year, and pull what you love into your orbit.</p><p class="for-phone">museums, archives, nasa and are.na, endlessly. pull what you love into your orbit.</p><p class="not-phone"><a class="ghost" href="ether.html">try the ether, no sign-in →</a></p></div>
 </div>
 </section>
 
@@ -220,11 +223,13 @@
 </section>
 
 <section class="words2" id="about">
-<h2 class="big">orbit, in words</h2>
+<details id="inWords" open>
+<summary><h2 class="big">orbit, in words</h2></summary>
 <p>orbit is a living portrait of your taste. it pulls in what you already save, from pinterest, are.na, cosmos, behance, spotify, apple music, youtube, instagram, substack and your own photos, and sets it orbiting you.</p>
 <p>it reads what you keep and connects you with people who keep the same things, in one hub: stars without counts, comets on pictures, signals between orbits. your public page at whatorbitsyou.com/@yourname works as a portfolio anyone can open.</p>
 <p>your sky is yours too: the real night sky from the moment you were born, with words that mean something to you hidden in it as stars, waiting to be found. you can even tune your ether to your natal chart.</p>
 <p>break any picture down, shape your orbit into a heart or a space shuttle, make pieces in the studio, drift through museum archives in the ether, or let claude or chatgpt read your orbit when you say yes.</p>
+</details>
 </section>
 
 <section class="story2" id="story">
@@ -243,6 +248,7 @@
 <h2 class="big" style="font-size:clamp(34px,6vw,88px)">What orbits you?</h2>
 <p>bring in what you save and see what orbits you.</p>
 <a class="cta" href="/start">make your own orbit</a>
+<a class="look for-phone" href="ether.html">or try the ether, no sign-in →</a>
 </div>
 </section>
 
@@ -252,6 +258,9 @@
 <a href="privacy.html">privacy</a><a href="terms.html">terms</a><a href="https://whatorbitsyou.com/llms.txt">for ai readers</a><a href="login.html?signin" data-signin>sign in</a>
 <p class="credit">pictures from are.na boards, NASA and SMK, National Gallery of Denmark</p>
 </footer>
+
+<!-- Phones: the two ways in, always in reach once the opening ones scroll away (welcome-story.js). -->
+<div class="dock for-phone" id="dock" inert><a class="cta" href="/start">make your own orbit</a><a class="ghost" href="ether.html"><span>try the ether</span><small>no sign-in</small></a></div>
 
   <!-- Sign in, as the sign-in page does. -->
   <div class="sheet" id="signinSheet" role="dialog" aria-modal="true" aria-labelledby="signinHeading" hidden>
@@ -281,7 +290,7 @@
   <script src="js/orbit-preview-scene.js?v=20261027-film-spin"></script>
   <script src="js/password-eye.js?v=20261227-five"></script>
   <script src="js/welcome-sheets.js?v=20261223-spanish"></script>
-  <script src="js/welcome-story.js?v=20261223-spanish"></script>
+  <script src="js/welcome-story.js?v=20261228-phone-landing"></script>
   <script src="js/keep-files.js?v=20261205-phone-c" defer></script>
 </body>
 </html>
