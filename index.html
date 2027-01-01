@@ -57,7 +57,7 @@
   <link rel="stylesheet" href="css/wander-dock.css?v=20261222-wander-love">
   <link rel="stylesheet" href="css/tune-row.css?v=20261128-phone-a">
   <link rel="stylesheet" href="css/depth-line.css?v=20261128-phone-a">
-  <link rel="stylesheet" href="css/ether.css?v=20261227-five">
+  <link rel="stylesheet" href="css/ether.css?v=20270101-find">
   <link rel="stylesheet" href="css/hand-view.css?v=20261209-layers">
   <link rel="stylesheet" href="css/photo-crate.css?v=20261209-layers">
   <link rel="stylesheet" href="css/photo-card.css?v=20261224-listen-button">
@@ -85,7 +85,7 @@
   <!-- Calm mode first, so every part of the page reads the calm answer (js/calm-mode.js). -->
   <script src="js/calm-mode.js?v=20261117-calm"></script>
   <!-- The person's language: setup and the orbit page speak it, the rest of the app is in English for now (js/lang.js). -->
-  <script src="js/lang.js?v=20261229-session-storage"></script>
+  <script src="js/lang.js?v=20270101-find"></script>
   <script src="js/orbit-words.js?v=20261227-nine"></script>
 </head>
 <body>
@@ -806,7 +806,9 @@
           <div class="tune-lanes" id="etherTuneLanes" role="group" aria-label="What to drift through"><button class="tune-lane" type="button" data-lane="everything" aria-pressed="false"><span class="tune-lane__pics" aria-hidden="true"><img src="assets/welcome/a0.jpg" alt="" loading="lazy"><img src="assets/welcome/a1.jpg" alt="" loading="lazy" data-cover="2"></span><span class="tune-lane__title">everything</span><span class="tune-lane__sub">archives, people + artists</span></button><button class="tune-lane" type="button" data-lane="archives" aria-pressed="true"><span class="tune-lane__pics" aria-hidden="true"><img src="assets/welcome/a106.jpg" alt="" loading="lazy"><img src="assets/welcome/a108.jpg" alt="" loading="lazy"></span><span class="tune-lane__title">the archives</span><span class="tune-lane__sub">museums, NASA, Are.na</span></button><button class="tune-lane" type="button" data-lane="people" aria-pressed="false"><span class="tune-lane__pics" aria-hidden="true"><img src="assets/welcome/a109.jpg" alt="" loading="lazy" data-cover="0"><img src="assets/welcome/a110.jpg" alt="" loading="lazy" data-cover="1"></span><span class="tune-lane__title">new orbits</span><span class="tune-lane__sub">people you don't orbit yet</span></button></div>
           <form class="ether-tune__form" id="etherTuneForm"><label class="wander-filters__search"><span class="sr-only">Tune the Ether</span><input id="etherTuneSearch" type="search" placeholder="tune the Ether: a word, an artist, a year…" autocomplete="off" spellcheck="false" maxlength="60" enterkeyhint="search"></label></form>
           <!-- A quiet line of words to try, so the search has a direction (ether.js). -->
-          <div class="tune-try" id="etherTuneTry" role="group" aria-label="Words to try"><span class="tune-try__label">try</span><button type="button" data-word="fashion">fashion</button><button type="button" data-word="light">light</button><button type="button" data-word="interiors">interiors</button><button type="button" data-word="shrines">shrines</button><button type="button" data-word="flowers">flowers</button><button type="button" data-word="portraits">portraits</button></div>
+          <div class="tune-try" id="etherTuneTry" role="group" aria-label="Words to try"><span class="tune-try__label">try</span><button type="button" data-word="fashion">fashion</button><button type="button" data-word="memes">memes</button><button type="button" data-word="quotes">quotes</button><button type="button" data-word="light">light</button><button type="button" data-word="interiors">interiors</button><button type="button" data-word="shrines">shrines</button><button type="button" data-word="flowers">flowers</button><button type="button" data-word="portraits">portraits</button></div>
+          <p class="tune-note" id="etherTuneNote" role="status" hidden></p>
+          <button class="tune-wider" id="etherTuneWider" type="button" hidden>look further: museums + more</button>
           <div class="tune-row" id="etherTuneRow" aria-label="Tune options"></div>
           <div class="tune-row__detail" id="etherTuneDetail" hidden></div>
           <!-- The people door: whose orbits are drifting in; a picture opens their orbit, a name drifts only theirs (ether.js). -->
@@ -1140,9 +1142,10 @@
   <script src="js/chart-consent.js?v=20261210-after-finale"></script>
   <script src="js/agent-settings.js?v=20261205-curate"></script>
   <script src="js/public-page-settings.js?v=20261203-visits2"></script>
-  <script src="js/ether-sources.js?v=20270101-picks126"></script>
+  <script src="js/ether-find.js?v=20270101-find"></script>
+  <script src="js/ether-sources.js?v=20270101-find"></script>
   <script src="js/ether-color-quick.js?v=20261227-tuner2"></script>
-  <script src="js/ether.js?v=20261224-rest-es"></script>
+  <script src="js/ether.js?v=20270101-find"></script>
   <script src="js/ether-drift.js?v=20261222-glide"></script>
   <script src="js/beta-testers.js?v=20261224-music-taps"></script>
   <script src="js/report-block.js?v=20261211-name-links"></script>
